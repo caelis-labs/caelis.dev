@@ -1,16 +1,50 @@
 ---
 import Icon from './Icon.astro';
-import { type Locale } from '../data/site';
-const { lang = 'en', interactive = true } = Astro.props as { lang?: Locale; interactive?: boolean };
+import type { Locale } from '../data/site';
+import recording from '../../tools/recordings/session.json';
+
+const { lang = 'en' } = Astro.props as { lang?: Locale };
+const en = lang === 'en';
+const play = en ? 'Play demo' : '播放演示';
+const pause = en ? 'Pause demo' : '暂停演示';
+const open = en ? 'Open recording' : '打开录屏';
+const title = en ? 'Caelis TUI with scripted replies' : 'Caelis 终端协作演示，使用预设回复';
+const url = '/assets/video/caelis-demo.mp4?v=' + recording.version;
 ---
 <div class="demo-frame" id="demo-video">
-  <div class="demo-topbar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>caelis — workspace</span><span class="live-label"><i></i>{lang === 'en' ? 'ARCHIVED SESSION' : '历史会话'}</span></div>
-  <div class="demo-media">
-    <video data-demo playsinline muted loop preload="none" poster="/assets/video/caelis-demo-poster.webp" width="3840" height="2160" aria-label={lang === 'en' ? 'Historical Caelis collaboration demo reconstructed from v0.55.0 captures' : '根据 v0.55.0 会话捕获重建的 Caelis 历史协作演示'}>
-      <source data-src="/assets/video/caelis-demo.mp4" type="video/mp4"/>
-      <a href="/assets/video/caelis-demo.mp4">{lang === 'en' ? 'Watch the demo' : '观看演示'}</a>
-    </video>
-    {interactive && <button class="demo-play" type="button" data-video-toggle data-play={lang === 'en' ? 'Play demo' : '播放演示'} data-pause={lang === 'en' ? 'Pause demo' : '暂停演示'} aria-label={lang === 'en' ? 'Play demo' : '播放演示'}><span class="play-glyph" aria-hidden="true">▶</span><span data-video-label>{lang === 'en' ? 'Watch the collaboration' : '观看协作演示'}</span></button>}
+  <video data-demo playsinline muted loop preload="none" poster={'/assets/video/caelis-demo-poster.webp?v=' + recording.version} width="2560" height="1440" aria-label={title}>
+    <source data-src={url} type="video/mp4"/>
+    <a href={url}>{open}</a>
+  </video>
+  <div class="demo-controls">
+    <button type="button" data-video-toggle data-play={play} data-pause={pause} aria-label={play}>
+      <span class="play"><Icon name="play"/></span>
+      <span class="pause"><Icon name="pause"/></span>
+    </button>
+    <input type="range" min="0" max={recording.duration / 1000} step="0.1" value="0" aria-label={en ? 'Seek in demo' : '调整播放进度'}/>
+    <span>Caelis {recording.version} · {en ? 'Scripted demo' : '预设回复'}</span>
+    <a href={url} aria-label={open} title={open}><Icon name="external"/></a>
   </div>
 </div>
-<p class="media-caption"><span>{lang === 'en' ? 'Historical demo from v0.55.0 captures; current UI may differ.' : '基于 v0.55.0 会话捕获的历史演示，当前界面可能不同。'}</span><a href="/assets/video/caelis-demo.mp4">{lang === 'en' ? 'Open recording' : '打开录屏'}<Icon name="external" size={14}/></a></p>
+
+<style>
+  .demo-frame {
+    /* Keep the video and controls below the sticky header on laptops. */
+    max-width: max(800px, calc((100svh - 160px) * 16 / 9));
+    margin-inline: auto;
+    overflow: hidden; background: #0d1017; border-radius: clamp(10px, 1.2vw, 18px); box-shadow: var(--media-shadow);
+  }
+  video { display: block; width: 100%; height: auto; cursor: pointer; }
+  .demo-controls { display: flex; align-items: center; padding: 2px 10px; background: #161a24; color: #c7cfdd; font-size: 14px; }
+  button, .demo-controls a { display: grid; place-items: center; width: 44px; height: 44px; background: none; color: inherit; border: 0; border-radius: 50%; transition: color .2s, background .2s; }
+  button:hover, .demo-controls a:hover { color: white; background: #ffffff10; }
+  :global(html:not(.js)) .demo-controls :is(button, input) { display: none; }
+  :global(html:not(.js)) .demo-controls { justify-content: space-between; padding-left: 16px; }
+  .pause, [data-playing] .play { display: none; }
+  [data-playing] .pause { display: block; }
+  input { min-width: 0; flex: 1; margin: 0 20px 0 8px; accent-color: #aeb3ff; cursor: pointer; height: 34px; }
+  @media (max-width: 600px) {
+    .demo-controls { padding: 0; font-size: 12px; }
+    input { margin: 0 10px 0 0; }
+  }
+</style>

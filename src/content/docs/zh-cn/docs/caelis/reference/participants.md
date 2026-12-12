@@ -2,9 +2,9 @@
 title: "参与者参考"
 description: "Caelis 参考文档，来源见页末。"
 project: "caelis"
-productVersion: "v0.93.4"
+productVersion: "v0.94.0"
 sourceRepo: "caelis"
-sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "docs/participants.md"
 generated: true
 editUrl: false
@@ -78,7 +78,7 @@ guessed. The Agent supplies a reason when its review rejects the action.
 Screening uses only user messages and the current approval ticket with its exact
 action. It receives no historical tool observations and never waits for Tasks.
 Diagnostics distinguish input-budget, option-eligibility, provider, and
-inconclusive-judgment fallbacks without recording request content. Changing or disabling screening preserves the Agent model selection. See [Guardian's evidence contract](https://github.com/caelis-labs/caelis/blob/7f912a8be5315c1e85e3d17cd0fcedf9509658e1/docs/agent-sdk-boundary.md#guardian-evidence-and-context).
+inconclusive-judgment fallbacks without recording request content. Changing or disabling screening preserves the Agent model selection. See [Guardian's evidence contract](https://github.com/caelis-labs/caelis/blob/e14680c55b19310a050a0710059e67434dcca425/docs/agent-sdk-boundary.md#guardian-evidence-and-context).
 
 `/team` takes no arguments and opens the configuration picker above the composer.
 The TUI accepts `/subagent` as an alias and shows one `/team (subagent)` entry.

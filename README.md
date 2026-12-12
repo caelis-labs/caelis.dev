@@ -66,7 +66,7 @@ scripts/                     Source import, asset preparation, social cards, che
 icon.svg / wordmark.svg      Lightweight vector brand resources
 public/                      Hosting config, robots.txt, theme bootstrap
 install.sh / install.ps1     Existing standalone Caelis installers
-assets/video/                Original reviewed demo and poster
+assets/video/                Recorded TUI demo and poster
 tools/                      Existing offline video-generation tools
 ```
 
@@ -106,19 +106,19 @@ Desktop World ships a native runtime and matching skill for macOS, Windows and L
 
 The homepage uses an inline SVG orbit with a one-time canvas texture. The recording pauses outside the visible area or while the tab is hidden. Reduced motion disables automatic animation/playback; users can still explicitly play the recording. The MP4 loads when the recording enters view. A smaller WebP poster is generated for the page while the original PNG URL remains compatible.
 
-The 44-second 4K recording was reconstructed from reviewed Caelis v0.55.0 captures in `tools/recordings/session.json`. It is an illustrative recording, not a live demonstration of the current release. Local paths are redacted. To regenerate using the existing tooling:
+The 31.625-second demo shows the Caelis v0.94.0 macOS arm64 release (`e14680c`) running in an isolated 128 × 38 tmux terminal. A local provider supplied scripted replies and tool calls for the participant handoff. The demo used no live model or personal session. The renderer replays timed ANSI row changes from `tools/recordings/session.json` at 2560 × 1440 and 24 fps. To regenerate the MP4 and PNG poster:
 
 ```sh
 python -m pip install -r tools/demo-requirements.txt
 python tools/generate-demo.py
 ```
 
-On non-Windows systems, provide `--font /absolute/path/to/a/monospace.ttf`. Do not replace reviewed captures with a local Store export.
+The default font is Menlo on macOS. To use a different monospaced font, provide `--font /absolute/path/to/a/monospace.ttf`. Do not replace reviewed captures with a local Store export.
 
 The existing native Windows installer test remains separate: `powershell -NoProfile -File tests/install-windows.ps1`. Website changes do not alter the installer implementation.
 
 ## Reviewed content baseline
 
-The 2026-12-12 refresh uses Caelis v0.93.4, Caelis Bot v0.32.2, ACP Go SDK v1.12.1 and Desktop World v0.7.2. See the manifest for the exact source commits and checksums. Bot installation instructions are now maintained in both languages using the platform sections of the public release guide. Keep the existing verification URLs when updating them.
+The 2026-12-13 refresh uses Caelis v0.94.0, Caelis Bot v0.32.2, ACP Go SDK v1.12.1 and Desktop World v0.7.2. See the manifest for the exact source commits and checksums. Bot installation instructions are now maintained in both languages using the platform sections of the public release guide. Keep the existing verification URLs when updating them.
 
 The site deploys through Cloudflare Pages. Check the live branch settings before publishing changes.

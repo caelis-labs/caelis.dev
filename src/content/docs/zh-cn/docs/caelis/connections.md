@@ -5,9 +5,9 @@ sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/connections.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.93.4"
+productVersion: "v0.94.0"
 ---
 
 ## 连接模型 Provider
@@ -21,6 +21,8 @@ productVersion: "v0.93.4"
 选择支持的登录流程、配置 API Key Provider，或连接本地模型 Provider。按照界面显示的步骤完成连接。
 
 随后打开 `/model`，选择主模型和它支持的思考强度。先询问一个简单的仓库问题，确认连接可用，再开始较大的任务。
+
+通过 Codex 连接时，若账号支持，可以选择 GPT-6.3 Astra。模型和连接均支持音频时，可以让 Caelis 用 `Listen` 转写本地 WAV、MP3 或 Ogg 音频，每段最大 4 MiB。
 
 ## 连接 ACP 智能体
 

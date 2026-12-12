@@ -2,9 +2,9 @@
 title: "External ACP agents"
 description: "Reference from a reviewed Caelis source revision."
 project: "caelis"
-productVersion: "v0.93.4"
+productVersion: "v0.94.0"
 sourceRepo: "caelis"
-sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "docs/external-acp-agents.md"
 generated: true
 editUrl: false
@@ -14,9 +14,9 @@ sidebar: {"order":20}
 This document owns the product contract for local external ACP Agent onboarding,
 authentication, model selection, input, disconnect, and endpoint compatibility.
 For collaboration setup and workspace controls, see [Participants](/docs/caelis/reference/participants/).
-Layer ownership lives in [Architecture](https://github.com/caelis-labs/caelis/blob/7f912a8be5315c1e85e3d17cd0fcedf9509658e1/docs/architecture.md).
+Layer ownership lives in [Architecture](https://github.com/caelis-labs/caelis/blob/e14680c55b19310a050a0710059e67434dcca425/docs/architecture.md).
 For Host settings clients and model-provider OAuth, see
-[Model Connections](https://github.com/caelis-labs/caelis/blob/7f912a8be5315c1e85e3d17cd0fcedf9509658e1/docs/model-connections.md).
+[Model Connections](https://github.com/caelis-labs/caelis/blob/e14680c55b19310a050a0710059e67434dcca425/docs/model-connections.md).
 
 ## Protocol versions
 
@@ -466,7 +466,12 @@ compaction.
 Declared session options appear as commands such as `/mode`, `/acp-model`,
 `/effort`, and `/priority`. The picker follows the Agent's groups and choices
 and shows the current value. A setting is displayed as changed after the Agent
-confirms it. Legacy modes supply `/mode` when there is no standard mode option.
+confirms it. A successful controller change consumes one Session revision.
+The live Agent supplies current values after reconnect. The command ledger
+records the operation outcome. The Host ignores older private
+`gateway.controller_config_*` copies and drops them on the next controller
+selection or provider change, without replaying the setter.
+Legacy modes supply `/mode` when there is no standard mode option.
 On name collisions, use `/agent:<command>` for the Agent command or
 `/config:<id>` for a setting that collides with a host command or another
 setting. Bound roles and addressable participants keep their host routes.

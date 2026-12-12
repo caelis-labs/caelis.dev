@@ -41,8 +41,8 @@ export async function verifySite() {
   let links = 0;
   for (const [pathname, { document }] of documents) {
     const base = new URL(pathname, 'https://caelis.dev');
-    for (const element of document.querySelectorAll('a[href],link[href],script[src],img[src],source[src],track[src],video[poster]')) {
-      const raw = element.getAttribute('href') || element.getAttribute('src') || element.getAttribute('poster');
+    for (const element of document.querySelectorAll('a[href],link[href],script[src],img[src],source[src],source[data-src],track[src],video[poster]')) {
+      const raw = element.getAttribute('href') || element.getAttribute('src') || element.getAttribute('data-src') || element.getAttribute('poster');
       if (!raw || /^(data:|mailto:|tel:)/.test(raw)) continue;
       const url = new URL(raw, base);
       if (url.origin !== base.origin) continue;

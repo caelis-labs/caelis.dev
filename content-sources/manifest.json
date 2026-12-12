@@ -1,27 +1,27 @@
 {
   "schema": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "sources": [
     {
       "repo": "caelis",
-      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
-      "version": "v0.93.4",
+      "ref": "e14680c55b19310a050a0710059e67434dcca425",
+      "version": "v0.94.0",
       "path": "README.md",
       "sha256": "ffa0eeda98dadda34e81eb03050e6e4a0dc3ff197afc6f47b485a7d4ffcfdca3"
     },
     {
       "repo": "caelis",
-      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
-      "version": "v0.93.4",
+      "ref": "e14680c55b19310a050a0710059e67434dcca425",
+      "version": "v0.94.0",
       "path": "docs/participants.md",
       "sha256": "82c98ade84790f4caadce5527f5c1529bf0005ff829d8e92cdf7157c2d0a8e99"
     },
     {
       "repo": "caelis",
-      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
-      "version": "v0.93.4",
+      "ref": "e14680c55b19310a050a0710059e67434dcca425",
+      "version": "v0.94.0",
       "path": "docs/external-acp-agents.md",
-      "sha256": "416531e42b23f692c257596f33b948a956d6b6d4cbdd859002ab7cab04751b5e"
+      "sha256": "d1c50fe9361b9d31550385194c3d6ffcd2285696af0d665eba897a4e36f5cd71"
     },
     {
       "repo": "caelis-bot",

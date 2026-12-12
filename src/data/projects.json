@@ -2,15 +2,15 @@
   {
     "id": "caelis",
     "name": "Caelis",
-    "version": "v0.93.4",
+    "version": "v0.94.0",
     "status": "release",
     "platform": "macOS · Linux · Windows",
     "kind": "application",
-    "sourceRef": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
+    "sourceRef": "e14680c55b19310a050a0710059e67434dcca425",
     "en": {
       "label": "Terminal workspace",
       "tagline": "Different minds.\nOne shared direction.",
-      "description": "Run a code review with several agents in one terminal. Give each a role, follow their conversations and send feedback while they work.",
+      "description": "Bring agents into one terminal. Split the work, follow each conversation and steer the team as you go.",
       "short": "Coordinate models and ACP agents in a local terminal session.",
       "cta": "Start with Caelis",
       "features": [
@@ -31,7 +31,7 @@
     "zh-cn": {
       "label": "终端协作工作区",
       "tagline": "不同的智能，\n共同的方向。",
-      "description": "在同一个终端里，让多个智能体一起审查代码。分配角色，查看各自的对话，随时补充要求。",
+      "description": "在同一个终端里分配任务，分栏查看各个智能体的对话，随时补充要求。",
       "short": "在本地终端会话里协调多个模型和 ACP 智能体。",
       "cta": "开始使用 Caelis",
       "features": [
@@ -61,7 +61,7 @@
     "en": {
       "label": "A little closer to you",
       "tagline": "Chat here.\nFollow up on the go.",
-      "description": "Share files, delegate work and review results on your desktop. Continue the conversation in Telegram or Weixin, or run the Web app on Linux.",
+      "description": "Delegate tasks on your desktop, then follow up in Telegram or Weixin. On Linux, use your browser.",
       "short": "Delegate tasks from your desktop or browser and follow up in chat.",
       "cta": "Meet Caelis Bot",
       "features": [
@@ -82,7 +82,7 @@
     "zh-cn": {
       "label": "离你更近一点",
       "tagline": "桌面上交代任务，\n手机上跟进进展。",
-      "description": "分享文件、委派任务，在桌面上查看结果。离开电脑后，可以通过微信或 Telegram 继续对话。Linux 用户可通过浏览器使用。",
+      "description": "在桌面上交代任务，用微信或 Telegram 跟进。Linux 用户可以直接在浏览器里使用。",
       "short": "在桌面或浏览器中委派任务，用微信或 Telegram 跟进。",
       "cta": "认识 Caelis Bot",
       "features": [

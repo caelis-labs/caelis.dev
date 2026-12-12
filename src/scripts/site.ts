@@ -45,7 +45,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
     if (entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); }
   }), { threshold: .08 });
   document.querySelectorAll<HTMLElement>('.reveal').forEach(element => {
-    if (element.getBoundingClientRect().top > innerHeight) element.classList.add('pending');
+    if (element.getBoundingClientRect().top >= innerHeight) element.classList.add('pending');
     observer.observe(element);
   });
 }
@@ -63,19 +63,27 @@ document.querySelectorAll<HTMLVideoElement>('[data-demo]').forEach(video => {
     if (!toggle) return;
     const playing = !video.paused;
     toggle.setAttribute('aria-label', (playing ? toggle.dataset.pause : toggle.dataset.play) || 'Play demo');
-    const label = toggle.querySelector('[data-video-label]');
-    const glyph = toggle.querySelector('.play-glyph');
-    if (label) label.textContent = (playing ? toggle.dataset.pause : toggle.dataset.play) || '';
-    if (glyph) glyph.textContent = playing ? 'Ⅱ' : '▶';
+    toggle.toggleAttribute('data-playing', playing);
   };
+  const seek = video.parentElement?.querySelector<HTMLInputElement>('input[type=range]');
+  if (seek) {
+    video.addEventListener('timeupdate', () => { seek.valueAsNumber = video.currentTime; });
+    seek.addEventListener('input', () => {
+      const target = seek.valueAsNumber;
+      load();
+      video.currentTime = target;
+    });
+  }
   const sync = () => {
     if (!visible || document.hidden || userPaused || (motion.matches && !userStarted)) video.pause();
     else { load(); video.play().catch(() => updateButton()); }
   };
-  toggle?.addEventListener('click', () => {
+  const togglePlayback = () => {
     if (!video.paused) { userPaused = true; video.pause(); }
     else { userPaused = false; userStarted = true; load(); video.play().catch(() => updateButton()); }
-  });
+  };
+  toggle?.addEventListener('click', togglePlayback);
+  video.addEventListener('click', togglePlayback);
   video.addEventListener('play', updateButton); video.addEventListener('pause', updateButton);
   new IntersectionObserver(entries => { visible = entries[0].intersectionRatio >= .25; sync(); }, { threshold: [0, .25] }).observe(video);
   document.addEventListener('visibilitychange', sync);

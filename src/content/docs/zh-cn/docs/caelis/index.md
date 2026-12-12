@@ -5,9 +5,9 @@ sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/index.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.93.4"
+productVersion: "v0.94.0"
 ---
 
 Caelis 将模型与兼容 ACP 的智能体带入同一个本地会话。参与者保留各自的对话、交流发现，也可以在你补充要求后继续工作。

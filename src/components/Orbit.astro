@@ -13,7 +13,7 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
         <circle cx="611" cy="290" r="3.5" fill="currentColor"/>
       </g>
     </g>
-    <g fill="currentColor">
+    <g class="stars" fill="currentColor">
       {stars.map(([x,y,r]) => <path transform={`translate(${x} ${y}) scale(${r})`} d="M0 -1Q.07 -.07 .8 0Q.07 .07 0 1Q-.07 .07 -.8 0Q-.07 -.07 0 -1"/>)}
     </g>
     <circle cx="320" cy="260" r="172" fill="url(#sphere)"/>
@@ -43,6 +43,26 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
 </div>
 
 <script>
+  const orbit = document.querySelector<HTMLElement>('.orbit');
+  const hero = orbit?.closest<HTMLElement>('.hero');
+  const pointerMotion = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+  if (hero && orbit) {
+    const reset = () => {
+      orbit.style.removeProperty('--shift-x');
+      orbit.style.removeProperty('--shift-y');
+    };
+    hero.addEventListener('pointermove', event => {
+      if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
+      const rect = hero.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      orbit.style.setProperty('--shift-x', String(x * 28) + 'px');
+      orbit.style.setProperty('--shift-y', String(y * 20) + 'px');
+    });
+    hero.addEventListener('pointerleave', reset);
+    pointerMotion.addEventListener('change', reset);
+  }
+
   // Draw the planet's engraved bands once. CSS moves the layers independently.
   const context = document.querySelector<HTMLCanvasElement>('.orbit canvas')?.getContext('2d');
   if (context) {
@@ -71,9 +91,18 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
 <style>
   .orbit { width: 100%; aspect-ratio: 640/520; position: relative; justify-self: center; color: var(--accent); pointer-events: none; }
   .orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  canvas { position: absolute; width: 53.75%; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+  canvas { position: absolute; width: 53.75%; top: 50%; left: 50%; translate: -50% -50%; border-radius: 50%; }
   @media (prefers-reduced-motion: no-preference) {
-    .orbit { animation: orbit-in 1.1s both; }
+    .orbit {
+      translate: var(--shift-x, 0) var(--shift-y, 0);
+      transition: translate .75s cubic-bezier(.2,.7,.2,1);
+      animation: orbit-in 1.1s both;
+    }
+    .orbit svg, canvas { animation: precess 15s ease-in-out infinite alternate; }
+    .stars path { animation: sparkle 3.2s ease-in-out infinite alternate; }
+    .stars path:nth-child(even) { animation-delay: -2.5s; }
+    @keyframes sparkle { from { opacity: .35; } to { opacity: 1; } }
+    @keyframes precess { from { rotate: -2deg; } to { rotate: 2deg; } }
     .moon { animation: drift 9s ease-in-out infinite alternate; }
     @keyframes orbit-in { from { opacity: 0; transform: scale(.96); } }
     @keyframes drift { to { transform: translate(-18px, -34px); } }

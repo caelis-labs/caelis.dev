@@ -5,9 +5,9 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/participants.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "docs/participants.md"
-productVersion: "v0.93.4"
+productVersion: "v0.94.0"
 ---
 
 ## 配置团队

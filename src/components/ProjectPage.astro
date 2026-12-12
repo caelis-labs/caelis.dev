@@ -3,33 +3,34 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from './Icon.astro';
 import Demo from './Demo.astro';
 import Install from './Install.astro';
-import { localePath, statusLabel, repository, ui, type Locale, type Project } from '../data/site';
+import { localePath, repository, ui, type Locale, type Project } from '../data/site';
 const { lang = 'en', project } = Astro.props as { lang?: Locale; project: Project };
 const t = ui[lang]; const content = project[lang]; const repo = repository(project);
 const releases = `${repo}/releases${project.status === 'release' ? '/latest' : ''}`;
-const start = localePath(lang, `/docs/${project.id}/${project.id === 'caelis' ? 'installation/' : 'quickstart/'}`);
-const cta = t.installation;
+const isCaelis = project.id === 'caelis';
+const start = localePath(lang, `/docs/${project.id}/${isCaelis ? 'installation/' : 'quickstart/'}`);
+const releaseURL = isCaelis ? repo + '/releases/tag/' + project.version : releases;
+const releaseLabel = isCaelis ? project.version : project.status === 'release' ? t.latestRelease : t.release;
 ---
 <SiteLayout lang={lang} title={project.name} description={content.description}>
   <section class="page-hero" id="top"><div class="container">
     <div class="breadcrumbs"><a href={localePath(lang, '/projects/')}>{t.projects}</a><span>/</span><span>{project.name}</span></div>
-    <div class="project-hero-top"><p class="eyebrow">{content.label}</p><span class="status-label">{statusLabel(project,lang)}</span></div>
     <h1>{project.name}<span class="heading-period">.</span></h1>
     <p class="lead">{content.description}</p>
-    <div class="actions"><a class="button primary" href={start}>{cta}<Icon name="arrow" size={18}/></a><a class="button secondary" href={repo}><Icon name="github" size={17}/>{t.source}</a></div>
-    <div class="project-meta"><span>{project.platform}</span>{project.status === 'beta' ? <span>{lang === 'en' ? 'Historical beta' : '历史 Beta'}</span> : <a href={releases}>{project.status === 'release' ? t.latestRelease : t.release}<Icon name="external" size={14}/></a>}</div>
+    <div class="actions"><a class="button primary" href={start}>{t.installation}<Icon name="arrow" size={18}/></a><a class="button secondary" href={repo}><Icon name="github" size={17}/>{t.source}</a></div>
+    <div class="project-meta"><span>{project.platform}</span>{project.status === 'beta' ? <span>{lang === 'en' ? 'Historical beta' : '历史 Beta'}</span> : <a href={releaseURL}>{releaseLabel}<Icon name="external" size={14}/></a>}</div>
   </div></section>
   <section class="section"><div class="container">
-    {project.id === 'caelis' && <Demo lang={lang}/>}
-    {project.id === 'acp-go-sdk' && <div class="product-start"><div><p class="eyebrow">AGENT CLIENT PROTOCOL</p><h2 class="project-subtitle">{content.tagline.split('\n').map(line => <span>{line}<br/></span>)}</h2></div><div class="code-example"><div class="code-label"><span>GO MODULE</span></div><pre><code><span class="code-comment">{lang === 'en' ? '// Start with an open protocol.' : '// 从开放协议开始。'}</span>{'\n\ngo get github.com/caelis-labs/acp-go-sdk@latest\n\n'}<span class="code-comment">{lang === 'en' ? '// Build your agent. Connect your client.' : '// 构建 Agent，连接 Client。'}</span></code></pre></div></div>}
-    {project.id === 'desktop-world' && <div class="product-start"><div><p class="eyebrow">MCP + AGENT SKILLS</p><h2 class="project-subtitle">{content.tagline.split('\n').map(line => <span>{line}<br/></span>)}</h2></div><div class="product-notice"><p>{lang === 'en' ? 'Desktop World runs natively. Selected parts of the desktop and scripting code are adapted from trycua/cua under the MIT license.' : 'Desktop World 使用原生运行时。部分桌面操作和脚本代码改编自采用 MIT 许可的 trycua/cua。'}</p><a class="text-link" href="https://github.com/trycua/cua">{lang === 'en' ? 'Explore the CUA upstream' : '查看 CUA 上游'}<Icon name="external" size={18}/></a></div></div>}
-    <div class="product-feature-list">{content.features.map(([title,description],i) => <article><span>{String(i+1).padStart(2,'0')}</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+    {isCaelis && <Demo lang={lang}/>}
+    {project.id === 'acp-go-sdk' && <div class="product-start reveal"><div><h2 class="project-subtitle">{content.tagline.split('\n').map(line => <span>{line}<br/></span>)}</h2></div><div class="code-example"><pre><code>go get github.com/caelis-labs/acp-go-sdk@latest</code></pre></div></div>}
+    {project.id === 'desktop-world' && <div class="product-start reveal"><div><h2 class="project-subtitle">{content.tagline.split('\n').map(line => <span>{line}<br/></span>)}</h2></div><div class="product-notice"><p>{lang === 'en' ? 'Desktop World runs natively. Selected parts of the desktop and scripting code are adapted from trycua/cua under the MIT license.' : 'Desktop World 使用原生运行时。部分桌面操作和脚本代码改编自采用 MIT 许可的 trycua/cua。'}</p><a class="text-link" href="https://github.com/trycua/cua">{lang === 'en' ? 'Explore the CUA upstream' : '查看 CUA 上游'}<Icon name="external" size={18}/></a></div></div>}
+    <div class="product-feature-list reveal">{content.features.map(([title,description]) => <article><h3>{title}</h3><p>{description}</p></article>)}</div>
   </div></section>
-  <section class="section bot-section" id="cli"><div class="container product-start"><div><p class="eyebrow">{t.installation}</p><h2 class="project-subtitle">{lang === 'en' ? 'Make the first connection.' : '建立第一次连接。'}</h2><p>{project.id === 'caelis' ? (lang === 'en' ? 'Install Caelis, open a workspace, and connect your first model or agent.' : '安装 Caelis，打开工作区，连接第一个模型或智能体。') : content.short}</p><a class="text-link" href={localePath(lang, `/docs/${project.id}/`)}>{t.productDocs}<Icon name="arrow" size={18}/></a></div>
-    {project.id === 'caelis' ? <Install lang={lang}/> : <div class="product-notice">
+  <section class="section bot-section" id="cli"><div class="container product-start"><div><h2 class="project-subtitle">{t.installation}</h2><a class="text-link" href={localePath(lang, `/docs/${project.id}/`)}>{t.productDocs}<Icon name="arrow" size={18}/></a></div>
+    {isCaelis ? <Install lang={lang}/> : <div class="product-notice">
       {project.id === 'acp-go-sdk' && <p>{lang === 'en' ? 'Start with the minimal agent and client examples. No model account is needed for the fixed-response example.' : '从最小 Agent 和 Client 示例开始。运行固定回复的入门示例，无需模型账号。'}</p>}
       {project.id === 'desktop-world' && <p>{lang === 'en' ? 'Choose the matching runtime and skill for macOS on Apple Silicon, Windows x64 or Linux X11.' : '按平台选择配套的运行时和技能，支持 Apple Silicon Mac、Windows x64 和 Linux X11。'}</p>}
-      <div class="actions"><a class="button primary" href={start}>{cta}<Icon name="arrow" size={18}/></a>{project.status !== 'beta' && <a class="text-link" href={releases}>{project.status === 'release' ? t.latestRelease : t.release}<Icon name="external" size={16}/></a>}</div>
+      <div class="actions"><a class="button primary" href={start}>{t.installation}<Icon name="arrow" size={18}/></a>{project.status !== 'beta' && <a class="text-link" href={releases}>{project.status === 'release' ? t.latestRelease : t.release}<Icon name="external" size={16}/></a>}</div>
     </div>}
   </div></section>
 </SiteLayout>
