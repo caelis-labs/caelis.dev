@@ -5,12 +5,12 @@ sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/acp-go-sdk/agent.md"
 project: "acp-go-sdk"
 sourceRepo: "acp-go-sdk"
-sourceRef: "ed838d76cc0bca458732e15a457235c55a4d6642"
+sourceRef: "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6"
 sourcePath: "README.md"
-productVersion: "v1.4.0"
+productVersion: "v1.12.1"
 ---
 
-Start from the [minimal agent example](https://github.com/caelis-labs/acp-go-sdk/blob/ed838d76cc0bca458732e15a457235c55a4d6642/example/minimal-agent/main.go).
+Start from the [minimal agent example](https://github.com/caelis-labs/acp-go-sdk/blob/f57653e43aca8c1b892e65a7e9e9618b26a3d1e6/example/minimal-agent/main.go).
 
 ## Baseline methods
 

@@ -29,7 +29,14 @@ export async function verifySite() {
   const aliases = new Set(['/github', '/releases', '/download/caelis-bot/']);
   const functionRoutes = JSON.parse(await readFile(path.join(dist, '_routes.json'), 'utf8'));
   assert.deepEqual(functionRoutes, JSON.parse(await readFile(path.join(root, 'public/_routes.json'), 'utf8')));
-  assert.ok(functionRoutes.include.includes('/docs/caelis-app/*'), 'Retired URLs must reach the 410 middleware');
+  for (const prefix of ['', '/zh-cn']) {
+    for (const section of ['docs', 'projects']) {
+      for (const id of ['caelis-app', 'memory']) {
+        const route = `${prefix}/${section}/${id}`;
+        assert.ok(functionRoutes.include.includes(route) && functionRoutes.include.includes(route + '/*'), route);
+      }
+    }
+  }
   await stat(path.join(root, 'functions/download/caelis-bot.js'));
   let links = 0;
   for (const [pathname, { document }] of documents) {
@@ -92,15 +99,21 @@ export async function verifySite() {
   require(largestBotLogo < 60000, 'Bot logo exceeds 60 KB budget');
   const home = documents.get('/').document;
   for (const id of ['cli', 'demo-video', 'top']) require(home.getElementById(id), `Legacy homepage anchor #${id} missing`);
-  const projectOrder = ['caelis', 'caelis-bot', 'acp-go-sdk', 'memory', 'desktop-world'];
-  require(!files.some(file => /caelis-app|caelis-bot-(?:demo|current)/.test(path.relative(dist, file))), 'Retired App or duplicate Bot media exists in build');
+  const projectOrder = ['caelis', 'caelis-bot', 'acp-go-sdk', 'desktop-world'];
+  require(!files.some(file => /caelis-app|(?:projects|docs)\/memory\/|caelis-bot-(?:demo|current)/.test(path.relative(dist, file))), 'Retired product or duplicate Bot media exists in build');
   for (const [route, {html}] of documents) {
-    require(!/Caelis App|caelis-app/.test(html), `${route}: retired product is still visible or linked`);
+    require(!/Caelis App|caelis-app|(?:projects|docs)\/memory\/|github\.com\/caelis-labs\/memory\b/.test(html), `${route}: retired product is still visible or linked`);
     require(!html.includes('/projects/caelis-bot/'), `${route}: duplicate Bot marketing link`);
   }
   for (const prefix of ['', '/zh-cn']) {
     const botURL = `https://ohmybot.si${prefix}/`;
     const projects = documents.get(`${prefix}/projects/`).document;
+    const docs = documents.get(prefix + '/docs/').document;
+    const links = [...docs.querySelectorAll('.docs-project-link')];
+    assert.deepEqual(links.map(link => link.getAttribute('data-project')), projectOrder);
+    const shortcuts = [...documents.get(prefix + '/').document.querySelectorAll('.project-index a')];
+    assert.deepEqual(shortcuts.map(a => a.getAttribute('href')), projectOrder.map(id =>
+      id === 'caelis-bot' ? botURL : prefix + '/projects/' + id + '/'));
     const actual = [...projects.querySelectorAll('.project-row')].map(row => row.getAttribute('data-project'));
     require(JSON.stringify(actual) === JSON.stringify(projectOrder), `${prefix}: project order changed`);
     require(documents.get(`${prefix}/`).document.querySelector(`.bot-entry a[href="${botURL}"]`), `${prefix}: Bot primary CTA must go to dedicated site`);
@@ -112,7 +125,7 @@ export async function verifySite() {
     require(botInstallation.querySelector('a[href="/download/caelis-bot/?asset=checksum"]'), `${prefix}: missing Bot checksum link in installation guide`);
   }
   for (const file of files.filter(file => /sitemap.*\.xml$/.test(file))) {
-    require(!/caelis-app|projects\/caelis-bot/.test(await readFile(file, 'utf8')), 'Sitemap retains retired or duplicate pages');
+    require(!/caelis-app|(?:projects|docs)\/memory\/|projects\/caelis-bot/.test(await readFile(file, 'utf8')), 'Sitemap retains retired or duplicate pages');
   }
   require(assets.has('/pagefind/pagefind.js'), 'Search index is missing');
   const homeHTMLGzip = gzipSync(documents.get('/').html).length;

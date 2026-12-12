@@ -4,12 +4,12 @@ description: "将正式 Headless/Web 发行版安装为 systemd 用户服务。"
 sidebar: {"order": 2}
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.linux.md"
-productVersion: "v0.18.1"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourcePath: "docs/release.md"
+productVersion: "v0.32.2"
 ---
 
-CaelisBot **v0.18.1** 提供 Linux **amd64 / arm64** 完整包，无需桌面窗口，内置 Caelis Core **0.73.1** 与 Web 页面。在浏览器中聊天、添加文件、调整设置并跟进已接受的后台工作。它不是 Linux 桌面角色版，不提供电脑操控或 Web 终端。
+Caelis Bot **v0.32.2** 提供 Linux **amd64 / arm64** 完整包，无需桌面窗口，内置 Caelis Core **0.93.4** 与 Web 页面。在浏览器中聊天、添加文件、调整设置并跟进已接受的后台工作。它不是 Linux 桌面角色版，不提供电脑操控或 Web 终端。
 
 ## 安装前准备
 
@@ -42,7 +42,7 @@ Caelis 实验特性遵循 Core 当前配置，初始默认关闭。只有你明�
 | amd64 / x86_64 | [tar.gz](https://ohmybot.si/download/linux/amd64/) | [SHA-256](https://ohmybot.si/download/linux/amd64/?asset=checksum) |
 | arm64 / aarch64 | [tar.gz](https://ohmybot.si/download/linux/arm64/) | [SHA-256](https://ohmybot.si/download/linux/arm64/?asset=checksum) |
 
-这些入口读取对应架构最新正式版的 R2 索引。[GitHub v0.18.1 发行页](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1)保留准确版本的资产。请保留完整包内文件；校验和用于核对传输内容，官方安装器还会验证签名索引。手动安装及其更新由你管理。当前不发布 AppImage、deb、rpm 或正式 Docker 镜像。
+这些入口读取对应架构最新正式版的 R2 索引。[GitHub v0.32.2 发行页](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.32.2)保留准确版本的资产。请保留完整包内文件；校验和用于核对传输内容，官方安装器还会验证签名索引。手动安装及其更新由你管理。当前不发布 AppImage、deb、rpm 或正式 Docker 镜像。
 
 ## 服务管理与升级
 
@@ -71,6 +71,6 @@ curl -fsSL https://releases.caelis.dev/caelis-bot/install.sh | sh -s -- --upgrad
 ssh -N -L 127.0.0.1:9317:127.0.0.1:9317 user@guest
 ```
 
-将 `user@guest` 替换为自己的 SSH 账号与主机。不要将这个受信任的本机转发公开到网络。私网或反向代理访问需要明确的允许来源和配对，请遵循[官方网络部署说明](https://github.com/caelis-labs/caelis-bot/blob/v0.18.1/docs/headless-web.md)。安装器不会自动开放远程访问。
+将 `user@guest` 替换为自己的 SSH 账号与主机。不要将这个受信任的本机转发公开到网络。私网或反向代理访问需要明确的允许来源和配对，请遵循[官方网络部署说明](https://github.com/caelis-labs/caelis-bot/blob/v0.32.2/docs/release.md#linux-headless)。安装器不会自动开放远程访问。
 
-[官方 Linux 安装说明](https://github.com/caelis-labs/caelis-bot/blob/v0.18.1/docs/install.linux.md) · [常见问题](../troubleshooting/)
+[官方 Linux 安装说明](https://github.com/caelis-labs/caelis-bot/blob/v0.32.2/docs/release.md#linux-headless) · [常见问题](../troubleshooting/)

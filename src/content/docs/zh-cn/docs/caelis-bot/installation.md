@@ -1,16 +1,16 @@
 ---
-title: "安装 CaelisBot"
+title: "安装 Caelis Bot"
 description: "选择 macOS、Windows 桌面版或 Linux Headless/Web 版，连接模型并开始使用。"
 sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/installation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.zh-CN.md"
-productVersion: "v0.18.1"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourcePath: "docs/release.md"
+productVersion: "v0.32.2"
 ---
 
-当前正式版：[v0.18.1](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1)。内置 Caelis Core 0.73.1；桌面包使用 Desktop World 0.1.2。
+支持 Apple Silicon Mac（macOS 13.3 起），其中 Caelis 电脑操控需要 macOS 14.2 或更新版本。
 
 [macOS](#macosapple-silicon) · [Windows](#windowsx64) · [Linux / WSL Headless + Web](../linux/)
 

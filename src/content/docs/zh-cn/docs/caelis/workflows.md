@@ -4,9 +4,9 @@ description: "扩展工作空间，并通过单次请求完成自动化任务。
 sidebar: {"order": 6}
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
 sourcePath: "README.md"
-productVersion: "v0.72.2"
+productVersion: "v0.93.4"
 ---
 
 ## 带上适合的工具
@@ -33,8 +33,6 @@ caelis acp
 
 在支持 ACP stdio 的客户端中配置此命令，进程启动方式与工作目录由客户端配置决定。
 
-## 留住有用的上下文
+## 检查本地主机
 
-内置 Remember 与 Recall 无需额外安装；可通过 `/team` 配置可选的 Memory Steward。模型请求仍按你选择的服务发送。
-
-`caelis bot` 是终端入口，与 [CaelisBot 桌面应用](/zh-cn/docs/caelis-bot/)不同。需要桌面角色、截图工具与日常对话时，从桌面应用开始。
+运行 `caelis service status` 查看托管主机状态。通过 `/resume` 返回之前的会话，查看工具结果。

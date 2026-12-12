@@ -4,12 +4,12 @@ description: "Install the signed Headless/Web release as a systemd user service.
 sidebar: {"order": 2}
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.linux.md"
-productVersion: "v0.18.1"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourcePath: "docs/release.md"
+productVersion: "v0.32.2"
 ---
 
-CaelisBot **v0.18.1** is available as a complete Linux **amd64 / arm64** package. It runs without a desktop window and includes Caelis Core **0.73.1** and the Web interface. Use chat, files, settings and accepted background work from your browser. This is not a Linux desktop-character edition; Computer Use and Web terminals are unavailable.
+Caelis Bot **v0.32.2** is available as a complete Linux **amd64 / arm64** package. It runs without a desktop window and includes Caelis Core **0.93.4** and the Web interface. Use chat, files, settings and accepted background work from your browser. This is not a Linux desktop-character edition; Computer Use and Web terminals are unavailable.
 
 ## Before you install
 
@@ -42,7 +42,7 @@ Caelis experimental features follow Core’s current configuration, initially di
 | amd64 / x86_64 | [tar.gz](https://ohmybot.si/download/linux/amd64/) | [SHA-256](https://ohmybot.si/download/linux/amd64/?asset=checksum) |
 | arm64 / aarch64 | [tar.gz](https://ohmybot.si/download/linux/arm64/) | [SHA-256](https://ohmybot.si/download/linux/arm64/?asset=checksum) |
 
-These links resolve each architecture’s latest stable R2 index. [The v0.18.1 GitHub release](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1) preserves the exact versioned assets. Keep the complete bundle together. A checksum checks transferred bytes; the official installer also verifies the signed inventory. Manual installations and their updates remain your responsibility. No AppImage, deb, rpm or official Docker image is published.
+These links resolve each architecture’s latest stable R2 index. [The v0.32.2 GitHub release](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.32.2) preserves the exact versioned assets. Keep the complete bundle together. A checksum checks transferred bytes; the official installer also verifies the signed inventory. Manual installations and their updates remain your responsibility. No AppImage, deb, rpm or official Docker image is published.
 
 ## Service and upgrades
 
@@ -71,6 +71,6 @@ A guest’s localhost is not the host’s localhost. Keep the service on loopbac
 ssh -N -L 127.0.0.1:9317:127.0.0.1:9317 user@guest
 ```
 
-Replace `user@guest` with your SSH account and host. Do not expose this trusted local forward publicly. Private-network or reverse-proxy access requires explicit allowed origins and pairing; follow the [official network guide](https://github.com/caelis-labs/caelis-bot/blob/v0.18.1/docs/headless-web.md). The installer does not configure remote access automatically.
+Replace `user@guest` with your SSH account and host. Do not expose this trusted local forward publicly. Private-network or reverse-proxy access requires explicit allowed origins and pairing; follow the [official network guide](https://github.com/caelis-labs/caelis-bot/blob/v0.32.2/docs/release.md#linux-headless). The installer does not configure remote access automatically.
 
-[Official Linux installation guide](https://github.com/caelis-labs/caelis-bot/blob/v0.18.1/docs/install.linux.md) · [Troubleshooting](../troubleshooting/)
+[Official Linux installation guide](https://github.com/caelis-labs/caelis-bot/blob/v0.32.2/docs/release.md#linux-headless) · [Troubleshooting](../troubleshooting/)

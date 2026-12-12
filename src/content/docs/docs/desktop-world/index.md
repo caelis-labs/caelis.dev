@@ -1,27 +1,25 @@
 ---
 title: "Desktop World"
-description: "A CUA-based Computer Use plugin for agent hosts."
+description: "Connect agents to local apps with MCP and a matching skill."
 project: "desktop-world"
-productVersion: "v0.1.2"
+productVersion: "v0.7.2"
 sourceRepo: "desktop-world"
-sourceRef: "977afec748845c05c294b01318c926db60826378"
+sourceRef: "72e00136751137a16b8d5c4bed1100edfe4f0740"
 sourcePath: "README.md"
 ---
 
-Desktop World is a **Computer Use plugin built on CUA**, extended and packaged by Caelis Labs. It lets supported agents inspect windows, take screenshots and operate desktop apps, then observe again to confirm the result.
+Desktop World (DTW) exposes two MCP tools. Discover applications with `apps`, then use `exec` in a specific app to inspect its windows, locate controls or capture a region. After editing a document, for example, reopen it and check the saved text.
 
-It packages the CUA Driver from [trycua/cua](https://github.com/trycua/cua), retaining upstream credit and licenses. [Third-party notices](https://github.com/caelis-labs/desktop-world/blob/v0.1.2/THIRD_PARTY_NOTICES.md).
+[Install and get started](./quickstart/) · [Latest release](https://github.com/caelis-labs/desktop-world/releases/latest)
 
-## Start here
+## Platform requirements
 
-- [Install and try a read-only task](/docs/desktop-world/quickstart/).
-- [Official source](https://github.com/caelis-labs/desktop-world).
-- [v0.1.2 release and platform notes](https://github.com/caelis-labs/desktop-world/releases/tag/v0.1.2).
+- **macOS** requires Apple Silicon, macOS 14.2 or later, and Accessibility and Screen Recording permissions for the launching host.
+- **Windows x64** uses UI Automation and normally sends input to the foreground window.
+- **Linux x86_64 and arm64** require glibc 2.39 or later and a local native X11 session. Check the [platform matrix](https://github.com/caelis-labs/desktop-world/blob/v0.7.2/docs/product-matrix.md) for required extensions.
 
-## Current scope
+This is a standalone desktop runtime. Caelis Bot’s headless Linux service has no Computer Use support.
 
-The stable release provides macOS Apple Silicon and Windows x64 executables and slim Plugin packages. macOS requires macOS 14 or later. Windows requires the x64 Visual C++ runtime; its packages are not Authenticode signed. No Linux distribution is offered.
+## Attribution
 
-Windows display scaling, modal dialogs and uncertain-focus limits remain tracked in [issue #36](https://github.com/caelis-labs/desktop-world/issues/36). This release does not establish new live Windows GUI acceptance. System permissions and the agent host’s approval rules still apply.
-
-CaelisBot includes a separately pinned Plugin. Bot v0.18.1 uses Desktop World v0.1.2 in its desktop packages; installing standalone Desktop World does not replace Bot’s copy. Linux Headless/Web does not offer Computer Use.
+Selected native and scripting mechanisms are adapted from [trycua/cua](https://github.com/trycua/cua). DTW runs its own native runtime. See the [third-party notices](https://github.com/caelis-labs/desktop-world/blob/v0.7.2/THIRD_PARTY_NOTICES.md).

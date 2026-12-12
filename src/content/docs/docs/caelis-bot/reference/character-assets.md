@@ -1,10 +1,10 @@
 ---
 title: "Character asset license"
-description: "Reference from a reviewed CaelisBot source revision."
+description: "Reference from a reviewed Caelis Bot source revision."
 project: "caelis-bot"
-productVersion: "v0.18.1"
+productVersion: "v0.32.2"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
 sourcePath: "ASSET-LICENSE.md"
 generated: true
 editUrl: false
@@ -12,37 +12,142 @@ sidebar: {"order":20}
 ---
 
 Copyright © 2026 Caelis Bot contributors, to the extent of their respective rights.
-SPDX identifier: `LicenseRef-Caelis-Character-1.0`.
 
-This license applies only to files identified with this license in
-`resources/character-pack.json`: the Caelis character model, character avatar,
-brand icons and accompanying character attribution. It does not apply to
-application source code, which remains Apache-2.0, or to separately licensed assets.
+License identifier: `LicenseRef-Caelis-Character-2.0`.
 
-Permission is granted, without fee, to:
+The terms of the Apache License, Version 2.0, in the accompanying [LICENSE](https://github.com/caelis-labs/caelis-bot/blob/01ac36cc3ea2ef4386a67d18c833acb6020f948d/LICENSE)
+apply to the covered character assets, with one additional condition:
 
-1. Use these assets within Caelis Bot, including local builds and forks.
-2. Copy and locally modify them for personal use, development, testing and CI.
-3. Redistribute the **unmodified** finished assets bundled with Caelis Bot or a
-   fork of its application code, provided this license and the character attribution
-   are included. No private modeling sources are granted or required.
-4. Show the bundled character in screenshots, demonstrations and documentation
-   about Caelis Bot or the distributing fork, identifying modifications to the app
-   and without implying official endorsement.
+**Commercial use of these assets or their derivatives requires prior authorization
+from the relevant rights holder.** For commercial authorization for the project's
+own contributions, contact the Caelis Bot maintainers.
 
-Other uses require separate permission from the relevant rights holder. In
-particular this license does not permit selling or distributing the assets as a
-standalone asset pack, publishing modified character assets, using them in an
-unrelated product, or presenting the character or Caelis branding as your own.
-Distribution of a fork's application code under Apache-2.0 is unaffected; a fork
-may replace these assets with its own separately licensed resources.
+This grant covers the Caelis character source in `art/caelis/`, the branding masters in `art/brand/`, the Caelis FK
+skeleton, and the model, portraits, avatars and branding identified with this
+license in `resources/character-pack.json`. It includes noncommercial modification
+and redistribution of source and finished assets, individually or with other works.
+Third-party rights remain with their holders. Existing grants remain effective.
 
-This is a limited asset-use license, not an open-source license for the character.
-All rights not expressly granted are reserved. No trademark rights, endorsement,
-or rights in underlying third-party reference art are granted. The attribution
-in `frontend/public/models/caelis-SOURCES.md` remains part of the distribution.
-This license does not revoke any rights validly granted under an earlier license.
+Application code, authoring scripts, the paper plane and the stick fallback use
+the Apache License, Version 2.0. Whale Girl is a fan adaptation by Caelis Bot contributors, based on the concept by 上善无形 and the refinement by ZipZipPipe. Its model, costume and rendered portrait are distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See [full attribution](https://github.com/caelis-labs/caelis-bot/blob/01ac36cc3ea2ef4386a67d18c833acb6020f948d/art/whale-girl/LICENSE.md).
 
-THE ASSETS ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND. TO THE EXTENT
-PERMITTED BY APPLICABLE LAW, THE CONTRIBUTORS ARE NOT LIABLE FOR CLAIMS OR DAMAGES
-ARISING FROM THEIR USE. Contact the Caelis Bot maintainers for additional permissions.
+## Model picker product marks
+
+Caelis uses the header symbol from [Caelis Labs](https://caelis.dev/).
+Codex uses the product icon from [OpenAI](https://openai.com/codex/).
+Antigravity uses the full-color icon from [Google's press assets](https://antigravity.google/press/).
+The marks belong to their respective owners. The [source record](https://github.com/caelis-labs/caelis-bot/blob/01ac36cc3ea2ef4386a67d18c833acb6020f948d/frontend/src/settings/runtime/provider-icons/README.md) identifies the exact files.
+
+## Channel card JavaScript runtime notices
+
+### Goja
+
+```text
+Copyright (c) 2016 Dmitry Panov
+
+Copyright (c) 2012 Robert Krimen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### Regexp2
+
+```text
+The MIT License (MIT)
+
+Copyright (c) Doug Clark
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### Go Sourcemap
+
+```text
+Copyright (c) 2016 The github.com/go-sourcemap/sourcemap Contributors.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### Google pprof
+
+The profile package is distributed under the Apache License, Version 2.0, in the accompanying [LICENSE](https://github.com/caelis-labs/caelis-bot/blob/01ac36cc3ea2ef4386a67d18c833acb6020f948d/LICENSE).
+
+### Go Text
+
+```text
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```

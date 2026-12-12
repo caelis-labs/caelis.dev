@@ -5,14 +5,14 @@ sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/conversation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
 sourcePath: "docs/product.md"
-productVersion: "v0.18.1"
+productVersion: "v0.32.2"
 ---
 
 ## Open the conversation
 
-On desktop, click the character to open or hide chat. Double-click to bring chat and already-open settings forward. Drafts stay in the chat window. The menu bar on macOS and system tray on Windows provide settings, visibility controls and Quit.
+On desktop, click the character to open or hide chat. Drafts stay in the chat window. The menu bar on macOS and system tray on Windows provide settings, visibility controls and Quit.
 
 Send a message or attach a file to provide context. Replies return to the ongoing conversation. When an action needs your decision, review the request before allowing it to continue.
 
@@ -26,7 +26,7 @@ Caelis comes with desktop and Linux packages and connects to your model services
 
 ## Follow longer work
 
-Bot can delegate code, research or document work. Open the task entry beside the character to see progress and completed results. A task card can open its associated external terminal for closer observation; closing that observer does not stop the underlying work. A task’s actual result, rather than its animation, tells you what finished.
+Expand the task pane in chat to review progress, send more instructions or stop work. A task card beside the character opens that same task. Collapsing the pane leaves the task running.
 
 On macOS, **Remote Machines** lets you configure an SSH machine with its own runtime login and default work model. Explicitly ask Bot to use that machine. Accounts and files are not automatically copied, and this is not automatic workload scheduling.
 
@@ -42,7 +42,7 @@ Notebook contains Markdown notes you and Bot can read and edit. Tell Bot which p
 
 Ask for a reminder in the conversation. Scheduling needs the app to remain running and is affected by sleep and notification permissions; it is not an always-on cloud alarm.
 
-Configure supported plugins in Settings, and connect Telegram through **Settings → Messaging** to continue the same Bot conversation. Each service has its own account, permissions and available actions. Only share information appropriate for that service.
+Pair a Weixin or Telegram private chat to receive replies and later task results where you last sent a message. Send a message in the app or Web chat to bring replies back there. The full conversation stays available in both.
 
 ## Make room
 

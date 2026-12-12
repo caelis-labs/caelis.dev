@@ -1,202 +1,146 @@
 {
   "schema": 1,
-  "updated": "2026-10-21",
+  "updated": "2026-12-12",
   "sources": [
     {
       "repo": "caelis",
-      "ref": "744b6f421c9b19ac905c654c0e6afae1126bd297",
-      "version": "v0.73.1",
+      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
+      "version": "v0.93.4",
       "path": "README.md",
-      "sha256": "88e00e883b8e8202335fe429901f623312fc283b3ad61aa88d196d11b76f68de"
+      "sha256": "ffa0eeda98dadda34e81eb03050e6e4a0dc3ff197afc6f47b485a7d4ffcfdca3"
     },
     {
       "repo": "caelis",
-      "ref": "744b6f421c9b19ac905c654c0e6afae1126bd297",
-      "version": "v0.73.1",
+      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
+      "version": "v0.93.4",
       "path": "docs/participants.md",
-      "sha256": "28e68463cf0fe12e683cda889832be4dd3f9e531af94f9ac4892c32be7d0ecb0"
+      "sha256": "82c98ade84790f4caadce5527f5c1529bf0005ff829d8e92cdf7157c2d0a8e99"
     },
     {
       "repo": "caelis",
-      "ref": "744b6f421c9b19ac905c654c0e6afae1126bd297",
-      "version": "v0.73.1",
+      "ref": "7f912a8be5315c1e85e3d17cd0fcedf9509658e1",
+      "version": "v0.93.4",
       "path": "docs/external-acp-agents.md",
-      "sha256": "63e6dfaceb1e34988b56ffbbe9fd1b6ca1e4997b88e5c80caebd13cfdae0c0b9"
+      "sha256": "416531e42b23f692c257596f33b948a956d6b6d4cbdd859002ab7cab04751b5e"
     },
     {
       "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
       "path": "README.md",
-      "sha256": "ffa68887813cfc9203bfdab90b485869749dde85f5f77ee0a4c1995cb777416e"
+      "sha256": "0f4a0498af1fb3afc8a5436d64a746b92351db7a073b28bf7b1a56ce4d7bab6a"
     },
     {
       "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/install.md",
-      "sha256": "89759d0bfb07fc2b1523abc3b6c651fc51bccb9719f1983ce2ac3cd255ebd3f9"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/install.zh-CN.md",
-      "sha256": "20e6b5972c869877265b4fc84fb364717bfe0c371750fc0f0a9ddf41b057da10"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
       "path": "frontend/public/icons/caelis-avatar.png",
       "sha256": "fb58aa27dc9e9483d95ceb9b5b782feaa792142a016a3e2ea159de5fd4fcbca8"
     },
     {
       "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
       "path": "ASSET-LICENSE.md",
-      "sha256": "ce52715ee0af6208c4f842fa44556cf20bf58f492b061fb1cc8531d8835e56b1"
+      "sha256": "24eabd964580b10a8e3f94a6a861abc09ee8ea4dbe8f7c62541093ad47831cb5"
     },
     {
       "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
       "path": "frontend/public/models/caelis-SOURCES.md",
-      "sha256": "fff0c0f1e11ebceb1a83c9a002172765dc9b866842999872c6ea04244ea9ae77"
+      "sha256": "27a427a3c5d4368728eb9e4b1597ab0c2f6d141a354e6fa4f9fc5d14d9aca5bd"
+    },
+    {
+      "repo": "caelis-bot",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
+      "path": "resources/caelis-runtime/release.json",
+      "sha256": "a341c764e5059daec9f94c782ae28f7b824c645775b367f270108219d984dff6"
+    },
+    {
+      "repo": "caelis-bot",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
+      "path": "docs/release.md",
+      "sha256": "1533252e9269a0d6ea390412f1c755c94d2149eebb7f294614d48766dc2268b8"
+    },
+    {
+      "repo": "caelis-bot",
+      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+      "version": "v0.32.2",
+      "path": "docs/product.md",
+      "sha256": "7a9b2f56197e01dbd0849f584b23455b080bd92a4e01c7108dc9a3e4b7231050"
     },
     {
       "repo": "acp-go-sdk",
-      "ref": "ed838d76cc0bca458732e15a457235c55a4d6642",
-      "version": "v1.4.0",
+      "ref": "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6",
+      "version": "v1.12.1",
       "path": "README.md",
-      "sha256": "10a7ea75923f8da2a826385e7d64b09f3a6c528152070f306b3632f37de5a3ce"
+      "sha256": "cf22f9d09e07c0765d9310118bd8656a4f71efcccdba13089faf8cc3379bd55c"
     },
     {
       "repo": "acp-go-sdk",
-      "ref": "ed838d76cc0bca458732e15a457235c55a4d6642",
-      "version": "v1.4.0",
+      "ref": "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6",
+      "version": "v1.12.1",
       "path": "docs/upgrading-to-v1.4.0.md",
       "sha256": "7fa17a8f942e6a1bec42b32e168ca62e8bdb82a53809d287a7566f2abece2ea0"
     },
     {
       "repo": "acp-go-sdk",
-      "ref": "ed838d76cc0bca458732e15a457235c55a4d6642",
-      "version": "v1.4.0",
+      "ref": "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6",
+      "version": "v1.12.1",
       "path": "example/minimal-agent/main.go",
       "sha256": "a8b63213988a26f2516d748a406c3c2a5cfef71bfa0b92ddfd3be710553aff3f"
     },
     {
       "repo": "acp-go-sdk",
-      "ref": "ed838d76cc0bca458732e15a457235c55a4d6642",
-      "version": "v1.4.0",
+      "ref": "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6",
+      "version": "v1.12.1",
       "path": "example/client/main.go",
       "sha256": "12952ecbe86448e3b81ed293303a08cb892906fceb072c9ee95567318a842659"
     },
     {
-      "repo": "memory",
-      "ref": "847c4699f8e59cf3ea53e16df0726a4420b13c80",
-      "version": "v0.6.1",
+      "repo": "desktop-world",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
       "path": "README.md",
-      "sha256": "ac1f81438b90d2c967db57374a9f8dfee3ba88a2d0dd0d3e4a93e39f70eb6d25"
-    },
-    {
-      "repo": "memory",
-      "ref": "847c4699f8e59cf3ea53e16df0726a4420b13c80",
-      "version": "v0.6.1",
-      "path": "docs/memory-v0.6-migration.md",
-      "sha256": "0be70b220f478fc60bf75b218d92c0169d7682904e662e9bedd191e8438e402a"
-    },
-    {
-      "repo": "memory",
-      "ref": "847c4699f8e59cf3ea53e16df0726a4420b13c80",
-      "version": "v0.6.1",
-      "path": "docs/memory-v0.6.1-release.md",
-      "sha256": "aeba8c71839fceea42dbaa1cd3d6989f0ef1374ccb0e3dfdc3dbd9a799a3eb79"
-    },
-    {
-      "repo": "memory",
-      "ref": "847c4699f8e59cf3ea53e16df0726a4420b13c80",
-      "version": "v0.6.1",
-      "path": "docs/memory-v0.6-facts.md",
-      "sha256": "a2e9d9b23ed7799084e53fc3fc234753a53bcad7b5cc41d26c1eda68a4ebcef5"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/product.md",
-      "sha256": "34df291af16e4e06a9fda7e6a9b4f8fde250ea861a6ce98d46404176fa4f1968"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/windows-release.md",
-      "sha256": "0c4a069c602245aa66465aad2e758300b49a57367bd257e538f1a48c6d90197d"
+      "sha256": "aa489e9ff59daf2a8bbb867c05d50f1e0885eb2d3006b43c80f158b29736aa93"
     },
     {
       "repo": "desktop-world",
-      "ref": "977afec748845c05c294b01318c926db60826378",
-      "version": "v0.1.2",
-      "path": "README.md",
-      "sha256": "043ed3ead91c8548d6d6e09588afde0ab30050035a566afbdbfd560eca7af627"
-    },
-    {
-      "repo": "desktop-world",
-      "ref": "977afec748845c05c294b01318c926db60826378",
-      "version": "v0.1.2",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
       "path": "docs/install.md",
-      "sha256": "39f1ec63fe1b817ee9c0459b65e108688b47212a622761378bcdb91bf44f5e27"
+      "sha256": "5070ca24221d26cf53ebe49de49ec2119286e46270acd61131b2eefaa4d2cd9b"
     },
     {
       "repo": "desktop-world",
-      "ref": "977afec748845c05c294b01318c926db60826378",
-      "version": "v0.1.2",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
       "path": "NOTICE",
-      "sha256": "a2c0cd8c0878d724f2e9e43a6102d424eff0bb11959ab2ece89fec382d39ceb2"
+      "sha256": "2e661be069233679cb330572d19817dd3b7eb18b0fee4059a19d73ae074ac300"
     },
     {
       "repo": "desktop-world",
-      "ref": "977afec748845c05c294b01318c926db60826378",
-      "version": "v0.1.2",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "0c19ee782e35a21f777828151ddc3b6959c9c9587ec5b432cb95280d758b6d2b"
+      "sha256": "9c81b3bf5e5055bc95f2f77cc18fc9150ee0cfb3e33360ef106613d955c24b63"
     },
     {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/install.linux.md",
-      "sha256": "15bb40574196403cd523036045ad01602c08d65cf204fcf131b5b8163e8b4997"
+      "repo": "desktop-world",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
+      "path": "docs/product-matrix.md",
+      "sha256": "038f93e9942ee3644ae6906a5c29a1924a8f50e5d96003c5b9e28328a684245c"
     },
     {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/install.windows.md",
-      "sha256": "0e6c43523a55648b30ad98cb6c9ecd495b83291228604acc7ac6aa3629413ae3"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "docs/headless-web.md",
-      "sha256": "d39a886bce0c5418d76560d22789d1efb4b49f63043b17d37e9a55c6100b2625"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "resources/caelis-runtime/release.json",
-      "sha256": "9594823853f18e1b70f27a2f810ed532f6bb1f763c04d18e119a10316d9689c8"
-    },
-    {
-      "repo": "caelis-bot",
-      "ref": "1acfd0b9ecc50a9270ce321e90365b152221491a",
-      "version": "v0.18.1",
-      "path": "resources/desktop-world/release.json",
-      "sha256": "e786b9924ca7eba9585892e1b1437071f47192cb48bdea9b9e9390aeeea8ae64"
+      "repo": "desktop-world",
+      "ref": "72e00136751137a16b8d5c4bed1100edfe4f0740",
+      "version": "v0.7.2",
+      "path": "docs/install-caelis.md",
+      "sha256": "40715cde6dde861c53eed8d3cfb51e557e5c2681a19aff985e37b5ad6a563e3e"
     }
   ]
 }

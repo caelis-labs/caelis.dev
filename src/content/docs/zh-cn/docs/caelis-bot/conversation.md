@@ -5,14 +5,14 @@ sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/conversation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
 sourcePath: "docs/product.md"
-productVersion: "v0.18.1"
+productVersion: "v0.32.2"
 ---
 
 ## 打开对话
 
-桌面版单击角色打开或隐藏聊天，双击唤回聊天及已打开的设置。草稿保留在聊天窗口。macOS 菜单栏和 Windows 系统托盘提供设置、显示隐藏与退出入口。
+桌面版单击角色打开或隐藏聊天，也可以从菜单栏唤回聊天。草稿保留在聊天窗口。macOS 菜单栏和 Windows 系统托盘提供设置、显示隐藏与退出入口。
 
 发送消息或附上文件，回复会回到持续的对话中。遇到需要你决定的操作，先核对请求再确认继续。
 
@@ -26,7 +26,7 @@ Linux Headless/Web 版在浏览器中使用聊天、文件和设置，关闭网�
 
 ## 跟进较长的工作
 
-Bot 可以委派代码、研究或文档任务。打开角色旁的任务入口，查看进展和完成结果。任务卡片可以打开关联的外部终端以便观察；关闭观察终端不会停止后台工作。是否完成以实际结果为准，角色动画只负责表达状态。
+在聊天窗口展开任务栏，查看进展、补充要求或停止工作。点击桌面角色旁的任务卡片会打开原任务。收起任务栏后，工作仍会继续。
 
 macOS 的**远程机器**支持配置 SSH 机器，为其单独登录 Runtime 并选择默认工作模型，再在对话中明确指定使用哪台机器。账号和文件不会自动复制，也不会自动分配到远端。
 
@@ -42,7 +42,7 @@ Notebook 保存可由你和 Bot 阅读、修改的 Markdown 笔记。告诉它�
 
 可以在对话中安排提醒。调度要求应用保持运行，并受休眠和通知权限影响，不是持续在线的云端闹钟。
 
-在设置中添加支持的插件，通过**消息渠道**连接 Telegram，继续同一个 Bot 对话。各服务的账号、权限和可执行操作各不相同，请按需分享信息。
+配对微信或 Telegram 私聊后，回复和稍后完成的任务结果会推送到最近发来消息的渠道。在 App 或 Web 主对话发言即可切回本地。完整记录始终可以在 App 和 Web 查看。
 
 ## 腾出桌面空间
 

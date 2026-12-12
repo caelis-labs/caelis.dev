@@ -1,6 +1,6 @@
 ---
-title: "Build something with us."
-description: "Guides, examples, and references for every project in the constellation."
+title: "Project guides"
+description: "Choose a project for setup instructions, examples and reference material."
 tableOfContents: false
 prev: false
 next: false

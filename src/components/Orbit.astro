@@ -1,0 +1,81 @@
+---
+const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,248,4],[431,38,4]];
+---
+<div class="orbit" aria-hidden="true">
+  <svg viewBox="0 0 640 520" fill="none">
+    <g stroke="currentColor" stroke-width=".85">
+      <circle cx="320" cy="260" r="224" opacity=".28" stroke-dasharray="2 6"/>
+      <circle cx="320" cy="260" r="203" opacity=".2"/>
+      <g transform="rotate(-24 320 260)">
+        <ellipse cx="320" cy="260" rx="317" ry="77" opacity=".8"/>
+        <ellipse cx="320" cy="260" rx="296" ry="64" opacity=".35"/>
+        <circle cx="57" cy="217" r="5" fill="currentColor"/>
+        <circle cx="611" cy="290" r="3.5" fill="currentColor"/>
+      </g>
+    </g>
+    <g fill="currentColor">
+      {stars.map(([x,y,r]) => <path transform={`translate(${x} ${y}) scale(${r})`} d="M0 -1Q.07 -.07 .8 0Q.07 .07 0 1Q-.07 .07 -.8 0Q-.07 -.07 0 -1"/>)}
+    </g>
+    <circle cx="320" cy="260" r="172" fill="url(#sphere)"/>
+    <defs>
+      <radialGradient id="sphere" cx=".22" cy=".12" r=".94">
+        <stop stop-color="#f4f5ff"/>
+        <stop offset=".43" stop-color="#b8bbff"/>
+        <stop offset=".73" stop-color="#7173f5"/>
+        <stop offset=".95" stop-color="#3334a5"/>
+        <stop offset="1" stop-color="#545ce1"/>
+      </radialGradient>
+    </defs>
+  </svg>
+  <canvas width="960" height="960"></canvas>
+  <svg viewBox="0 0 640 520" fill="none">
+    <g transform="rotate(-24 320 260)" stroke="currentColor">
+      <path d="M3 260a317 77 0 0 0 634 0" stroke-width="1.4"/>
+      <path d="M24 260a296 64 0 0 0 592 0" stroke-width=".8" opacity=".6"/>
+      <path d="M3 260a317 77 0 0 0 634 0" stroke="#fff" stroke-width="1.6" stroke-dasharray="325 900" stroke-dashoffset="-160"/>
+    </g>
+    <g class="moon">
+      <circle cx="523" cy="165" r="28" fill="url(#sphere)"/>
+      <circle cx="523" cy="165" r="34" stroke="currentColor" opacity=".3"/>
+    </g>
+    <circle cx="118" cy="390" r="11" fill="url(#sphere)"/>
+  </svg>
+</div>
+
+<script>
+  // Draw the planet's engraved bands once. CSS moves the layers independently.
+  const context = document.querySelector<HTMLCanvasElement>('.orbit canvas')?.getContext('2d');
+  if (context) {
+    let seed = 42;
+    const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    context.translate(480, 480);
+    context.rotate(-Math.PI / 7.5);
+    for (let row = -183; row <= 183; row++) {
+      const latitude = row * Math.PI / 368;
+      const radius = Math.cos(latitude);
+      const band = Math.sin(row * .08) * .3 + random() * .7;
+      for (let x = -radius; x < radius; x += .005) {
+        const z = Math.sqrt(radius * radius - x * x);
+        const wave = Math.sin(12 * x + row * .045 + z * 4) + Math.sin(19 * x + z * 9);
+        const y = Math.sin(latitude) + z * (.18 + .022 * wave);
+        const light = row < -60 || (band > .42 && row < 78);
+        context.fillStyle = light ? '#ffffff' : '#16165b';
+        context.globalAlpha = .12 + .56 * random() * (1 - z * .45);
+        const size = random() * 3.1 + .8;
+        context.fillRect(x * 476 + random() * 2, y * 460 + random() * 3, size, size);
+      }
+    }
+  }
+</script>
+
+<style>
+  .orbit { width: 100%; aspect-ratio: 640/520; position: relative; justify-self: center; color: var(--accent); pointer-events: none; }
+  .orbit svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  canvas { position: absolute; width: 53.75%; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .orbit { animation: orbit-in 1.1s both; }
+    .moon { animation: drift 9s ease-in-out infinite alternate; }
+    @keyframes orbit-in { from { opacity: 0; transform: scale(.96); } }
+    @keyframes drift { to { transform: translate(-18px, -34px); } }
+  }
+</style>

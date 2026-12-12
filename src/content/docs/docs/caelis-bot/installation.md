@@ -1,16 +1,16 @@
 ---
-title: "Install CaelisBot"
+title: "Install Caelis Bot"
 description: "Choose macOS or Windows desktop, or Linux Headless/Web, then connect a model."
 sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/installation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.md"
-productVersion: "v0.18.1"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourcePath: "docs/release.md"
+productVersion: "v0.32.2"
 ---
 
-Current stable release: [v0.18.1](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1). Includes Caelis Core 0.73.1; desktop packages use Desktop World 0.1.2.
+On Apple Silicon, the app requires macOS 13.3 or later. Caelis Computer Use requires macOS 14.2 or later.
 
 [macOS](#macos-apple-silicon) · [Windows](#windows-x64) · [Linux / WSL Headless + Web](../linux/)
 

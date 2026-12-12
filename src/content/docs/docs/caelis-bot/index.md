@@ -1,16 +1,16 @@
 ---
-title: "CaelisBot overview"
+title: "Caelis Bot overview"
 description: "A desktop companion for conversations, files and everyday tasks."
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/index.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
 sourcePath: "README.md"
-productVersion: "v0.18.1"
+productVersion: "v0.32.2"
 ---
 
-CaelisBot puts a small, expressive character on your desktop. Ask for help, share a file, follow background work and review actions that need your decision.
+Caelis Bot puts a small, expressive character on your desktop. Ask for help, share a file, follow background work and review actions that need your decision.
 
 ## Choose your desktop
 
@@ -20,14 +20,12 @@ CaelisBot puts a small, expressive character on your desktop. Ask for help, shar
 - **Connections:** use the included Caelis or your own local Codex installation. Complete the selected model service’s login before chatting.
 - **Languages:** English and Simplified Chinese, selectable in Settings.
 
-[Download for macOS](/download/caelis-bot/) · [SHA-256](/download/caelis-bot/?asset=checksum) · [Windows downloads](https://ohmybot.si/#download) · [Linux setup](./linux/) · [v0.18.1 release notes](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1)
+[Download for macOS](/download/caelis-bot/) · [SHA-256](/download/caelis-bot/?asset=checksum) · [Windows downloads](https://ohmybot.si/#download) · [Linux setup](./linux/) · [v0.32.2 release notes](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.32.2)
 
 Windows packages are not Authenticode signed. See [installation](./installation/) for requirements and first launch, then [conversations, models and tools](./conversation/).
 
 ## One companion, several ways to work
 
-Keep editable notes in Notebook, ask for reminders while the app is running, capture and annotate a screen region, and connect supported plugins. Telegram can join the same Bot conversation. These features depend on your chosen models, services and permissions; the app download does not include a model-service subscription.
-
-CaelisBot is available as a desktop application and a Linux Headless/Web edition. It is different from the `caelis bot` terminal command.
+Keep editable notes in Notebook, ask for reminders while the app is running, capture and annotate a screen region, and connect supported plugins. Weixin and Telegram can join the same Bot conversation. These features depend on your chosen models, services and permissions; the app download does not include a model-service subscription.
 
 Code uses Apache-2.0. Finished character assets use a separate [asset license](./reference/character-assets/).

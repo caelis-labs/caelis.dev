@@ -5,9 +5,9 @@ sidebar: {"order": 4}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/sessions.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "7f912a8be5315c1e85e3d17cd0fcedf9509658e1"
 sourcePath: "README.md"
-productVersion: "v0.72.2"
+productVersion: "v0.93.4"
 ---
 
 ## 恢复对话

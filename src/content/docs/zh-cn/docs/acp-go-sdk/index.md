@@ -5,9 +5,9 @@ sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/acp-go-sdk/index.md"
 project: "acp-go-sdk"
 sourceRepo: "acp-go-sdk"
-sourceRef: "ed838d76cc0bca458732e15a457235c55a4d6642"
+sourceRef: "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6"
 sourcePath: "README.md"
-productVersion: "v1.4.0"
+productVersion: "v1.12.1"
 ---
 
 ACP Go SDK 是产品中立、由社区维护的 Go SDK。可用于实现智能体，也可以将客户端连接到本地智能体进程。

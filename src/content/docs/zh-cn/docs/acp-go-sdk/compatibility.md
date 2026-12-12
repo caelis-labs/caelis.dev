@@ -5,22 +5,26 @@ sidebar: {"order": 4}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/acp-go-sdk/compatibility.md"
 project: "acp-go-sdk"
 sourceRepo: "acp-go-sdk"
-sourceRef: "ed838d76cc0bca458732e15a457235c55a4d6642"
+sourceRef: "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6"
 sourcePath: "README.md"
-productVersion: "v1.4.0"
+productVersion: "v1.12.1"
 ---
 
 ## 三种版本，各有含义
 
 | 标识 | 本文档对应版本 |
 | --- | --- |
-| Go 模块发布 | v1.4.0 |
-| ACP v1 类型来源 schema | schema-v1.23.0 |
+| Go 模块发布 | v1.12.1 |
+| ACP v1 类型来源 schema | schema-v1.38.0 |
 | 协商的 wire protocol | ACP v1 |
 
 升级模块不等于协商了另一种协议。初始化时检查可选能力，不能因为类型存在就假定所有智能体都支持对应方法。
 
-## 升级到 v1.4
+## 稳定版与实验版
+
+根包使用稳定的 ACP v1。草案 v2 单独放在 `experimental/v2` 中，需要显式引入。
+
+### 历史迁移参考（v1.4）
 
 阅读[对应版本的升级指南](../reference/upgrading-to-v1-4/)，对照公开 API 检查处理器、生成类型和子进程生命周期。
 

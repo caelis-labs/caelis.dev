@@ -1,35 +1,23 @@
 ---
 title: "Get started"
-description: "A CUA-based Computer Use plugin for agent hosts."
+description: "Install the runtime and skill together, then try a read-only task."
 project: "desktop-world"
-productVersion: "v0.1.2"
+productVersion: "v0.7.2"
 sourceRepo: "desktop-world"
-sourceRef: "977afec748845c05c294b01318c926db60826378"
-sourcePath: "README.md"
+sourceRef: "72e00136751137a16b8d5c4bed1100edfe4f0740"
+sourcePath: "docs/install.md"
 ---
 
-## 1. Choose the published package
+## Choose an installation method
 
-Open [Desktop World Releases](https://github.com/caelis-labs/desktop-world/releases) and choose the v0.1.2 release for your platform. Download `dtw-darwin-arm64` for macOS Apple Silicon (macOS 14+) or `dtw-windows-amd64.exe` for Windows x64, with its matching checksum. Each executable contains the plugin and its CUA worker; no Rust, Python or Node setup is required for installation.
+Check the [platform requirements](../). For Caelis, DSH, agy, OpenCode, Pi or Grok Build, follow the [official installer guide](https://github.com/caelis-labs/desktop-world/blob/main/install.md) to prepare a stable package, verify it and confirm setup. In Caelis, follow the [plugin registration steps](https://github.com/caelis-labs/desktop-world/blob/v0.7.2/docs/install-caelis.md) and start a new session.
 
-The README may link an earlier tested release. Use the release page and its notes to identify the package you intend to install.
+Other hosts with stdio MCP and skill support can run `dtw mcp` and load `skills/dtw` from the same verified package. Skip manual registration if the plugin already provides the server.
 
-## 2. Connect a supported agent
+## Observe before acting
 
-Your agent's CLI must already be installed. After checking the download, follow the [official installation guide](https://github.com/caelis-labs/desktop-world/blob/v0.1.2/docs/install.md): `dtw install agy` for Antigravity or `dtw install claude` for Claude Code. A compatible plugin host can use `dtw install plugin --to <new-directory>`.
+Open a temporary document and ask your agent for a read-only check.
 
-On macOS, grant Accessibility and Screen Recording to the application that launches the agent, then restart it. Windows may require the x64 Visual C++ runtime; its executable is not Authenticode signed.
+> Use Desktop World to describe the current editor window, document title and visible controls. Do not click or type.
 
-## 3. Observe before acting
-
-Start a fresh agent session and ask:
-
-> Use Desktop World to inspect my open browser window and describe its controls. Do not click or type.
-
-Then try a small action in a temporary document and ask the agent to verify the visible result. Keep foreground focus and system permission prompts in mind.
-
-## Platform notes
-
-Windows has known display-scaling, modal-dialog and uncertain-focus limitations tracked in [issue #36](https://github.com/caelis-labs/desktop-world/issues/36). Do not blindly repeat an uncertain action. Mixed-DPI displays, elevated apps and arbitrary app coverage are not established by these checks.
-
-Read the [v0.1.2 release notes](https://github.com/caelis-labs/desktop-world/releases/tag/v0.1.2). For Caelis, export the standard Plugin to a permanent directory and follow the [official Caelis installation steps](https://github.com/caelis-labs/desktop-world/blob/v0.1.2/docs/install.md#caelis). Bot manages its own bundled copy through Bot updates.
+Once you confirm the window, try editing a line, saving a new copy and reopening it for verification. Input can take foreground focus or use the pointer. If an action has an uncertain outcome, inspect the state before repeating it.

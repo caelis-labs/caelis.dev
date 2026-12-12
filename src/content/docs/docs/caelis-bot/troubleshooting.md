@@ -5,9 +5,9 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/troubleshooting.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
 sourcePath: "README.md"
-productVersion: "v0.18.1"
+productVersion: "v0.32.2"
 ---
 
 ## The character appears, but chat does not start

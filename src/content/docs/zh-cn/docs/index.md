@@ -1,6 +1,6 @@
 ---
-title: "从这里，开始创造。"
-description: "每个项目的使用指南、示例与参考资料，都在这里。"
+title: "项目文档"
+description: "选择项目，查看安装步骤、使用示例和参考资料。"
 tableOfContents: false
 prev: false
 next: false

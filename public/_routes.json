@@ -10,7 +10,15 @@
     "/zh-cn/projects/caelis-app",
     "/zh-cn/projects/caelis-app/*",
     "/zh-cn/docs/caelis-app",
-    "/zh-cn/docs/caelis-app/*"
+    "/zh-cn/docs/caelis-app/*",
+    "/projects/memory",
+    "/projects/memory/*",
+    "/docs/memory",
+    "/docs/memory/*",
+    "/zh-cn/projects/memory",
+    "/zh-cn/projects/memory/*",
+    "/zh-cn/docs/memory",
+    "/zh-cn/docs/memory/*"
   ],
   "exclude": []
 }

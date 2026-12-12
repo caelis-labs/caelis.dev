@@ -5,9 +5,9 @@ sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/acp-go-sdk/quickstart.md"
 project: "acp-go-sdk"
 sourceRepo: "acp-go-sdk"
-sourceRef: "ed838d76cc0bca458732e15a457235c55a4d6642"
+sourceRef: "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6"
 sourcePath: "README.md"
-productVersion: "v1.4.0"
+productVersion: "v1.12.1"
 ---
 
 Go 工具链要求以所选发布版本的 `go.mod` 为准。
@@ -31,7 +31,7 @@ Go 模块版本、schema 版本与协商的 wire protocol 版本是不同的标�
 ```sh
 git clone https://github.com/caelis-labs/acp-go-sdk.git
 cd acp-go-sdk
-git checkout ed838d76cc0bca458732e15a457235c55a4d6642
+git checkout f57653e43aca8c1b892e65a7e9e9618b26a3d1e6
 go build -o .artifacts/minimal-agent ./example/minimal-agent
 go run ./example/client -agent ./.artifacts/minimal-agent
 ```
