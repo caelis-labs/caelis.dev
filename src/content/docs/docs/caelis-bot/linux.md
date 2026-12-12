@@ -30,7 +30,7 @@ You can [save and inspect the script](https://releases.caelis.dev/caelis-bot/ins
 Open `http://127.0.0.1:9317` on that machine. Closing the browser leaves accepted work running while the service and machine remain running.
 
 1. Choose **Caelis** to connect a model service or reuse an authenticated model. Caelis CLI is included.
-2. To use **Codex**, choose **Install Codex**, then **Sign in with ChatGPT**. Complete the displayed device-code sign-in on the official verification page. Codex and a model subscription are not bundled.
+2. For another runtime, check the available options in Connections & Models and follow the installation and sign-in prompts. Model subscriptions are separate.
 3. Model addresses, paths, files and accounts refer to the **machine running the service**, including when your browser is elsewhere.
 
 Caelis experimental features follow Core’s current configuration, initially disabled by default. Only your explicit changes are saved; opening settings does not enable them.

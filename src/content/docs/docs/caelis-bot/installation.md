@@ -43,7 +43,7 @@ Requires systemd user services, Python 3, OpenSSL and bubblewrap; WSL must have 
 
 ## Connect and start chatting
 
-1. Choose an available runtime in the first-run guide. Desktop and Linux packages include **Caelis**. To use **Codex** or **Antigravity**, install it and sign in on the machine that will run the work.
+1. Choose an available runtime in the first-run guide. Desktop and Linux packages ship with the Caelis CLI. For another runtime, follow the connection prompts to install it and sign in on the execution machine.
 2. Connect a model service and complete its login. If a usable connection already exists, select a model and continue. The download does not include provider credits or a subscription.
 3. On desktop, choose optional screenshot and image-pinning tools, enter your assistant’s name and optional introduction, then start chatting once the connection is ready.
 

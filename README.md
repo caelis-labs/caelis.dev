@@ -26,7 +26,7 @@ npm run preview
 
 Build verifies pinned source checksums, imports reference pages, prepares assets, creates the static pages and Pagefind index, then generates social images and page-specific CSP hashes. It does not download documentation or fonts. `check` runs Astro diagnostics and contract tests against the completed build. `verify` checks internal links and anchors, language counterparts, canonical URLs, social metadata and dimensions, installation-script byte equality, project order, and size budgets. Its report is written to `.artifacts/verification.json`.
 
-Browser acceptance covers desktop and mobile layouts, both themes, language and project navigation, search, installation tabs/copy feedback, video playback, and browser console errors. Automated output checks do not prove production crawler behavior or native device behavior.
+Browser acceptance covers desktop and mobile layouts, both themes, language and project navigation, search, installation tabs/copy feedback, star harp playback, chime export and browser console errors. Automated output checks do not prove production crawler behavior or native device behavior.
 
 ## Deploy to Cloudflare Pages
 

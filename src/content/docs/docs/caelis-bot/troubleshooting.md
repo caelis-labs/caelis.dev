@@ -12,7 +12,7 @@ productVersion: "v0.33.0"
 
 ## Chat or task delegation fails to start
 
-Open **Settings → Connections & Models** and check the selected runtimes, accounts and models for both chat and background work. Caelis is bundled. Codex and Antigravity require separate installations and sign-in. If only remote tasks fail, check that the [other Bot](../conversation/) is online, has authorized your connection and has the requested runtime and model configured.
+Check the runtimes, accounts and models for both chat and background work in **Settings → Connections & Models**. Confirm that each runtime is available and signed in on the machine running the task. For remote tasks, check that [Caelis Bot on the target machine](../conversation/) is online, has authorized your connection and has the requested runtime and model configured.
 
 ## macOS blocks first launch
 

@@ -1,6 +1,6 @@
 ---
 title: "Caelis Bot overview"
-description: "Coordinate Caelis, Codex and Antigravity through one personal agent."
+description: "Caelis Bot is an orchestration layer for multiple harness runtimes. It brings conversations, tasks and approvals into one workspace."
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/index.md"
 project: "caelis-bot"
@@ -10,25 +10,27 @@ sourcePath: "docs/product.md"
 productVersion: "v0.33.0"
 ---
 
-Tell Caelis Bot what you want to accomplish. It breaks the work into tasks and delegates them to independent background agents called Workers. Keep talking to Bot while they run, check progress, add instructions or review a request for approval.
+Caelis Bot routes conversations and tasks to the runtimes you select and brings progress, questions and results back to your workspace. The connected runtimes manage sessions, call models, run tools and enforce permissions.
 
 [Install Caelis Bot](./installation/) · [Configure runtimes and tasks](./conversation/)
 
+## From everyday conversations to background work
+
+Organize notes and set reminders in chat, or delegate longer jobs to background Workers. You can choose runtimes and models independently for the main conversation and for Workers. Keep chatting while work runs, or open a task to add instructions, answer questions or review an approval request.
+
+Each conversation runtime keeps its own history. Record project conventions and preferences in the shared Markdown Notebook. Pair Weixin or Telegram to follow up from your phone.
+
 ## One code review on two machines
 
-Say you use Caelis for the main conversation and have Codex installed locally. A second Bot on build-01 has access to Antigravity and has authorized your connection. Both machines have the same commit checked out.
+Suppose your computer and a remote machine called build-01 have the same commit checked out. The Caelis Bot installation on build-01 has authorized your connection. In the main conversation, you could ask for a review like this.
 
-> Have Codex check this change locally for breaks in the old API. Run the compatibility tests with Antigravity on build-01. Match each finding to the relevant test result.
+> Check this change locally for breaks in the old API. Run the compatibility tests on build-01. Match each finding to the relevant test result.
 
-- **The main conversation** keeps your goal and acceptance criteria. Bot delegates the work, checks both results and reports back to you.
-- **Each Worker** uses its own session, workspace and tools. You can ask one Worker a follow-up question or stop just that task.
-- **The execution machine** supplies the files, accounts and models. Work runs locally unless you explicitly choose an authorized remote machine.
+- **The runtime handling your conversation** plans the work and summarizes the findings when both results come back.
+- **Caelis Bot** routes the tasks to the designated machines, displays progress and sends your answers and approval decisions back to the original tasks.
+- **Background Workers** run in separate sessions and workspaces using their host machines’ files, tools and accounts. You can follow up on one task or stop it independently.
 
-You decide how to divide the work. Choose an available harness (agent runtime) and model independently for the main conversation and new tasks. Continuing a task keeps its original machine and runtime even if you change the defaults.
-
-## Stay involved
-
-You and Bot can edit Markdown notes in Notebook to keep track of project conventions and preferences. Each conversation runtime keeps its own history and shares the same Notebook. Pair Weixin or Telegram to send instructions and receive results on your phone.
+Work runs locally unless you explicitly select an authorized remote machine. Continuing a task keeps its original machine and runtime even if you change the defaults.
 
 ## Choose a platform
 
@@ -36,6 +38,6 @@ You and Bot can edit Markdown notes in Notebook to keep track of project convent
 - **Windows** offers an x64 installer and portable ZIP for Windows 10 22H2 or later with Microsoft Edge WebView2. Windows packages are not Authenticode signed.
 - **Linux / WSL** offers a headless service on amd64 and arm64 with a browser interface.
 
-Caelis is bundled. Codex and Antigravity require their own installation and login on the machine running the work. Features depend on the runtime, platform and account. Model subscriptions are separate.
+Check Connections & Models on the execution machine for available runtimes and models. Features depend on the runtime, platform and account. Model subscriptions are separate.
 
 [Download for macOS](/download/caelis-bot/) · [SHA-256](/download/caelis-bot/?asset=checksum) · [Windows downloads](https://ohmybot.si/#download) · [Linux setup](./linux/) · [v0.33.0 release notes](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.33.0)

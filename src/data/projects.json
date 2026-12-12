@@ -59,44 +59,44 @@
     "kind": "application",
     "sourceRef": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
     "en": {
-      "label": "Personal agent",
-      "tagline": "One personal agent, multiple harnesses.",
-      "description": "Choose Caelis, Codex or Antigravity independently for chat and background work. Bot breaks down your goal into tasks and delegates them locally or to an authorized machine you choose. Track progress, review requests and get results in one place.",
-      "short": "Coordinate Caelis, Codex and Antigravity across local and remote tasks through one personal agent.",
+      "label": "Runtime orchestration",
+      "tagline": "One workspace for multiple harnesses.",
+      "description": "Choose separate runtimes for chat and background work. Take notes and set reminders while a review runs locally and tests run remotely. Track progress, approvals and results in one place.",
+      "short": "Orchestrate conversations and tasks across runtimes and machines.",
       "cta": "Meet Caelis Bot",
       "features": [
         [
-          "Choose who does the work",
-          "Plan with Caelis and have Codex implement the changes in a separate workspace. Choose a runtime and model for each new task."
+          "Choose runtimes independently",
+          "Plan in one runtime and use another to carry out the work. Each task has its own session and workspace."
         ],
         [
-          "Choose where it runs",
-          "Work runs locally by default. Once another Bot authorizes the connection, you can direct tasks to that machine to use its own accounts, tools and files."
+          "Choose where work runs",
+          "Tasks run locally by default. Once a remote installation of Caelis Bot authorizes your connection, you can assign tasks to that machine and use its tools and files."
         ],
         [
-          "Pick up the original task",
-          "Follow progress, answer questions and review approvals. Continuing a task keeps its original machine and runtime even after you change the defaults."
+          "Pick up where you left off",
+          "Follow progress, add instructions and review requests. Keep project conventions in shared notes and pair a messaging app to follow up from your phone."
         ]
       ]
     },
     "zh-cn": {
-      "label": "常驻个人智能体",
-      "tagline": "一个常驻智能体，统一调度多种 Harness。",
-      "description": "主对话和后台任务可分别选用 Caelis、Codex 或 Antigravity。Bot 把目标拆成任务，交给本机或你指定的远程机器执行。你可以在同一处查看进度、处理审批、接收结果。",
-      "short": "在同一个 Bot 里调度 Caelis、Codex 和 Antigravity，跟进本机和远程任务。",
+      "label": "多运行时编排",
+      "tagline": "一个工作台，编排多种 Harness。",
+      "description": "主对话和后台任务可以使用不同的运行时。你在对话里整理笔记、安排提醒时，本机可以审查代码，远端可以跑测试。进度、审批和结果都在同一处。",
+      "short": "编排多种运行时，统一管理对话和跨机器任务。",
       "cta": "认识 Caelis Bot",
       "features": [
         [
-          "分别选择对话和执行环境",
-          "用 Caelis 讨论方案，让 Codex 在独立的工作区里实现。你可以为新任务单独选择运行时和模型。"
+          "为对话和任务分别选择运行时",
+          "主对话可以用一个运行时讨论方案，后台任务用另一个运行时执行。每项任务都有自己的会话和工作区。"
         ],
         [
-          "把任务交给指定机器",
-          "默认在本机执行。连接另一台机器上的 Bot 并获得授权后，可以指定它用自己的账号、工具和文件完成工作。"
+          "在不同机器上工作",
+          "默认在本机执行。连接远程机器上的 Caelis Bot 并获得授权后，可以指定任务在远端运行，使用那台机器上的工具和文件。"
         ],
         [
-          "在原任务上接着做",
-          "查看进度、回答问题或确认操作。即使更改默认配置，继续任务时仍使用原来的机器和运行时。"
+          "随时接着做",
+          "在工作台查看进度、补充要求或处理审批。通过共享笔记保留项目约定，配对消息渠道后也能从手机跟进。"
         ]
       ]
     }

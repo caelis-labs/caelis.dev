@@ -117,10 +117,13 @@ const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来'
   #cli :global(.install-box) { --muted: var(--sky-copy); --ink: var(--sky-ink); }
   #cli :global(.install-tabs) { margin-bottom: 10px; }
   #cli :global(.install-panel) { background: var(--glass); border-color: var(--rim); backdrop-filter: blur(18px); min-height: 64px; padding-block: 9px; border-radius: 13px; }
-  #cli :global(code) { font-size: clamp(14px,1.12vw,16px); white-space: pre-wrap; overflow-wrap: anywhere; }
+  #cli :global(code) { font-size: clamp(14px,1.12vw,16px); white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: balance; }
   .sky [hidden], :global(html:not(.js)) .instrument { display: none; }
   .sky:not([data-ready]) .instrument { visibility: hidden; }
   .instrument { text-align: center; font-size: 16px; }
+  @media (min-width: 851px) {
+    .instrument { scroll-margin-top: 72px; }
+  }
   .map { position: relative; margin: 0 16px; height: clamp(260px, 23vw, 340px); }
   .lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sky-line); stroke-width: 1.35px; }
   .instrument button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; min-height: 44px; }
@@ -160,6 +163,7 @@ const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来'
     .core-heading > span { font-size: 14px; }
     .transport button { padding-inline: 12px; }
     #cli :global(.install-tabs) { gap: 20px; }
+    #cli :global(.install-panel) { padding-inline: 14px 8px; gap: 6px; }
   }
   @media (max-width: 850px) {
     .core-layout { grid-template-columns: minmax(0,1fr); max-width: 650px; padding-block: 80px 160px; gap: 24px; }
@@ -169,8 +173,8 @@ const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来'
     .core-copy p { font-size: 17px; margin-block: 16px; }
     #cli { margin-top: 26px; }
     #cli h3 { font-size: 20px; }
-    #cli :global(.install-panel) { padding: 8px 8px 8px 14px; gap: 6px; }
-    #cli :global(code) { font-size: 13px; text-wrap: balance; }
+    #cli :global(.install-panel) { padding-block: 8px; }
+    #cli :global(code) { font-size: 13px; }
     .core-copy p { max-width: none; }
     .instrument { font-size: 15px; }
     .star { width: 44px; height: 44px; }

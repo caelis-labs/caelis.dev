@@ -12,12 +12,12 @@ productVersion: "v0.33.0"
 
 ## Choose a harness for chat and for work
 
-Open **Settings → Connections & Models**. A harness is the runtime that manages sessions, tools and permissions. The model handles reasoning and generates replies. Caelis is bundled. Codex and Antigravity use their own installations and accounts on the machine running the work.
+Choose an available runtime and model under **Settings → Connections & Models**. Caelis Bot orchestrates conversations and tasks. Each connected harness runtime manages sessions, calls models and tools, and handles permissions. The model handles reasoning and generates replies.
 
 - **Main conversation** settings determine which runtime and model talk to you and plan the work. Each runtime keeps its own conversation history and shares the same Notebook.
 - **Background tasks** can follow the main conversation settings or use a separate default runtime and model. For a new task, you can also specify a model and reasoning effort from the options available on the target machine.
 
-For example, you can plan a change with Caelis and have Codex implement it. If you then change the default for new work to Antigravity, Codex continues the original task. Each runtime has its own tools, approval flow and model options.
+For example, while a code review is running, you can choose a different runtime for a new test run. The review continues on the original runtime. Tools, approval flows and model options vary by runtime.
 
 ## Follow a task
 

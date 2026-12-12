@@ -19,7 +19,7 @@ export const ui = {
   en: {
     projects: 'Projects', docs: 'Documentation', github: 'GitHub', theme: 'Switch theme', menu: 'Open navigation', close: 'Close navigation',
     skip: 'Skip to content', all: 'All projects', explore: 'Explore Caelis', readDocs: 'Read the docs', learn: 'Explore the project',
-    intro: 'Caelis is an open source agent runtime. Caelis Bot coordinates work across runtimes and machines.',
+    intro: 'Caelis is an open source agent runtime. Caelis Bot orchestrates conversations and tasks across runtimes.',
     collection: 'Our projects',
     collectionText: 'Four open source projects for working with agents and building your own.',
     building: 'Build with agents',
@@ -30,7 +30,7 @@ export const ui = {
   'zh-cn': {
     projects: '项目', docs: '文档', github: 'GitHub', theme: '切换主题', menu: '打开导航', close: '关闭导航',
     skip: '跳转到正文', all: '所有项目', explore: '探索 Caelis', readDocs: '阅读文档', learn: '了解项目',
-    intro: 'Caelis 是开源的智能体运行内核。用 Caelis Bot，你可以在一处管理不同运行时和多台机器上的任务。',
+    intro: 'Caelis 是开源的智能体运行内核。Caelis Bot 统一编排多种运行时，管理对话和任务。',
     collection: '开源项目',
     collectionText: '从使用智能体到开发自己的应用，四个开源项目供你选择。',
     building: '开发与集成',
