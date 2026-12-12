@@ -1,6 +1,6 @@
 ---
 title: "Caelis overview"
-description: "A local collaboration workspace for models and ACP agents."
+description: "An open source agent runtime for the terminal, ACP clients and Go applications."
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis/index.md"
 project: "caelis"
@@ -10,7 +10,9 @@ sourcePath: "README.md"
 productVersion: "v0.94.0"
 ---
 
-Caelis brings models and ACP-compatible agents into one local Session. Participants keep their own conversations, exchange findings, and continue working as you steer the task.
+Caelis is an open source agent harness. Its terminal interface, one-shot commands and ACP server share the services that manage tools, approvals and durable sessions. You can also embed the [Go Agent SDK](https://github.com/caelis-labs/caelis/tree/v0.94.0/agent-sdk) in your own application and supply your own tools, policies and storage.
+
+When you close a terminal connected to a managed or remote Host, accepted work can keep running. Reconnect to the same Host and data directory to [resume your session](./sessions/). An embedded Host stops with its process.
 
 ## Start in three steps
 

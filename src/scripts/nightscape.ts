@@ -3,7 +3,11 @@ export function paintSky(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const { clientWidth: w, clientHeight: h } = canvas;
-  const scale = Math.min(devicePixelRatio, 2);
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const palette = getComputedStyle(canvas);
+  const page = palette.getPropertyValue('--page').trim();
+  const valley = palette.getPropertyValue('--valley').trim();
+  const scale = Math.min(devicePixelRatio, 2, 3400/w);
   canvas.width = Math.round(w * scale);
   canvas.height = Math.round(h * scale);
   ctx.scale(scale, scale);
@@ -11,17 +15,23 @@ export function paintSky(canvas: HTMLCanvasElement) {
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const noise = () => random() + random() + random() - 1.5;
 
+  // Keep the mountains below the controls, even on tall, single-column layouts.
+  const landscape = Math.min(1, (w <= 850 ? 490 : 760) / h);
+  const level = (y: number) => 1 - (1 - y) * landscape;
   const horizon = ctx.createLinearGradient(0, 0, 0, h);
   for (const [offset, color] of [
-    [0, '#070a20'], [.42, '#191e50'], [.64, '#404185'], [.78, '#9267a0'],
-    [.84, '#efac97'], [1, '#171b40'],
+    [0, page], [.35, dark ? '#11142f' : '#e9e9ff'],
+    [level(.67), dark ? '#272c60' : '#c4ccff'], [level(.78), dark ? '#62548f' : '#edddfc'],
+    [level(.87), dark ? '#efac97' : '#ffeadf'], [1, valley],
   ] as const) horizon.addColorStop(offset, color);
   ctx.fillStyle = horizon;
   ctx.fillRect(0, 0, w, h);
 
   // Soft nebulae and fine dust form a diagonal band through the star field.
-  const band = (x: number) => h * (.95 - x / w * .88);
-  ctx.globalCompositeOperation = 'screen';
+  const band = (x: number) => h * (w <= 850 ? .88 - x / w * .39 : .95 - x / w * .88);
+  ctx.save();
+  ctx.globalCompositeOperation = dark ? 'screen' : 'multiply';
+  ctx.globalAlpha = (dark ? .72 : .42) * Math.min(1, w / h);
   for (let i = 0; i < 380; i++) {
     const x = random() * w;
     const y = band(x) + noise() * h * .24;
@@ -32,8 +42,9 @@ export function paintSky(canvas: HTMLCanvasElement) {
     ctx.fillStyle = glow;
     ctx.fillRect(x-radius, y-radius, radius*2, radius*2);
   }
-  ctx.fillStyle = '#e7eeff';
-  for (let i = 0; i < w*h / 42; i++) {
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = dark ? '#e7eeff' : '#ffffff';
+  for (let i = 0; i < Math.min(w*h / 55, 30000); i++) {
     const x = random() * w;
     const y = i % 3 ? band(x) + noise() * h * .21 : random() * h;
     const size = .45 + Math.pow(random(), 7) * (i % 3 ? .7 : 1.35);
@@ -44,8 +55,12 @@ export function paintSky(canvas: HTMLCanvasElement) {
       ctx.fillRect(x-2, y+.5, 6, .75);
     }
   }
-  ctx.globalCompositeOperation = 'source-over';
-  ctx.globalAlpha = 1;
+  ctx.restore();
+  const mist = ctx.createLinearGradient(0, 0, 0, .26*h);
+  mist.addColorStop(0, page);
+  mist.addColorStop(1, page + '00');
+  ctx.fillStyle = mist;
+  ctx.fillRect(0, 0, w, .26*h);
 
   // Subdivide each ridge so its silhouette stays sharp across screen sizes.
   const ridge = (peaks: number[], color: string, trees = false) => {
@@ -62,10 +77,11 @@ export function paintSky(canvas: HTMLCanvasElement) {
         return;
       }
       const mid = (x + end) / 2;
-      const high = (y + next) / 2 + noise() * (end - x) * .19;
+      const high = (y + next) / 2 + noise() * Math.min(end - x, h*.09) * .15;
       edge(x, y, mid, high);
       edge(mid, high, end, next);
     };
+    peaks = peaks.map(level);
     const step = w / (peaks.length - 1);
     peaks.slice(1).forEach((v, i) => edge(i*step, peaks[i]*h, (i+1)*step, v*h));
     ctx.lineTo(w, peaks[peaks.length-1]*h);
@@ -73,8 +89,13 @@ export function paintSky(canvas: HTMLCanvasElement) {
     ctx.fillStyle = color;
     ctx.fill();
   };
-  ridge([.8,.76,.78,.68,.74,.76,.7,.81,.79,.81,.75,.71,.76], '#4b4075');
-  ridge([.71,.83,.76,.74,.85,.8,.85,.83,.88,.84,.81,.74,.68], '#282956');
-  ridge([.78,.86,.81,.87,.82,.87,.92,.89,.91,.92,.87,.86,.79], '#171932');
-  ridge([.81,.85,.92,.91,.93,.98,.94,.95,.98,.94,.9,.85,.84], '#080b1c', true);
+  ridge([.79,.76,.81,.85,.8,.75,.81,.78,.84,.86,.8,.74,.77], dark ? '#534d83' : '#c6b8e6');
+  ridge([.84,.86,.83,.82,.87,.79,.86,.87,.9,.85,.84,.81,.73], dark ? '#2b2c5a' : '#b1addd');
+  ridge([.84,.88,.83,.88,.83,.87,.92,.89,.91,.92,.87,.86,.79], dark ? '#1c1f46' : '#9898cf');
+  ridge([.82,.85,.92,.91,.93,.98,.94,.95,.98,.94,.9,.85,.84], dark ? '#101126' : '#878dc3', true);
+  const fog = ctx.createLinearGradient(0, level(.84)*h, 0, .997*h);
+  fog.addColorStop(0, valley + '00');
+  fog.addColorStop(1, valley);
+  ctx.fillStyle = fog;
+  ctx.fillRect(0, level(.84)*h, w, h);
 }

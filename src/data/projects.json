@@ -8,44 +8,44 @@
     "kind": "application",
     "sourceRef": "e14680c55b19310a050a0710059e67434dcca425",
     "en": {
-      "label": "Terminal workspace",
-      "tagline": "Different minds.\nOne shared direction.",
-      "description": "Bring agents into one terminal. Split the work, follow each conversation and steer the team as you go.",
-      "short": "Coordinate models and ACP agents in a local terminal session.",
+      "label": "Agent Harness Core",
+      "tagline": "One runtime, many clients.",
+      "description": "An open source runtime for AI agents. Caelis manages model calls, tools, approvals and sessions. Run it from a terminal, connect an ACP client or embed the runtime in your Go app.",
+      "short": "An open source agent runtime for the terminal, ACP clients and Go applications.",
       "cta": "Start with Caelis",
       "features": [
         [
-          "Your team, your choice",
-          "Connect model services and ACP agents, then choose models for the main conversation and collaborators."
+          "Work survives the window",
+          "On a managed or remote host, closing the terminal leaves accepted work running. Use /resume on the same host to pick up the session."
         ],
         [
-          "Tools that fit your workspace",
-          "Use files, commands, MCP servers, skills and plugins. Approvals and workspace trust keep decisions visible."
+          "Agents can talk directly",
+          "Native participants and compatible ACP agents can exchange messages within a session while keeping their own conversation histories."
         ],
         [
-          "Continue or automate",
-          "Resume a saved session, work alongside participants, or run a prompt with text, JSON or streaming output."
+          "Build with the runtime",
+          "The Go SDK lets you supply your own model access, tools, storage and policies. Caelis also runs as an ACP server."
         ]
       ]
     },
     "zh-cn": {
-      "label": "终端协作工作区",
-      "tagline": "不同的智能，\n共同的方向。",
-      "description": "在同一个终端里分配任务，分栏查看各个智能体的对话，随时补充要求。",
-      "short": "在本地终端会话里协调多个模型和 ACP 智能体。",
+      "label": "Agent Harness Core",
+      "tagline": "同一套运行时，多种接入方式。",
+      "description": "开源的智能体运行内核，统一管理模型调用、工具执行、审批和会话。可以直接在终端使用，通过 ACP 接入编辑器，或用 Go SDK 嵌入自己的应用。",
+      "short": "开源的智能体运行内核，可在终端使用，也能嵌入 Go 应用。",
       "cta": "开始使用 Caelis",
       "features": [
         [
-          "由你组建的团队",
-          "连接模型服务与 ACP 智能体，为主对话和协作者选择合适的模型。"
+          "关掉终端，任务继续",
+          "使用托管或远程 Host 时，关掉终端不会取消已接收的任务。回到同一台 Host，用 /resume 继续原会话。"
         ],
         [
-          "适合工作空间的工具",
-          "使用文件、命令、MCP、技能和插件，通过审批与工作空间信任管理重要决定。"
+          "让智能体直接交流",
+          "同一会话里，原生参与者与支持协作工具的 ACP 智能体可以互发消息，各自保留对话历史。"
         ],
         [
-          "继续对话，也能自动化",
-          "恢复已有会话，与参与者协作，或运行单次请求并取得文本、JSON 或流式输出。"
+          "嵌入你的应用",
+          "通过 Go SDK 接入自己的模型服务、工具、会话存储和执行策略。也可以运行 caelis acp，对外提供 ACP 服务。"
         ]
       ]
     }
@@ -59,10 +59,10 @@
     "kind": "application",
     "sourceRef": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
     "en": {
-      "label": "A little closer to you",
-      "tagline": "Chat here.\nFollow up on the go.",
-      "description": "Delegate tasks on your desktop, then follow up in Telegram or Weixin. On Linux, use your browser.",
-      "short": "Delegate tasks from your desktop or browser and follow up in chat.",
+      "label": "Desktop companion",
+      "tagline": "A companion for the work you leave running.",
+      "description": "Give your desktop companion a meeting transcript and ask for action items. Close the chat while it works, then follow up from Weixin or Telegram once connected.",
+      "short": "A desktop companion with background tasks and a notebook you can edit.",
       "cta": "Meet Caelis Bot",
       "features": [
         [
@@ -80,10 +80,10 @@
       ]
     },
     "zh-cn": {
-      "label": "离你更近一点",
-      "tagline": "桌面上交代任务，\n手机上跟进进展。",
-      "description": "在桌面上交代任务，用微信或 Telegram 跟进。Linux 用户可以直接在浏览器里使用。",
-      "short": "在桌面或浏览器中委派任务，用微信或 Telegram 跟进。",
+      "label": "常驻桌面的个人助手",
+      "tagline": "收起聊天窗口，工作还在继续。",
+      "description": "把会议记录交给桌面上的小伙伴，让它整理待办。收起聊天窗口，它会在后台继续工作。连接微信或 Telegram 后，出门也能接着聊。",
+      "short": "常驻桌面的个人助手，能在后台处理任务，和你共用一本可编辑的笔记。",
       "cta": "认识 Caelis Bot",
       "features": [
         [

@@ -7,7 +7,7 @@ editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/d
 
 | Your goal | Start here |
 | --- | --- |
-| Work with models and coding agents in a terminal | [Caelis](/docs/caelis/) |
+| Run agents in the terminal, serve ACP clients or embed a Go runtime | [Caelis](/docs/caelis/) |
 | Keep an agent-powered companion on your desktop | [Caelis Bot](/docs/caelis-bot/) |
 | Build an ACP agent or client in Go | [ACP Go SDK](/docs/acp-go-sdk/) |
 | Operate desktop apps through MCP | [Desktop World](/docs/desktop-world/) |

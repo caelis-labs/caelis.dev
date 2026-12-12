@@ -14,8 +14,7 @@
   --header: #fafaffe8;
   --button: #ffffff50;
   --hero-glow: #e8e8fa75;
-  --bot-surface: #eeedfa;
-  --bot-ring: #d5d2de;
+  --valley: #eeecff;
   --media-shadow: 0 18px 65px -35px #24254240;
   --sans: 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
@@ -36,7 +35,6 @@
   --header: #0b0c12e6;
   --button: #ffffff04;
   --hero-glow: #33356445;
-  --bot-surface: #1b1927;
-  --bot-ring: #343044;
+  --valley: #101126;
   --media-shadow: 0 18px 70px -30px #00000095;
 }

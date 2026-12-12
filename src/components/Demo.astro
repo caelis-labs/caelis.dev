@@ -1,66 +1,70 @@
 ---
 import Icon from './Icon.astro';
-import { projects, localePath, type Locale } from '../data/site';
+import Install from './Install.astro';
+import { projects, localePath, projectURL, repository, type Locale } from '../data/site';
 
-const { lang = 'en' } = Astro.props as { lang?: Locale };
+const { lang = 'en', home = false } = Astro.props as { lang?: Locale; home?: boolean };
 const en = lang === 'en';
-const label = en ? 'Team demo' : '协作演示';
-const agents = [
-  {
-    name: 'Vega',
-    replies: en ? ['I mapped the Big Dipper.', 'I mapped the Northern Crown.'] : ['星图已按北斗七星排列。', '星图已换成北冕座。'],
-    actions: en ? ['Try the Northern Crown', 'Back to the Big Dipper'] : ['换成北冕座', '换回北斗七星'],
-  },
-  {
-    name: 'Lyra',
-    replies: en ? ['Each star plays a harp note.', 'Each star rings like a bell.'] : ['每颗星对应一个竖琴音。', '现在每颗星都会响起钟声。'],
-    actions: en ? ['Switch to bells', 'Switch to harp'] : ['改用钟声', '换回竖琴'],
-  },
-];
+const core = projects[0];
+const repo = repository(core);
+const Title = home ? 'h2' : 'h1';
 const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来', '咪', '嗦', '啦', '高音哆', '高音来'];
 ---
-<section id="demo-video" class="sky" aria-label={label}>
+<section id={home ? 'projects' : 'top'} class="sky" aria-labelledby="caelis-heading">
   <canvas aria-hidden="true"></canvas>
-  <div class="dialogue">
-    <div class="session"><Icon name="terminal"/> Caelis {projects[0].version} <span>{label}</span></div>
-    <h3>{en ? 'Turn seven stars into a playable instrument.' : <>用七颗星，<br/>做一架能弹的琴。</>}</h3>
-    {agents.map(({name, replies, actions}) => (
-      <div class="agent">
-        <p><strong>{name}</strong><span aria-live="polite" data-alt={replies[1]}>{replies[0]}</span></p>
-        <button type="button" class="steer">
-          <Icon name="swap" size={17}/><span data-alt={actions[1]}>{actions[0]}</span>
-        </button>
+  <div class="container core-layout">
+    <div class="core-copy reveal">
+      <div class="core-heading">
+        <Title id="caelis-heading">Caelis<span class="heading-period">.</span></Title>
+        <span>{core[lang].label}</span>
       </div>
-    ))}
-    <noscript><a href={localePath(lang, '/docs/caelis/participants/')}>{en ? 'Explore participants' : '了解参与者协作'} ↗</a></noscript>
-  </div>
-  <div class="instrument">
-    <div class="map" role="group" aria-label={en ? 'Play the stars' : '弹奏星星'}>
-      <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polyline vector-effect="non-scaling-stroke" />
-        <line vector-effect="non-scaling-stroke"/>
-      </svg>
-      {notes.map((note, i) => (
-        <button class="star" type="button" aria-label={note + ' · ' + (i+1)} aria-keyshortcuts={String(i+1)}>
-          <svg viewBox="-24 -24 48 48" aria-hidden="true">
-            <path d="M0-23Q1-2 19 0Q1 1 0 23Q-1 1-19 0Q-1-2 0-23"/>
-            <circle r="4"/>
-          </svg>
-          <span>{i+1}</span>
-        </button>
-      ))}
+      <p>{core[lang].description}</p>
+      <div class="core-links">
+        {home && <a class="text-link" href={projectURL(core,lang)}>{en ? 'Inside Caelis' : '了解内核'}<Icon name="arrow" size={17}/></a>}
+        <a class="text-link" href={localePath(lang,'/docs/caelis/')}><Icon name="book" size={17}/>{en ? 'Docs' : '文档'}</a>
+        <a class="text-link" href={repo}><Icon name="github" size={17}/>GitHub</a>
+        {!home && <a class="text-link" href={repo + '/releases/tag/' + core.version}>{core.version}<Icon name="external" size={15}/></a>}
+      </div>
+      <div id="cli">
+        <h3><a href={localePath(lang,'/docs/caelis/installation/')}>{en ? 'Install Caelis' : '安装 Caelis'}<Icon name="arrow" size={18}/></a></h3>
+        <Install lang={lang}/>
+      </div>
     </div>
-    <div class="transport">
-      <button type="button" class="listen" data-replay={en ? 'Replay' : '回放旋律'} data-stop={en ? 'Stop' : '停止'}>
-        <Icon name="play"/><Icon name="stop"/><span>{en ? 'Play example' : '试听一段'}</span>
-      </button>
+    <div class="instrument" id="demo-video" role="group" aria-label={en ? 'Star harp · Web demo' : '星空琴 · 网页演示'}>
+      <div class="map" role="group" aria-label={en ? 'Play the stars' : '弹奏星星'}>
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline vector-effect="non-scaling-stroke" />
+          <line vector-effect="non-scaling-stroke"/>
+        </svg>
+        {notes.map((note, i) => (
+          <button class="star" type="button" aria-label={note + ' · ' + (i+1)} aria-keyshortcuts={String(i+1)}>
+            <svg viewBox="-24 -24 48 48" aria-hidden="true">
+              <path d="M0-23Q1-2 19 0Q1 1 0 23Q-1 1-19 0Q-1-2 0-23"/>
+              <circle r="4"/>
+            </svg>
+            <span>{i+1}</span>
+          </button>
+        ))}
+      </div>
       <div class="phrase">
-        <span class="hint">{en ? 'Tap, glide or press 1–7' : '点按、滑奏或按数字键 1–7'}</span>
+        <span class="hint">{en ? 'Tap a star or play with keys 1–7' : '点按星星，或用数字键 1–7 弹奏'}</span>
         <span class="sequence" hidden></span>
-        <button type="button" class="clear" aria-label={en ? 'Clear melody' : '清空旋律'} title={en ? 'Clear melody' : '清空旋律'} hidden><Icon name="reset"/></button>
+        <button type="button" class="clear" aria-label={en ? 'Clear melody' : '清空旋律'} title={en ? 'Clear melody' : '清空旋律'} hidden><Icon name="reset" size={18}/></button>
       </div>
+      <div class="transport">
+        <button type="button" class="listen" data-replay={en ? 'Replay' : '回放'} data-stop={en ? 'Stop' : '停止'}>
+          <Icon name="play" size={18}/><Icon name="stop" size={18}/><span>{en ? 'Play' : '试听'}</span>
+        </button>
+        <button type="button" class="steer" title={en ? 'Switch constellation' : '切换星图'}>
+          <span data-alt={en ? 'Crown' : '北冕座'}>{en ? 'Dipper' : '北斗七星'}</span><Icon name="swap" size={16}/>
+        </button>
+        <button type="button" class="steer" title={en ? 'Switch instrument' : '切换音色'}>
+          <span data-alt={en ? 'Bells' : '钟声'}>{en ? 'Harp' : '竖琴'}</span><Icon name="swap" size={16}/>
+        </button>
+      </div>
+      {home && <a class="handoff" href="#companion">{en ? 'Turn this melody into a chime' : '把这段旋律做成提示音'}<Icon name="arrow" size={16}/></a>}
+      <span role="status" class="audio-error" hidden>{en ? 'Audio unavailable. You can still play the lights.' : '声音不可用，仍可点亮星星。'}</span>
     </div>
-    <span role="status" class="audio-error" hidden>{en ? 'Audio unavailable. You can still play the lights.' : '声音不可用，仍可点亮星星。'}</span>
   </div>
 </section>
 
@@ -72,105 +76,120 @@ const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来'
 
 <style>
   .sky {
+    --sky-ink: #252445;
+    --sky-copy: #393a5c;
+    --sky-line: #656bbdcc;
+    --star: #4d4cc1;
+    --glass: #ffffff88;
+    --rim: #25245938;
     position: relative;
     isolation: isolate;
-    display: grid;
-    grid-template-columns: 40% 60%;
-    overflow: hidden;
-    color: #fafaff;
-    background: #0b0e23;
-    border-radius: clamp(12px, 1.6vw, 22px);
-    box-shadow: var(--media-shadow);
+    background: linear-gradient(var(--page),var(--valley));
+    color: var(--sky-ink);
   }
-  canvas, .sky::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
-  .sky::before {
-    content: ''; z-index: -1;
-    background: linear-gradient(90deg, #080a1cf5, #0a0c21cf 26%, transparent 59%);
+  :global([data-theme=dark]) .sky {
+    --sky-ink: #fafaff;
+    --sky-copy: #e0e2ff;
+    --sky-line: #dde8ff9e;
+    --star: #fff;
+    --glass: #0d102d88;
+    --rim: #d9dfff40;
   }
-  .dialogue { padding: clamp(30px, 4vw, 64px) 0 clamp(36px, 4.4vw, 64px) clamp(30px, 4.2vw, 66px); }
-  .session { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 15px var(--mono); color: #d6d9ff; }
-  .session span { border-left: 1px solid #ffffff45; padding-left: 13px; margin-left: 3px; font: 500 14px var(--sans); }
-  .sky h3 { word-break: normal; font-size: clamp(26px, 2.65vw, 38px); line-height: 1.3; margin: 30px 0 36px; letter-spacing: -.032em; }
-  .agent + .agent { margin-top: 22px; }
-  .agent p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: #e7e7fa; }
-  strong { font: 600 16px var(--mono); margin-right: 14px; color: #b5b7ff; }
-  .agent:last-of-type strong { color: #a1e5fa; }
-  .sky button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; }
-  .sky button:focus-visible { outline-color: #fff; }
-  .sky [hidden] { display: none; }
-  .sky:not([data-ready]) :is(.instrument,button) { visibility: hidden; }
-  :global(html:not(.js)) .sky :is(.instrument,button) { display: none; }
-  .sky .steer {
-    min-height: 44px; margin-top: 10px; gap: 8px; padding: 6px 15px;
-    border-radius: 9px; font-size: 15px; line-height: 1.5; font-weight: 550;
-    color: #f4f4ff; background: #ffffff0d; border: 1px solid #ccceff47;
-    transition: background .2s;
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .sky::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,var(--page),transparent 66%); mask-image: linear-gradient(black 22%, #000c 62%, transparent 90%); }
+  .core-layout {
+    display: grid; grid-template-columns: minmax(0, .98fr) minmax(0, 1fr);
+    gap: clamp(44px, 6vw, 104px); align-items: center;
+    padding-block: clamp(90px, 9vw, 154px) clamp(170px, 16vw, 270px);
+    min-height: min(92svh,940px);
   }
-  .steer:hover { background: #ffffff22; }
-  .steer :global(svg) { transition: transform .4s; }
-  .steer:hover :global(svg) { transform: rotate(180deg); }
-  .instrument { display: grid; grid-template-rows: minmax(260px, 1fr) auto; gap: 14px; padding: 5% 7% 6% 4%; }
-  .map { position: relative; margin: 0 12px; }
-  .lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ddedff9e; stroke-width: 1.3px; }
-  .star {
-    position: absolute; width: 48px; height: 48px; translate: -50% -50%; border-radius: 50%;
-    color: white; touch-action: none; user-select: none; -webkit-user-select: none;
-  }
-  .star svg { pointer-events: none; fill: currentColor; filter: drop-shadow(0 0 5px #d4e2ff) drop-shadow(0 0 12px #748aff); transition: scale .25s; }
-  .star::before,.star::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid #d2dcff61; }
-  .star::before { background: radial-gradient(#e0eeff80, #768aff1a 70%); animation: breathe 3.5s alternate ease-in-out infinite; }
+  .core-heading { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: baseline; }
+  #caelis-heading { font-size: clamp(56px,6.4vw,92px); letter-spacing: -.065em; line-height: 1.08; }
+  .core-heading > span { font: 16px var(--mono); color: var(--accent); }
+  .core-copy p { max-width: 31em; font-size: clamp(18px,1.4vw,21px); color: var(--sky-copy); margin-block: 23px; }
+  .core-links { display: flex; align-items: center; gap: 10px 26px; flex-wrap: wrap; }
+  .core-links .text-link { min-height: 40px; gap: 8px; }
+  .core-links a:hover, .handoff:hover { color: var(--accent); }
+  #cli { margin-top: clamp(32px,3.2vw,56px); }
+  #cli h3 { font-size: 22px; margin-bottom: 9px; }
+  #cli h3 a { display: inline-flex; align-items: center; gap: 10px; }
+  #cli h3 a:hover { color: var(--accent); }
+  #cli :global(.install-box) { --muted: var(--sky-copy); --ink: var(--sky-ink); }
+  #cli :global(.install-tabs) { margin-bottom: 10px; }
+  #cli :global(.install-panel) { background: var(--glass); border-color: var(--rim); backdrop-filter: blur(18px); min-height: 64px; padding-block: 9px; border-radius: 13px; }
+  #cli :global(code) { font-size: clamp(14px,1.12vw,16px); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sky [hidden], :global(html:not(.js)) .instrument { display: none; }
+  .sky:not([data-ready]) .instrument { visibility: hidden; }
+  .instrument { text-align: center; font-size: 16px; }
+  .map { position: relative; margin: 0 16px; height: clamp(260px, 23vw, 340px); }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--sky-line); stroke-width: 1.35px; }
+  .instrument button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; min-height: 44px; }
+  .star { position: absolute; width: 48px; height: 48px; translate: -50% -50%; border-radius: 50%; color: var(--star); touch-action: none; user-select: none; -webkit-user-select: none; }
+  .star svg { width: 100%; pointer-events: none; fill: currentColor; filter: drop-shadow(0 0 5px #e1edff) drop-shadow(0 0 12px #748aff); transition: scale .25s; }
+  .star::before,.star::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid var(--rim); }
+  .star::before { background: radial-gradient(#e0eeff80,#768aff1a 70%); animation: breathe 3.5s alternate ease-in-out infinite; }
   .star::after { opacity: 0; }
   .star:nth-child(odd)::before { animation-delay: -2.25s; }
-  .star span { position: absolute; top: calc(100% + 1px); font: 15px var(--mono); text-shadow: 0 1px 4px #04061f; }
-  .star:hover svg,.star:focus-visible svg { scale: 1.25; }
+  .star span { position: absolute; top: 100%; color: var(--sky-ink); font: 15px var(--mono); }
+  .star:hover svg, .star:focus-visible svg { scale: 1.25; }
   .star.lit { color: #fff1b0; }
   .star.lit svg { scale: 1.5; filter: drop-shadow(0 0 8px #ffd58b) drop-shadow(0 0 25px #ffcb81); }
-  .star.lit::after { border-color: #ffedb3; animation: ring .74s ease-out; }
+  .star.lit::after { border-color: #ffda79; animation: ring .74s ease-out; }
   @keyframes ring { from { scale: .6; opacity: 1; } to { scale: 3; opacity: 0; } }
   @keyframes breathe { to { scale: 1.28; opacity: .5; } }
-  .transport,.phrase { display: flex; align-items: center; justify-content: center; }
-  .transport { color: white; font-size: 15px; gap: 20px; min-height: 48px; }
-  .phrase { gap: 6px; text-shadow: 0 1px 3px #000; }
-  .sky .listen { min-height: 46px; padding: 8px 19px; gap: 8px; background: #f5f5ff; color: #161731; border-radius: 24px; font-weight: 650; transition: transform .2s; }
-  .listen:hover { transform: translateY(-2px); }
+  .transport,.phrase,.handoff { display: flex; align-items: center; justify-content: center; min-height: 44px; gap: 10px; }
+  .phrase { color: var(--sky-copy); margin-bottom: 8px; }
+  .transport { font-weight: 570; }
+  .transport button { padding: 6px 16px; gap: 8px; border-radius: 30px; transition: background .24s, transform .24s; }
+  .transport button:hover { transform: translateY(-2px); }
+  .transport .steer { background: var(--glass); border: 1px solid var(--rim); }
+  .steer :global(svg) { transition: transform .45s; }
+  .steer:hover :global(svg) { transform: rotate(180deg); }
+  .transport .listen { background: var(--ink); color: var(--page); }
   .listen :global(svg) { fill: currentColor; }
   .listen:not([data-playing]) :global(svg:nth-child(2)), .listen[data-playing] :global(svg:first-child) { display: none; }
-  .sequence { font: 17px var(--mono); letter-spacing: .28em; color: #ffefbc; }
-  .sky .clear { width: 44px; height: 44px; }
-  .audio-error { font-size: 14px; text-align: center; }
+  .handoff { margin: 16px auto 0; width: fit-content; font-weight: 600; }
+  .handoff :global(svg) { transform: rotate(90deg); transition: translate .25s; }
+  .handoff:hover :global(svg) { translate: 0 4px; }
+  .sequence { font: 18px var(--mono); letter-spacing: .23em; }
+  .clear { width: 44px; }
   .map.enter .lines { animation: trace 1.8s ease-out both; }
   @keyframes trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  @media (max-width: 960px) {
-    .sky { grid-template-columns: 44% 56%; }
-    .instrument { padding-inline: 3% 6%; }
-    .transport { gap: 12px; font-size: 14px; }
-    .sequence { letter-spacing: .15em; }
-    .session { font-size: 13px; gap: 7px; }
-    .session span { font-size: 13px; }
+  @media (max-width: 1060px) {
+    .core-layout { gap: 38px; }
+    .core-heading > span { font-size: 14px; }
+    .transport button { padding-inline: 12px; }
+    #cli :global(.install-tabs) { gap: 20px; }
   }
-  @media (max-width: 800px) {
-    .sky { grid-template-columns: minmax(0, 1fr); }
-    .sky::before { background: linear-gradient(#090c1de0, #090c1db3 39%, transparent 65%); }
-    .dialogue { padding: 26px 24px 0; }
-    .session { font-size: 13px; gap: 6px; }
-    .session span { font-size: 13px; padding-left: 8px; }
-    .sky h3 { margin: 18px 0 20px; font-size: clamp(22px, 5vw, 28px); }
-    .agent + .agent { margin-top: 12px; }
-    .agent p { font-size: 15px; }
-    .sky .steer { margin-top: 5px; font-size: 14px; min-height: 42px; }
-    .instrument { grid-template-rows: auto auto; padding: 0 14px 22px; gap: 8px; }
-    .map { height: clamp(244px, 59vw, 340px); }
+  @media (max-width: 850px) {
+    .core-layout { grid-template-columns: minmax(0,1fr); max-width: 650px; padding-block: 80px 160px; gap: 24px; }
+    .sky::before { background: linear-gradient(var(--page),transparent 65%); }
+    .map { height: 240px; }
+    .core-heading { gap: 8px 16px; }
+    .core-copy p { font-size: 17px; margin-block: 16px; }
+    #cli { margin-top: 26px; }
+    #cli h3 { font-size: 20px; }
+    #cli :global(.install-panel) { padding: 8px 8px 8px 14px; gap: 6px; }
+    #cli :global(code) { font-size: 13px; text-wrap: balance; }
+    .core-copy p { max-width: none; }
+    .instrument { font-size: 15px; }
     .star { width: 44px; height: 44px; }
     .star svg { width: 36px; }
     .star::before,.star::after { inset: 7px; }
-    .sky .listen { padding-inline: 14px; }
-    .sequence { font-size: 15px; letter-spacing: .11em; }
   }
-  @media (max-width: 450px) {
-    .dialogue { padding-inline: 18px; }
-    .instrument { padding-inline: 7px; }
-    .transport { flex-direction: column; gap: 7px; }
-    .phrase { min-height: 44px; }
-    .hint { font-size: 14px; }
+  @media (max-width: 440px) {
+    .transport { gap: 6px; }
+    .transport button { padding: 5px 10px; font-size: 14px; gap: 5px; }
+    .core-links { gap: 5px 16px; }
+    .core-links .text-link { font-size: 15px; }
+    #cli :global(.install-tabs) { gap: 14px; }
+    #cli :global(.install-tabs button) { font-size: 14px; }
+  }
+  @media (max-width: 374px) {
+    .transport button { padding-inline: 8px; }
+    .core-heading > span { width: 100%; }
+    #cli :global(code) { font-size: 12px; }
+    .core-links { gap: 4px 12px; }
+    #caelis-heading { font-size: 48px; }
   }
 </style>

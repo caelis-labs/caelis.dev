@@ -54,17 +54,10 @@ p { text-wrap: pretty; }
 .button.secondary { border-color: var(--line-strong); background: var(--button); }
 .button.secondary:hover { background: var(--surface); border-color: var(--muted); }
 .section { padding-block: clamp(72px, 7vw, 108px); }
-.section-heading { display: grid; justify-content: space-between; align-items: center; gap: clamp(40px, 5vw, 80px); margin-bottom: 48px;  grid-template-columns: auto minmax(0, 1fr);}
-.section-heading h2,.bot-copy h2 { font-size: clamp(44px, 4.3vw, 64px); }
 .heading-period { color: var(--accent); }
-.section-heading-copy { max-width: 610px; justify-self: end; color: var(--muted); font-size: clamp(18px, 1.25vw, 21px);  line-height: 1.75;}
-.section-heading-copy p { text-wrap: balance; }
-.section-heading-copy .text-link { margin-top: 22px; color: var(--ink);  font-size: 1rem;}
 .text-link { display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 560; }
 .text-link svg { transition: transform .2s; }
 .text-link:hover svg { transform: translateX(4px); }
-.feature-bottom { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr); align-items: center; gap: clamp(40px, 4vw, 72px); margin-top: 56px; }
-.feature-bottom h3 { font-size: clamp(24px, 1.85vw, 30px); letter-spacing: -.03em;  line-height: 1.4;}
 .install-box { min-width: 0; }
 .install-tabs { display: flex; gap: 28px; margin-bottom: 16px; }
 .install-tabs button { background: none; border: 0; border-bottom: 1px solid transparent; padding: 8px 0; font-size: 1rem; color: var(--muted);  min-height: 40px;}
@@ -75,14 +68,6 @@ p { text-wrap: pretty; }
 .copy-button { position: relative; flex-shrink: 0; }
 .copy-button[data-copied='true']::after { content: '✓'; position: absolute; inset: 0; display: grid; place-items: center; background: var(--surface); border-radius: 50%; }
 .bot-section { background: var(--surface-alt); border-block: 1px solid var(--line); }
-.bot-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(48px, 6vw, 104px); }
-.bot-copy > p:not(.eyebrow) { margin-top: 20px; font-size: 1.125rem; color: var(--muted); max-width: 600px; line-height: 1.85; }
-.bot-copy .actions { margin-top: 30px; gap: 16px 24px; }
-.bot-portrait { min-height: 460px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; background: var(--bot-surface); border-radius: 3px; }
-.bot-portrait img { width: 240px; height: 240px; object-fit: contain; position: relative; filter: drop-shadow(0 15px 24px #31244116); }
-.bot-orbit { position: absolute; width: 300px; height: 300px; border: 1px solid var(--bot-ring); border-radius: 50%; transform: rotate(-25deg) scaleY(.6); }
-.bot-orbit::before,.bot-orbit::after { content: ''; position: absolute; inset: 25px; border: 1px solid var(--bot-ring); border-radius: 50%; }
-.bot-orbit::after { inset: -35px; opacity: .5; }
 .section-intro { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 36px; }
 .section-intro h2 { font-size: clamp(32px,3.6vw,46px); }
 .project-rows { border-top: 1px solid var(--line); }
@@ -144,18 +129,13 @@ p { text-wrap: pretty; }
 .js .reveal { transition: opacity .7s, transform .7s; }
 .js .reveal.pending { opacity: 0; transform: translateY(22px); }
 @media (max-width: 1199px) {
-  .feature-bottom { grid-template-columns: 1fr; gap: 28px; }
-  .feature-bottom h3 { font-size: 28px; }
   .install-box { width: 100%; }
 }
 @media (max-width: 1050px) {
   .container { width: calc(100% - 64px); }
   .header-inner { width: calc(100% - 48px); gap: 24px; }
   .desktop-nav { gap: 24px; }
-  .bot-layout { gap: 40px; }
   .section { padding-block: 88px; }
-  .section-heading { grid-template-columns: 1fr; gap: 24px; }
-  .section-heading-copy { justify-self: start; }
   .project-row { grid-template-columns: minmax(0, 1fr) 190px 40px; gap: 20px; }
   .project-row-meta { font-size: 14px; }
 }
@@ -175,17 +155,9 @@ p { text-wrap: pretty; }
   .actions { gap: 12px; }
   .eyebrow { font-size: 13px; }
   .section { padding-block: 64px; }
-  .section-heading { display: block; margin-bottom: 32px; }
-  .section-heading-copy { margin-top: 24px; max-width: none; font-size: 18px; }
-  .feature-bottom { gap: 24px; margin-top: 36px; }
-  .feature-bottom h3 { font-size: 25px; }
   .install-tabs { gap: clamp(14px, 5vw, 24px); }
   .install-panel { padding: 12px 12px 12px 16px; gap: 10px; min-height: 68px; }
   .install-panel code { font-size: 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .bot-layout { grid-template-columns: 1fr; gap: 36px; }
-  .bot-copy > p:not(.eyebrow) { max-width: none; font-size: 18px; }
-  .bot-portrait { min-height: 360px; }
-  .bot-portrait img { width: 190px; height: 190px; }
   .project-row { grid-template-columns: minmax(0, 1fr) 36px; gap: 12px; padding-block: 28px; }
   .project-row-meta { grid-column: 1 / -1; grid-row: 2; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; font-size: 14px; }
   .project-row-go { grid-column: 2; grid-row: 1; width: 36px; height: 40px; }
@@ -217,12 +189,9 @@ p { text-wrap: pretty; }
   .install-panel.is-active { animation: tab-in .28s ease-out; }
   .copy-button[data-copied] { animation: pop .3s ease-out; }
   .mobile-menu[open] nav { animation: tab-in .24s ease-out; }
-  .project-row-main, .bot-portrait img { transition: transform .4s cubic-bezier(.2,.8,.3,1); }
+  .project-row-main { transition: transform .4s cubic-bezier(.2,.8,.3,1); }
   .project-row:is(:hover,:focus-within) .project-row-main { transform: translateX(6px); }
   .project-row:is(:hover,:focus-within) .project-row-go { background: var(--accent-soft); color: var(--accent); transform: rotate(8deg); }
-  .bot-portrait:hover img { transform: translateY(-12px) rotate(-5deg) scale(1.06); }
-  .bot-orbit { animation: orbit-tilt 8s ease-in-out infinite alternate; }
-  @keyframes orbit-tilt { to { transform: rotate(-10deg) scaleY(.72); } }
   @keyframes tab-in { from { opacity: 0; transform: translateY(-5px); } }
   @keyframes pop { 50% { transform: scale(1.16); } }
 }
@@ -231,10 +200,5 @@ p { text-wrap: pretty; }
   .js .reveal.pending { opacity: 1; transform: none; }
 }
 
-.bot-copy .bot-entry { margin-top: 32px; align-items: center; }
-.bot-copy .bot-entry .button { min-height: 50px; white-space: nowrap; }
 .project-row-title { flex-wrap: wrap; row-gap: 10px; }
 .project-row-meta .text-link { white-space: nowrap; }
-@media (max-width: 1000px) and (min-width: 761px) {
-  .bot-layout { gap: 36px; grid-template-columns: 1.1fr 1fr; }
-}

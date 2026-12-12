@@ -7,7 +7,7 @@ editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/z
 
 | 你的目标 | 从这里开始 |
 | --- | --- |
-| 在终端中使用模型与编码智能体协作 | [Caelis](/zh-cn/docs/caelis/) |
+| 在终端运行智能体、提供 ACP 服务或嵌入 Go 运行时 | [Caelis](/zh-cn/docs/caelis/) |
 | 在桌面上使用可以帮忙的小伙伴 | [Caelis Bot](/zh-cn/docs/caelis-bot/) |
 | 用 Go 构建 ACP Agent 或 Client | [ACP Go SDK](/zh-cn/docs/acp-go-sdk/) |
 | 让智能体通过 MCP 操作桌面应用 | [Desktop World](/zh-cn/docs/desktop-world/) |

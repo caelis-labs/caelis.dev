@@ -18,8 +18,8 @@ export const statusLabel = (project: Project, lang: Locale) => ({
 export const ui = {
   en: {
     projects: 'Projects', docs: 'Documentation', github: 'GitHub', theme: 'Switch theme', menu: 'Open navigation', close: 'Close navigation',
-    skip: 'Skip to content', all: 'All projects', explore: 'Explore projects', readDocs: 'Read the docs', learn: 'Explore the project',
-    intro: 'Open source tools for working with AI agents in your terminal and on your desktop.',
+    skip: 'Skip to content', all: 'All projects', explore: 'Explore Caelis', readDocs: 'Read the docs', learn: 'Explore the project',
+    intro: 'We build an open source runtime for AI agents and a desktop companion powered by it.',
     collection: 'Our projects',
     collectionText: 'Four open source projects for working with agents and building your own.',
     building: 'Build with agents',
@@ -29,8 +29,8 @@ export const ui = {
   },
   'zh-cn': {
     projects: '项目', docs: '文档', github: 'GitHub', theme: '切换主题', menu: '打开导航', close: '关闭导航',
-    skip: '跳转到正文', all: '所有项目', explore: '探索项目', readDocs: '阅读文档', learn: '了解项目',
-    intro: '一组开源工具，让你在终端和桌面上与 AI 智能体协作。',
+    skip: '跳转到正文', all: '所有项目', explore: '探索 Caelis', readDocs: '阅读文档', learn: '了解项目',
+    intro: '我们打造开源的智能体运行内核，也用它做了一个住在桌面上的小伙伴。',
     collection: '开源项目',
     collectionText: '从使用智能体到开发自己的应用，四个开源项目供你选择。',
     building: '开发与集成',

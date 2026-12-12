@@ -104,7 +104,7 @@ Retired Caelis App and Memory content, document snapshots and generated pages ha
 
 Desktop World ships a native runtime and matching skill for macOS, Windows and Linux X11. Selected source ports from trycua/cua retain upstream attribution.
 
-The homepage and Caelis project page share an interactive sky instrument at the original `#demo-video` anchor. The example uses scripted participant replies. Visitors can change the constellation and timbre, tap or glide across seven stars, play with the 1–7 keys and replay the last twelve notes. Synthesis starts only on user input. All notes stay in page memory. No audio files, microphone, model connection or remote calls are needed.
+The homepage and Caelis project page share an interactive sky instrument at the original `#demo-video` anchor. On the homepage the sky fades into a companion scene. It turns the melody into a locally synthesized chime visitors can preview and save as a mono 24 kHz WAV file. Visitors can change the constellation and timbre, tap or glide across seven stars, play with the 1–7 keys and replay the last twelve notes. Synthesis starts only on user input. All notes stay in page memory. The web example uses no microphone, model connection, native Bot instance or remote API.
 
 The original video URLs remain available for existing links. The 31.625-second demo shows the Caelis v0.94.0 macOS arm64 release (`e14680c`) running in an isolated 128 × 38 tmux terminal. A local provider supplied scripted replies and tool calls for the participant handoff. The demo used no live model or personal session. The renderer replays timed ANSI row changes from `tools/recordings/session.json` at 2560 × 1440 and 24 fps. To regenerate the MP4 and PNG poster:
 

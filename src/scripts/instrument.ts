@@ -1,9 +1,10 @@
+import { initChime, pitches, type Note } from './chime';
 import { paintSky } from './nightscape';
 
 // Points are percentages of the instrument area, in ascending pitch order.
 const dipper = [[5,42],[21,26],[36,29],[51,40],[58,67],[82,62],[95,27]];
 const crown = [[5,26],[17,49],[32,65],[50,71],[68,65],[83,49],[95,26]];
-const pitches = [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
+
 const example = [0, 3, 4, 2, 5, 3, 6, 4, 1, 3, 2, 0];
 
 export function initInstrument(sky: HTMLElement) {
@@ -19,12 +20,11 @@ export function initInstrument(sky: HTMLElement) {
   const path = sky.querySelector('polyline')!;
   const closing = sky.querySelector('line')!;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const phrase: { index: number; time: number }[] = [];
+  const phrase: Note[] = [];
   let bells = false;
   let useCrown = false;
   let playing = false;
   let timer: number;
-  let visible = false;
   let audio: AudioContext | undefined;
   let master: GainNode | undefined;
 
@@ -62,7 +62,7 @@ export function initInstrument(sky: HTMLElement) {
 
   for (const button of [chart, voice]) {
     button.addEventListener('click', () => {
-      for (const text of button.closest('.agent')!.querySelectorAll<HTMLElement>('[data-alt]')) {
+      for (const text of button.querySelectorAll<HTMLElement>('[data-alt]')) {
         const old = text.textContent;
         text.textContent = text.dataset.alt!;
         text.dataset.alt = old;
@@ -83,7 +83,17 @@ export function initInstrument(sky: HTMLElement) {
       }
       if (audio.state !== 'running') void audio.resume().catch(unavailable);
     } catch { unavailable(); }
+    return audio;
   }
+
+  const message = document.querySelector<HTMLElement>('[data-chime]');
+  const setChime = message && initChime(message, unlock);
+  function syncChime() {
+    if (!setChime) return;
+    const notes = phrase.length ? phrase : example.map((index, i) => ({ index, time: i * 340 }));
+    setChime(notes, bells, phrase.length > 0);
+  }
+  syncChime();
 
   const fades: number[] = [];
   function strike(index: number) {
@@ -126,6 +136,7 @@ export function initInstrument(sky: HTMLElement) {
     if (phrase.length > example.length) phrase.shift();
     stop();
     strike(index);
+    syncChime();
   }
   // Capture only gestures that start on a key. The background still scrolls on touch.
   stars.forEach((key, index) => {
@@ -154,17 +165,20 @@ export function initInstrument(sky: HTMLElement) {
     });
   });
   document.addEventListener('keydown', event => {
-    if (!visible || event.repeat || event.altKey || event.ctrlKey || event.metaKey || !/^[1-7]$/.test(event.key)) return;
+    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !/^[1-7]$/.test(event.key)) return;
     if (event.target instanceof HTMLElement && event.target.closest('input, textarea, select, [contenteditable]')) return;
-    add(Number(event.key)-1);
+    const bounds = map.getBoundingClientRect();
+    if (bounds.top < innerHeight && bounds.bottom > 76) add(Number(event.key)-1);
   });
   clear.addEventListener('click', () => {
     phrase.length = 0;
+    syncChime();
     stop();
     play.focus({ preventScroll: true });
   });
   voice.addEventListener('click', () => {
     bells = !bells;
+    syncChime();
     if (!playing) { unlock(); strike(phrase.at(-1)?.index ?? 3); }
   });
   play.addEventListener('click', () => {
@@ -185,10 +199,11 @@ export function initInstrument(sky: HTMLElement) {
     next();
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  sky.querySelector('.handoff')?.addEventListener('click', stop);
   const map = sky.querySelector('.map')!;
   let introduced = false;
   new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .35;
+    const visible = entry.intersectionRatio >= .35;
     if (!visible) stop();
     if (visible && !introduced && !motion.matches) {
       introduced = true;
@@ -199,7 +214,9 @@ export function initInstrument(sky: HTMLElement) {
       ));
     }
   }, { threshold: .35 }).observe(sky.querySelector('.instrument')!);
-  new ResizeObserver(() => paintSky(canvas)).observe(canvas);
+  const redraw = () => paintSky(canvas);
+  new ResizeObserver(redraw).observe(canvas);
+  window.addEventListener('caelis:themechange', redraw);
   arrange(position);
   sky.setAttribute('data-ready','');
 }

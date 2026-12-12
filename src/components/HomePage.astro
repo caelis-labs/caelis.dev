@@ -2,12 +2,11 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Orbit from './Orbit.astro';
 import Icon from './Icon.astro';
-import BotLogo from './BotLogo.astro';
+import Companion from './Companion.astro';
 import Demo from './Demo.astro';
-import Install from './Install.astro';
 import ProjectRows from './ProjectRows.astro';
 import { localePath, projectURL, projects, ui, type Locale } from '../data/site';
-const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; const bot = projects[1][lang];
+const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang];
 ---
 <SiteLayout lang={lang} description={t.intro}>
   <section class="hero" id="top" aria-labelledby="hero-title">
@@ -17,7 +16,7 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
         <p class="hero-description">{t.intro}</p>
         <div class="actions">
           <a class="button primary" href="#projects">{t.explore}<Icon name="arrow" size={18}/></a>
-          <a class="button secondary" href={localePath(lang, '/docs/')}><Icon name="book" size={18}/>{t.readDocs}</a>
+          <a class="button secondary" href="#companion">{projects[1][lang].cta}<Icon name="arrow" size={18}/></a>
         </div>
       </div>
       <Orbit/>
@@ -32,36 +31,8 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
     </nav>
   </section>
 
-  <section class="section featured-section" id="projects" aria-labelledby="caelis-heading">
-    <div class="container">
-      <div class="section-heading reveal">
-        <h2 id="caelis-heading">Caelis<span class="heading-period">.</span></h2>
-        <div class="section-heading-copy">
-          <p>{projects[0][lang].description}</p>
-          <a class="text-link" href={projectURL(projects[0], lang)}>{t.learn}<Icon name="arrow" size={18}/></a>
-        </div>
-      </div>
-      <div class="reveal"><Demo lang={lang}/></div>
-      <div class="feature-bottom reveal" id="cli">
-        <h3>{lang === 'en' ? 'Install Caelis' : '安装 Caelis'}</h3>
-        <Install lang={lang}/>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bot-section" aria-labelledby="bot-heading">
-    <div class="container bot-layout">
-      <div class="bot-copy reveal">
-        <h2 id="bot-heading">Caelis Bot<span class="heading-period">.</span></h2>
-        <p>{bot.description}</p>
-        <div class="actions bot-entry">
-          <a class="button primary" href={projectURL(projects[1], lang)}>{bot.cta}<Icon name="external" size={18}/></a>
-          <a class="text-link" href={localePath(lang, '/docs/caelis-bot/installation/')}>{t.installation}<Icon name="arrow" size={17}/></a>
-        </div>
-      </div>
-      <div class="bot-portrait reveal"><div class="bot-orbit" aria-hidden="true"></div><BotLogo lazy/></div>
-    </div>
-  </section>
+  <Demo lang={lang} home/>
+  <Companion lang={lang}/>
 
   <section class="section building-section" aria-labelledby="building-heading">
     <div class="container reveal">
@@ -78,7 +49,7 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
   .hero {
     overflow: hidden;
     background: radial-gradient(ellipse 52% 80% at 78% 44%, var(--hero-glow), transparent);
-    border-bottom: 1px solid var(--line);
+
   }
   .hero-stage {
     display: grid;
@@ -92,8 +63,10 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
   }
   .hero-content { position: relative; z-index: 1; }
   .hero h1 { margin: 0 0 24px; font-size: clamp(56px, 8.1vw, 114px); letter-spacing: -.058em; word-spacing: .035em; font-weight: 640; line-height: 1.07; animation: arrival .75s .06s both; }
-  .hero-description { max-width: 26em; color: var(--muted); line-height: 1.62; font-size: clamp(18px, 1.53vw, 23px); animation: arrival .75s .12s both; }
+  .hero-description { max-width: 25em; text-wrap: balance; color: var(--muted); line-height: 1.62; font-size: clamp(18px, 1.53vw, 23px); animation: arrival .75s .12s both; }
   .hero .actions { margin-top: 36px; animation: arrival .75s .18s both; }
+  .hero .button :global(svg) { transform: rotate(90deg); }
+  .hero .button:hover :global(svg) { transform: translateY(3px) rotate(90deg); }
   .project-index { display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--line-strong); }
   .project-index a { display: flex; align-items: center; gap: clamp(10px,1.2vw,20px); font-size: clamp(16px,1.4vw,20px); font-weight: 620; letter-spacing: -.025em; padding-block: 28px; }
   .project-index a :global(svg) { color: var(--muted); transition: transform .22s; }
@@ -126,5 +99,6 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
   @media (max-width: 380px) {
     .project-index a :global(svg) { display: none; }
     .hero .button { padding-inline: 10px; font-size: 13px; }
+    .hero .button :global(svg) { display: none; }
   }
 </style>
