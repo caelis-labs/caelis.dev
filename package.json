@@ -35,6 +35,9 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "fflate": "^0.7.5"
+    "fflate": "^0.7.5",
+    "svgo@4.1.0": {
+      "css-what": "^8.1.0"
+    }
   }
 }
