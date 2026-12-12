@@ -6,7 +6,7 @@ The promotion order is **Caelis → Caelis Bot → ACP Go SDK → Memory → Des
 
 ## Develop and validate
 
-Use Node.js **22.12 or later** and npm:
+Use Node.js **22.23.4 or later** and npm:
 
 ```sh
 npm ci
@@ -36,7 +36,7 @@ The site now needs a build step; **do not continue publishing the repository roo
 | --- | --- |
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node version | `22` (at least 22.12) |
+| Node version | `22` (at least 22.23.4) |
 
 Deploy the complete `dist` directory. `public/_headers` and `public/_redirects` are copied into it. `/docs/` is a real documentation route. `/github` and `/releases` retain their existing Caelis destinations. The root installer files are copied without modifications; `/install.sh`, `/install.ps1`, `/#cli`, `/#demo-video`, and the retained Core demo/poster URLs remain available. `404.html` prevents unknown routes from becoming a homepage fallback.
 
