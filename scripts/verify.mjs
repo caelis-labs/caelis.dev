@@ -116,7 +116,9 @@ export async function verifySite() {
       id === 'caelis-bot' ? botURL : prefix + '/projects/' + id + '/'));
     const actual = [...projects.querySelectorAll('.project-row')].map(row => row.getAttribute('data-project'));
     require(JSON.stringify(actual) === JSON.stringify(projectOrder), `${prefix}: project order changed`);
-    require(documents.get(`${prefix}/`).document.querySelector(`.bot-entry a[href="${botURL}"]`), `${prefix}: Bot primary CTA must go to dedicated site`);
+    const botEntry = documents.get(`${prefix}/`).document.querySelector('.bot-entry');
+    require(botEntry?.querySelector(`a[href="${botURL}"]`), `${prefix}: Bot primary CTA must go to dedicated site`);
+    require(botEntry?.querySelector(`a[href="${prefix}/docs/caelis-bot/"]`), `${prefix}: missing Bot overview link`);
     require(!documents.has(`${prefix}/projects/caelis-bot/`), `${prefix}: duplicated Bot marketing page`);
     require(redirects.includes(`${prefix}/projects/caelis-bot/ ${botURL} 301`), `${prefix}: missing permanent Bot redirect`);
     require(documents.get(`${prefix}/projects/desktop-world/`).html.includes('https://github.com/trycua/cua'), `${prefix}: Desktop World must credit CUA`);

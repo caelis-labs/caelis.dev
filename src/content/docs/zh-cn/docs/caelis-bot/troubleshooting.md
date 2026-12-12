@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/troubleshooting.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "README.md"
-productVersion: "v0.32.2"
+productVersion: "v0.33.0"
 ---
 
-## 角色出现了，但无法开始聊天
+## 无法开始对话或派发任务
 
-打开**设置 → 连接与模型**，完成所选连接的登录和模型选择。Caelis 已内置，Codex 需要你自己的本机安装。安装完成不代表模型已登录，配置好后先发送一个简单问题。
+打开**设置 → 连接与模型**，分别检查主对话和后台任务所选的运行时、账号和模型。Caelis 已内置，Codex 和 Antigravity 需要单独安装并登录。如果只有远程任务失败，请确认[目标机器上的 Bot](../conversation/) 在线、已批准连接，并配置了所需的运行时和模型。
 
 ## macOS 阻止首次打开
 
@@ -28,7 +28,7 @@ productVersion: "v0.32.2"
 
 ## 支持哪些平台？
 
-已发布 Apple Silicon macOS 与 Windows x64 安装包。Windows 要求 Windows 10 22H2 或更新版本及 WebView2，原生测试使用 Windows 11。目前没有 Intel Mac、Windows ARM64 或 Linux 桌面包。另提供 Linux amd64/arm64 Headless/Web 完整包，使用浏览器连接常驻服务。它与桌面版中的 SSH 远程工作目标不同。
+已发布 Apple Silicon macOS 与 Windows x64 安装包。Windows 要求 Windows 10 22H2 或更新版本及 WebView2，原生测试使用 Windows 11。目前没有 Intel Mac、Windows ARM64 或 Linux 桌面包。另提供 Linux amd64/arm64 Headless/Web 完整包，使用浏览器连接常驻服务。
 
 ## Linux 服务或 Web 页面打不开
 

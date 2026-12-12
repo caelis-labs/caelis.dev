@@ -25,52 +25,52 @@
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "README.md",
       "sha256": "0f4a0498af1fb3afc8a5436d64a746b92351db7a073b28bf7b1a56ce4d7bab6a"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "frontend/public/icons/caelis-avatar.png",
       "sha256": "fb58aa27dc9e9483d95ceb9b5b782feaa792142a016a3e2ea159de5fd4fcbca8"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "ASSET-LICENSE.md",
       "sha256": "24eabd964580b10a8e3f94a6a861abc09ee8ea4dbe8f7c62541093ad47831cb5"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "frontend/public/models/caelis-SOURCES.md",
-      "sha256": "27a427a3c5d4368728eb9e4b1597ab0c2f6d141a354e6fa4f9fc5d14d9aca5bd"
+      "sha256": "4e368efea3b453fda4f54e010c6e431c414509af81da622248248e88a9f99e57"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "resources/caelis-runtime/release.json",
-      "sha256": "a341c764e5059daec9f94c782ae28f7b824c645775b367f270108219d984dff6"
+      "sha256": "7b8a5aef7f961b5956fbc2cc39b78310a452a219268b0a7b4715c5416e2c1ad0"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "docs/release.md",
       "sha256": "1533252e9269a0d6ea390412f1c755c94d2149eebb7f294614d48766dc2268b8"
     },
     {
       "repo": "caelis-bot",
-      "ref": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
-      "version": "v0.32.2",
+      "ref": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
+      "version": "v0.33.0",
       "path": "docs/product.md",
-      "sha256": "7a9b2f56197e01dbd0849f584b23455b080bd92a4e01c7108dc9a3e4b7231050"
+      "sha256": "988160b99aead953cfb25b62fce128f7e566ab4157f2ead24b07f626ae1392bb"
     },
     {
       "repo": "acp-go-sdk",

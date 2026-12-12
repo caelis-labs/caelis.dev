@@ -1,29 +1,41 @@
 ---
 title: "Caelis Bot 概览"
-description: "一起聊天、处理文件与日常任务的桌面伙伴。"
+description: "通过一个常驻个人智能体，统一调度 Caelis、Codex 和 Antigravity。"
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/index.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
-sourcePath: "README.md"
-productVersion: "v0.32.2"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
+sourcePath: "docs/product.md"
+productVersion: "v0.33.0"
 ---
 
-Caelis Bot 把一个生动的小伙伴带到你的桌面。问问题、分享文件、跟进后台工作，在需要你决定的操作出现时参与确认。
+你和 Caelis Bot 讨论目标，它会把复杂工作拆成任务，交给独立的后台智能体（Worker）执行。你可以继续对话，也可以随时查看进度、补充要求或决定是否批准某项操作。
 
-## 选择桌面版本
+[安装与首次使用](./installation/) · [配置运行时与任务](./conversation/)
 
-- **macOS：**适用于 Apple Silicon，应用已内置 Caelis。
-- **Linux / WSL：**amd64、arm64 Headless/Web 完整包，通过 systemd 用户服务运行，在浏览器使用。无 Linux 桌面角色。
-- **Windows：**x64 安装程序或便携 ZIP，要求 Windows 10 22H2 或更新版本与 Microsoft Edge WebView2。原生开发测试使用 Windows 11。
-- **模型连接：**使用内置 Caelis，或你自己安装的 Codex；聊天前完成所选模型服务的登录。
-- **语言：**支持英语和简体中文，可在设置中切换。
+## 一次代码评审，两个执行环境
 
-[下载 macOS 版](/download/caelis-bot/) · [SHA-256](/download/caelis-bot/?asset=checksum) · [Windows 下载](https://ohmybot.si/zh-cn/#download) · [Linux 安装](./linux/) · [v0.32.2 发布说明](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.32.2)
+假设你用 Caelis 进行主对话，本机已连接 Codex。另一台机器 build-01 上的 Bot 已连接 Antigravity，并批准了来自本机的连接。两台机器都检出了同一个提交。
 
-Windows 安装包尚未进行 Authenticode 签名。先阅读[安装与首次使用](./installation/)，再了解[对话、模型与工具](./conversation/)。
+> 用本机的 Codex 检查这次改动有没有破坏旧版接口。让 build-01 上的 Antigravity 跑一遍兼容性测试。把发现的问题和对应的测试结果放在一起。
 
-## 一个伙伴，多种工作方式
+- **主对话**保留你的目标和验收要求。Bot 分派工作，核对两边的结果，再向你汇报。
+- **后台 Worker** 各有独立的会话、工作区和工具。你可以针对其中一项任务追问，或只停止那一项。
+- **执行机器**提供本地的文件、账号和模型。默认在本机工作，只有你指定已授权的远程机器时，任务才会在那里运行。
 
-在 Notebook 中保存可编辑的笔记，在应用运行时安排提醒，截取并标注屏幕选区，按需连接支持的插件。微信和 Telegram 都可以接入同一个 Bot 对话。实际能力取决于模型、服务与权限；应用下载不包含模型服务订阅。
+这些分工由你选择。主对话和新任务都可以按需选择可用的 Harness（智能体运行时）和模型。更改默认配置后，继续已有任务仍会用原来的机器和运行时。
+
+## 持续跟进
+
+你和 Bot 可以共同编辑 Notebook 里的 Markdown 笔记，保存项目约定与偏好。不同运行时的主对话各自保留历史，共用这本笔记。配对微信或 Telegram 后，也可以在手机上补充要求、接收结果。
+
+## 选择版本
+
+- **macOS** 支持 Apple Silicon。
+- **Windows** 提供 x64 安装程序和便携 ZIP，需要 Windows 10 22H2 或更新版本及 Microsoft Edge WebView2。当前安装包尚未进行 Authenticode 签名。
+- **Linux / WSL** 提供 amd64 和 arm64 无桌面服务，通过浏览器使用。
+
+安装包内置 Caelis。Codex 和 Antigravity 需要在执行机器上单独安装和登录。可用功能取决于运行时、平台和账号，应用不包含模型服务订阅。
+
+[下载 macOS 版](/download/caelis-bot/) · [SHA-256](/download/caelis-bot/?asset=checksum) · [Windows 下载](https://ohmybot.si/zh-cn/#download) · [Linux 安装](./linux/) · [v0.33.0 发布说明](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.33.0)

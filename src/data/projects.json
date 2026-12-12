@@ -53,50 +53,50 @@
   {
     "id": "caelis-bot",
     "name": "Caelis Bot",
-    "version": "v0.32.2",
+    "version": "v0.33.0",
     "status": "release",
     "platform": "macOS · Windows · Linux (Web)",
     "kind": "application",
-    "sourceRef": "01ac36cc3ea2ef4386a67d18c833acb6020f948d",
+    "sourceRef": "8275c87986ec41cdedfa814ecef0dc4609d0963c",
     "en": {
-      "label": "Desktop companion",
-      "tagline": "A companion for the work you leave running.",
-      "description": "Give your desktop companion a meeting transcript and ask for action items. Close the chat while it works, then follow up from Weixin or Telegram once connected.",
-      "short": "A desktop companion with background tasks and a notebook you can edit.",
+      "label": "Personal agent",
+      "tagline": "One personal agent, multiple harnesses.",
+      "description": "Choose Caelis, Codex or Antigravity independently for chat and background work. Bot breaks down your goal into tasks and delegates them locally or to an authorized machine you choose. Track progress, review requests and get results in one place.",
+      "short": "Coordinate Caelis, Codex and Antigravity across local and remote tasks through one personal agent.",
       "cta": "Meet Caelis Bot",
       "features": [
         [
-          "Always nearby",
-          "An expressive desktop character and a quiet menu-bar home. Move it, resize it, or hide it when you need space."
+          "Choose who does the work",
+          "Plan with Caelis and have Codex implement the changes in a separate workspace. Choose a runtime and model for each new task."
         ],
         [
-          "A conversation that gets things done",
-          "Ask a question or hand off a task. Share files, follow progress, and step in when your input is needed."
+          "Choose where it runs",
+          "Work runs locally by default. Once another Bot authorizes the connection, you can direct tasks to that machine to use its own accounts, tools and files."
         ],
         [
-          "Notes that stay with you",
-          "Keep useful notes close at hand. Read and edit them together with your Bot."
+          "Pick up the original task",
+          "Follow progress, answer questions and review approvals. Continuing a task keeps its original machine and runtime even after you change the defaults."
         ]
       ]
     },
     "zh-cn": {
-      "label": "常驻桌面的个人助手",
-      "tagline": "收起聊天窗口，工作还在继续。",
-      "description": "把会议记录交给桌面上的小伙伴，让它整理待办。收起聊天窗口，它会在后台继续工作。连接微信或 Telegram 后，出门也能接着聊。",
-      "short": "常驻桌面的个人助手，能在后台处理任务，和你共用一本可编辑的笔记。",
+      "label": "常驻个人智能体",
+      "tagline": "一个常驻智能体，统一调度多种 Harness。",
+      "description": "主对话和后台任务可分别选用 Caelis、Codex 或 Antigravity。Bot 把目标拆成任务，交给本机或你指定的远程机器执行。你可以在同一处查看进度、处理审批、接收结果。",
+      "short": "在同一个 Bot 里调度 Caelis、Codex 和 Antigravity，跟进本机和远程任务。",
       "cta": "认识 Caelis Bot",
       "features": [
         [
-          "随时在你身边",
-          "生动的桌面角色与安静的菜单栏入口。可以移动、缩放，也可以暂时隐藏。"
+          "分别选择对话和执行环境",
+          "用 Caelis 讨论方案，让 Codex 在独立的工作区里实现。你可以为新任务单独选择运行时和模型。"
         ],
         [
-          "从聊几句，到做点事",
-          "问一个问题，或交给它一项任务。分享文件、跟进进展，在需要时参与决策。"
+          "把任务交给指定机器",
+          "默认在本机执行。连接另一台机器上的 Bot 并获得授权后，可以指定它用自己的账号、工具和文件完成工作。"
         ],
         [
-          "记下重要的事",
-          "让有用的笔记留在身边，随时和 Bot 一起阅读、整理与修改。"
+          "在原任务上接着做",
+          "查看进度、回答问题或确认操作。即使更改默认配置，继续任务时仍使用原来的机器和运行时。"
         ]
       ]
     }

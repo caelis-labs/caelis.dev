@@ -2,9 +2,9 @@
 title: "Verify your download"
 description: "Match the platform, release and package before installation."
 project: "caelis-bot"
-productVersion: "v0.32.2"
+productVersion: "v0.33.0"
 sourceRepo: "caelis-bot"
-sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "docs/release.md"
 sidebar: {"order": 20}
 ---

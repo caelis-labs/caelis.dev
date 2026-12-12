@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/troubleshooting.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "01ac36cc3ea2ef4386a67d18c833acb6020f948d"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "README.md"
-productVersion: "v0.32.2"
+productVersion: "v0.33.0"
 ---
 
-## The character appears, but chat does not start
+## Chat or task delegation fails to start
 
-Open **Settings → Connections & Models** and finish the selected connection’s login and model selection. Caelis is included; Codex needs your local installation. An installed app is not the same as an authenticated model connection. Try a small question after setup.
+Open **Settings → Connections & Models** and check the selected runtimes, accounts and models for both chat and background work. Caelis is bundled. Codex and Antigravity require separate installations and sign-in. If only remote tasks fail, check that the [other Bot](../conversation/) is online, has authorized your connection and has the requested runtime and model configured.
 
 ## macOS blocks first launch
 
@@ -28,7 +28,7 @@ The selected model must advertise image support. Choose a compatible model in Co
 
 ## Which platforms are supported?
 
-Apple Silicon macOS and Windows x64 packages are published. Windows requires Windows 10 22H2 or later and WebView2; native testing used Windows 11. Intel Mac, Windows ARM64 and Linux desktop packages are not offered. Linux amd64/arm64 Headless/Web packages are also available as a browser interface to a resident service. This is distinct from an SSH work destination selected in the desktop app.
+Apple Silicon macOS and Windows x64 packages are published. Windows requires Windows 10 22H2 or later and WebView2; native testing used Windows 11. Intel Mac, Windows ARM64 and Linux desktop packages are not offered. Linux amd64/arm64 Headless/Web packages are also available as a browser interface to a resident service.
 
 ## The Linux service or Web page is unavailable
 

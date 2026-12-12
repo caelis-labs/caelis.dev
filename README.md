@@ -119,6 +119,6 @@ The existing native Windows installer test remains separate: `powershell -NoProf
 
 ## Reviewed content baseline
 
-The 2026-12-13 refresh uses Caelis v0.94.0, Caelis Bot v0.32.2, ACP Go SDK v1.12.1 and Desktop World v0.7.2. See the manifest for the exact source commits and checksums. Bot installation instructions are now maintained in both languages using the platform sections of the public release guide. Keep the existing verification URLs when updating them.
+The 2026-12-13 refresh uses Caelis v0.94.0, Caelis Bot v0.33.0, ACP Go SDK v1.12.1 and Desktop World v0.7.2. See the manifest for the exact source commits and checksums. Bot installation instructions are now maintained in both languages using the platform sections of the public release guide. Keep the existing verification URLs when updating them.
 
 The site deploys through Cloudflare Pages. Check the live branch settings before publishing changes.

@@ -12,10 +12,11 @@ const save = en ? 'Save chime as WAV' : '保存 WAV 提示音';
   <div class="container garden">
     <div class="bot-copy reveal">
       <h2 id="bot-heading">Caelis Bot<span>.</span></h2>
+      <h3>{copy.tagline}</h3>
       <p>{copy.description}</p>
       <div class="actions bot-entry">
         <a class="button primary" href={projectURL(bot,lang)}>{en ? 'Get Caelis Bot' : '下载 Caelis Bot'}<Icon name="external" size={19}/></a>
-        <a class="text-link" href={localePath(lang, '/docs/caelis-bot/installation/')}><Icon name="book" size={18}/>{en ? 'Setup guide' : '安装指南'}</a>
+        <a class="text-link" href={localePath(lang, '/docs/caelis-bot/')}><Icon name="book" size={18}/>{en ? 'How it works' : '工作原理'}</a>
         <a class="text-link" href={repository(bot)}><Icon name="github" size={18}/>GitHub</a>
       </div>
     </div>
@@ -83,7 +84,8 @@ const save = en ? 'Save chime as WAV' : '保存 WAV 提示音';
   .bot-copy { grid-area: 1 / 2; }
   h2 { font-size: clamp(52px,6.4vw,92px); letter-spacing: -.063em; }
   h2 span, .text-link:hover { color: var(--rose); }
-  .bot-copy p { font-size: clamp(18px,1.4vw,21px); line-height: 1.8; margin: 24px 0 36px; max-width: 30em; }
+  .bot-copy h3 { margin-top: 24px; font-size: clamp(20px,1.8vw,27px); line-height: 1.42; letter-spacing: -.02em; }
+  .bot-copy p { font-size: clamp(18px,1.4vw,21px); line-height: 1.8; margin: 12px 0 32px; max-width: 31em; }
   .bot-entry { gap: 16px 24px; }
   .text-link { gap: 8px; min-height: 44px; }
   .stage { position: relative; width: 100%; max-width: 580px; aspect-ratio: 1 / 1.06; justify-self: center; }
@@ -135,7 +137,8 @@ const save = en ? 'Save chime as WAV' : '保存 WAV 提示音';
   @media (max-width: 850px) {
     .garden { grid-template-columns: minmax(0,1fr); max-width: 620px; gap: 42px; padding-block: 56px; }
     .bot-copy { grid-area: auto; text-align: center; }
-    .bot-copy p { margin: 16px auto 26px; font-size: 17px; }
+    .bot-copy h3 { margin-top: 18px; }
+    .bot-copy p { margin: 12px auto 26px; font-size: 17px; }
     .bot-entry { justify-content: center; }
     .stage { max-width: 420px; min-height: 445px; }
     .message { left: 50%; top: -14px; }
