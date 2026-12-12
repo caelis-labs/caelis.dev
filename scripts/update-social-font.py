@@ -19,7 +19,7 @@ for directory in ['src', 'content-sources/snapshots']:
     for path in (root / directory).rglob('*'):
         if path.suffix in ['.md', '.mdx', '.json', '.ts', '.astro']:
             text += path.read_text()
-characters = ''.join(sorted(set(text)))
+characters = ''.join(sorted(c for c in set(text) if c >= ' '))
 font = TTFont(source)
 font = instantiateVariableFont(font, {'wght': 500}, inplace=True)
 options = subset.Options()

@@ -1,26 +1,27 @@
 {
-  "version": "v0.73.1",
-  "commit": "744b6f421c9b19ac905c654c0e6afae1126bd297",
+  "version": "v0.94.0",
+  "commit": "e14680c55b19310a050a0710059e67434dcca425",
   "team": "64KZ67PM5J",
   "targets": {
     "darwin-arm64": {
-      "artifact": "caelis_0.73.1_darwin_arm64.tar.gz",
-      "sha256": "90276091ac63633e0dc031dfcfde79a705cdf78a03693073295165c3f0a47019"
+      "artifact": "caelis_0.94.0_darwin_arm64.tar.gz",
+      "sha256": "82652093b721dc516ed17c0a4bfa0b8f7abaa39c941b279e7e97152b7adcf2b3",
+      "binary_sha256": "a898ade0a0222b4ed6df6af8ba31b330ec46d7422db598c1a3ba3f075a13c47d"
     },
     "windows-amd64": {
-      "artifact": "caelis_0.73.1_windows_amd64.tar.gz",
-      "sha256": "a0926582ac187c8983443fe1331ad7b9e300b292d5cdb2bb4a2fdec8307e5765",
-      "binary_sha256": "705b916f7b7c4c49e992740e0012be3628acca41394673cf7a2412bf561b3cc9"
+      "artifact": "caelis_0.94.0_windows_amd64.tar.gz",
+      "sha256": "3d17feab8a191dfc314709f2fbcb2fe2e5fe1a530c020cbe2b6031fc419b3659",
+      "binary_sha256": "04cdb4605dd16eb4b2b1e09258729e8a80762142328f9920f26d9e948abbe55a"
     },
     "linux-amd64": {
-      "artifact": "caelis_0.73.1_linux_amd64.tar.gz",
-      "sha256": "58763f6a8459a8e5a0105499a40bf063bb917eee9013d94291353d2be9b28aed",
-      "binary_sha256": "33db8ef6aa2bff2094e4f335c17be77bb0a50e2bae326413210a81cd009cdc1c"
+      "artifact": "caelis_0.94.0_linux_amd64.tar.gz",
+      "sha256": "2ae9c68a06cbb4e3936cf6a061ec45acc7039a4b15cf8e7cf9ce5bcc5b8dd486",
+      "binary_sha256": "e2b10a62aa49dc5f0c90332e3087d14ce206e298d8b228c7d88795d850596b1c"
     },
     "linux-arm64": {
-      "artifact": "caelis_0.73.1_linux_arm64.tar.gz",
-      "sha256": "ef8bf855a5700527f5086e4ca5db490c362f5a84b713961c2a754652fe545f81",
-      "binary_sha256": "29620cd512f9f646d097d251ca97944af0c4d17d046b87dc387a70d957fe4c70"
+      "artifact": "caelis_0.94.0_linux_arm64.tar.gz",
+      "sha256": "1458d1218b094719bbcf259a54b5b28a620ba21bfaa849a33c24659504cb4141",
+      "binary_sha256": "3ed441804f3e7e3e6cc453caa14288006ddc658048279852a8a27d7bef8755bd"
     }
   }
 }

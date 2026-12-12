@@ -1,16 +1,16 @@
 ---
-title: "Install CaelisBot"
+title: "Install Caelis Bot"
 description: "Choose macOS or Windows desktop, or Linux Headless/Web, then connect a model."
 sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/installation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.md"
-productVersion: "v0.18.1"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
+sourcePath: "docs/release.md"
+productVersion: "v0.33.0"
 ---
 
-Current stable release: [v0.18.1](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1). Includes Caelis Core 0.73.1; desktop packages use Desktop World 0.1.2.
+On Apple Silicon, the app requires macOS 13.3 or later. Caelis Computer Use requires macOS 14.2 or later.
 
 [macOS](#macos-apple-silicon) · [Windows](#windows-x64) · [Linux / WSL Headless + Web](../linux/)
 
@@ -43,13 +43,13 @@ Requires systemd user services, Python 3, OpenSSL and bubblewrap; WSL must have 
 
 ## Connect and start chatting
 
-1. Choose **Caelis** or **Codex** in the first-run guide. Caelis is included in desktop and Linux packages; no separate Caelis install is needed. Codex uses your own local installation and account, and the guide shows any missing setup steps.
+1. Choose an available runtime in the first-run guide. Desktop and Linux packages ship with the Caelis CLI. For another runtime, follow the connection prompts to install it and sign in on the execution machine.
 2. Connect a model service and complete its login. If a usable connection already exists, select a model and continue. The download does not include provider credits or a subscription.
 3. On desktop, choose optional screenshot and image-pinning tools, enter your assistant’s name and optional introduction, then start chatting once the connection is ready.
 
-You can change the connection and models later in **Settings → Connections & Models**. Login and any required system permissions remain yours to complete. Choose English or Simplified Chinese in General settings.
+In **Settings → Connections & Models**, you can choose runtimes and models separately for [chat and background tasks](../conversation/). Complete any required sign-in and system permissions. Choose English or Simplified Chinese in General settings.
 
-On desktop, click the character to open or hide chat. The macOS menu bar or Windows system tray provides settings and Quit. [Learn the conversation controls](../conversation/).
+On desktop, click the character to open or hide chat. The macOS menu bar or Windows system tray provides settings and Quit.
 
 Caelis experimental features follow the current Core configuration and start disabled by default. Only an explicit user change saves a setting; login or viewing settings does not enable them.
 

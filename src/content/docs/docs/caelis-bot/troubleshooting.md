@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/troubleshooting.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "README.md"
-productVersion: "v0.18.1"
+productVersion: "v0.33.0"
 ---
 
-## The character appears, but chat does not start
+## Chat or task delegation fails to start
 
-Open **Settings → Connections & Models** and finish the selected connection’s login and model selection. Caelis is included; Codex needs your local installation. An installed app is not the same as an authenticated model connection. Try a small question after setup.
+Check the runtimes, accounts and models for both chat and background work in **Settings → Connections & Models**. Confirm that each runtime is available and signed in on the machine running the task. For remote tasks, check that [Caelis Bot on the target machine](../conversation/) is online, has authorized your connection and has the requested runtime and model configured.
 
 ## macOS blocks first launch
 
@@ -28,7 +28,7 @@ The selected model must advertise image support. Choose a compatible model in Co
 
 ## Which platforms are supported?
 
-Apple Silicon macOS and Windows x64 packages are published. Windows requires Windows 10 22H2 or later and WebView2; native testing used Windows 11. Intel Mac, Windows ARM64 and Linux desktop packages are not offered. Linux amd64/arm64 Headless/Web packages are also available as a browser interface to a resident service. This is distinct from an SSH work destination selected in the desktop app.
+Apple Silicon macOS and Windows x64 packages are published. Windows requires Windows 10 22H2 or later and WebView2; native testing used Windows 11. Intel Mac, Windows ARM64 and Linux desktop packages are not offered. Linux amd64/arm64 Headless/Web packages are also available as a browser interface to a resident service.
 
 ## The Linux service or Web page is unavailable
 
@@ -40,4 +40,4 @@ Notebook and application data stay on the machine running Bot. Your chosen model
 
 ## Report a problem
 
-Use the app’s recovery guidance or open an [issue](https://github.com/caelis-labs/caelis-bot/issues) with your platform, release and steps to reproduce. Review any diagnostic report before sharing it; remove personal conversations, account details, private paths and keys. [Character licensing](../reference/character-assets/) is separate from the Apache-2.0 code license.
+Use the app’s recovery guidance or open an [issue](https://github.com/caelis-labs/caelis-bot/issues) with your platform, release and steps to reproduce. Review any diagnostic report before sharing it; remove personal conversations, account details, private paths and keys.

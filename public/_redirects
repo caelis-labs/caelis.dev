@@ -6,3 +6,7 @@
 /zh-cn/projects/caelis-bot https://ohmybot.si/zh-cn/ 301
 /zh-cn/projects/caelis-bot/ https://ohmybot.si/zh-cn/ 301
 /zh-cn/projects/caelis-bot/* https://ohmybot.si/zh-cn/ 301
+/docs/caelis-bot/reference/character-assets https://github.com/caelis-labs/caelis-bot/blob/main/ASSET-LICENSE.md 302
+/docs/caelis-bot/reference/character-assets/ https://github.com/caelis-labs/caelis-bot/blob/main/ASSET-LICENSE.md 302
+/zh-cn/docs/caelis-bot/reference/character-assets https://github.com/caelis-labs/caelis-bot/blob/main/ASSET-LICENSE.md 302
+/zh-cn/docs/caelis-bot/reference/character-assets/ https://github.com/caelis-labs/caelis-bot/blob/main/ASSET-LICENSE.md 302

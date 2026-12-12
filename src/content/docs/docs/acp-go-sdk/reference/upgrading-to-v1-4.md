@@ -2,9 +2,9 @@
 title: "Upgrade to v1.4.0"
 description: "Reference from a reviewed ACP Go SDK source revision."
 project: "acp-go-sdk"
-productVersion: "v1.4.0"
+productVersion: "v1.12.1"
 sourceRepo: "acp-go-sdk"
-sourceRef: "ed838d76cc0bca458732e15a457235c55a4d6642"
+sourceRef: "f57653e43aca8c1b892e65a7e9e9618b26a3d1e6"
 sourcePath: "docs/upgrading-to-v1.4.0.md"
 generated: true
 editUrl: false

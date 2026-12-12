@@ -4,9 +4,9 @@ description: "Extend a workspace and run a single prompt."
 sidebar: {"order": 6}
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.72.2"
+productVersion: "v0.94.0"
 ---
 
 ## Bring your tools
@@ -33,8 +33,6 @@ caelis acp
 
 Use this command in a client that supports ACP stdio. The client’s configuration determines how it starts the process and selects the working directory.
 
-## Keep useful context
+## Check the local Host
 
-Built-in Remember and Recall work with local session context and require no extra installation. Optional Memory Steward configuration is available through `/team`. Model requests still follow your provider choice.
-
-The `caelis bot` terminal entry is separate from the [CaelisBot desktop app](/docs/caelis-bot/). Start with the desktop app for a character, screenshot tools and everyday conversation.
+Run `caelis service status` to inspect the managed Host. Return to a saved session with `/resume` to review earlier tool results.

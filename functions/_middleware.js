@@ -2,7 +2,7 @@
 // searchable product page or touching the independent product repository.
 export async function onRequest({ request, next }) {
   const pathname = new URL(request.url).pathname;
-  if (!/^\/(?:zh-cn\/)?(?:projects|docs)\/caelis-app(?:\/|$)/.test(pathname)) return next();
+  if (!/^\/(?:zh-cn\/)?(?:projects|docs)\/(?:caelis-app|memory)(?:\/|$)/.test(pathname)) return next();
   const zh = pathname.startsWith('/zh-cn/');
   const prefix = zh ? '/zh-cn' : '';
   const title = zh ? '此页面已退役' : 'This page has been retired';

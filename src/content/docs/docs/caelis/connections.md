@@ -5,9 +5,9 @@ sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis/connections.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.72.2"
+productVersion: "v0.94.0"
 ---
 
 ## Connect a model provider
@@ -21,6 +21,8 @@ Start Caelis in your workspace and run:
 Choose a supported sign-in flow, configure an API-key provider, or connect a local model provider. Follow the displayed connection instructions.
 
 Then open `/model` to choose the main model and its supported reasoning effort. Ask a small question about the workspace before starting a larger task.
+
+On Codex, choose GPT-6.3 Astra if your account offers it. With an audio-capable model and connection, you can ask Caelis to use `Listen` to transcribe a local WAV, MP3 or Ogg clip up to 4 MiB.
 
 ## Connect an ACP agent
 

@@ -45,39 +45,7 @@ if ('IntersectionObserver' in window && !motion.matches) {
     if (entry.isIntersecting) { entry.target.classList.remove('pending'); observer.unobserve(entry.target); }
   }), { threshold: .08 });
   document.querySelectorAll<HTMLElement>('.reveal').forEach(element => {
-    if (element.getBoundingClientRect().top > innerHeight) element.classList.add('pending');
+    if (element.getBoundingClientRect().top >= innerHeight) element.classList.add('pending');
     observer.observe(element);
   });
 }
-
-document.querySelectorAll<HTMLVideoElement>('[data-demo]').forEach(video => {
-  const toggle = video.parentElement?.querySelector<HTMLButtonElement>('[data-video-toggle]');
-  let visible = false;
-  let userPaused = false;
-  let userStarted = false;
-  const load = () => {
-    const source = video.querySelector('source');
-    if (source?.dataset.src) { source.src = source.dataset.src; delete source.dataset.src; video.load(); }
-  };
-  const updateButton = () => {
-    if (!toggle) return;
-    const playing = !video.paused;
-    toggle.setAttribute('aria-label', (playing ? toggle.dataset.pause : toggle.dataset.play) || 'Play demo');
-    const label = toggle.querySelector('[data-video-label]');
-    const glyph = toggle.querySelector('.play-glyph');
-    if (label) label.textContent = (playing ? toggle.dataset.pause : toggle.dataset.play) || '';
-    if (glyph) glyph.textContent = playing ? 'Ⅱ' : '▶';
-  };
-  const sync = () => {
-    if (!visible || document.hidden || userPaused || (motion.matches && !userStarted)) video.pause();
-    else { load(); video.play().catch(() => updateButton()); }
-  };
-  toggle?.addEventListener('click', () => {
-    if (!video.paused) { userPaused = true; video.pause(); }
-    else { userPaused = false; userStarted = true; load(); video.play().catch(() => updateButton()); }
-  });
-  video.addEventListener('play', updateButton); video.addEventListener('pause', updateButton);
-  new IntersectionObserver(entries => { visible = entries[0].intersectionRatio >= .25; sync(); }, { threshold: [0, .25] }).observe(video);
-  document.addEventListener('visibilitychange', sync);
-  motion.addEventListener('change', () => { userStarted = false; sync(); });
-});

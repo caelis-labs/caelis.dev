@@ -5,9 +5,9 @@ sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis/installation.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "744b6f421c9b19ac905c654c0e6afae1126bd297"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.73.1"
+productVersion: "v0.94.0"
 ---
 
 ## macOS and Linux

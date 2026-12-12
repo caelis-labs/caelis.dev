@@ -1,16 +1,16 @@
 ---
-title: "安装 CaelisBot"
+title: "安装 Caelis Bot"
 description: "选择 macOS、Windows 桌面版或 Linux Headless/Web 版，连接模型并开始使用。"
 sidebar: {"order": 1}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/installation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.zh-CN.md"
-productVersion: "v0.18.1"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
+sourcePath: "docs/release.md"
+productVersion: "v0.33.0"
 ---
 
-当前正式版：[v0.18.1](https://github.com/caelis-labs/caelis-bot/releases/tag/v0.18.1)。内置 Caelis Core 0.73.1；桌面包使用 Desktop World 0.1.2。
+支持 Apple Silicon Mac（macOS 13.3 起），其中 Caelis 电脑操控需要 macOS 14.2 或更新版本。
 
 [macOS](#macosapple-silicon) · [Windows](#windowsx64) · [Linux / WSL Headless + Web](../linux/)
 
@@ -43,13 +43,13 @@ curl -fsSL https://releases.caelis.dev/caelis-bot/install.sh | sh
 
 ## 连接并开始聊天
 
-1. 在首次引导中选择 **Caelis** 或 **Codex**。桌面版和 Linux 包均已内置 Caelis，无需单独安装；Codex 使用你自己的本机安装和账号，引导会显示缺少的设置步骤。
+1. 在首次引导中选择可用的运行时。桌面版和 Linux 包均随附 Caelis CLI。如需使用其他运行时，按连接页面的提示在执行机器上完成安装和登录。
 2. 连接模型服务并完成登录；已有可用连接时，选择模型后继续。应用不包含服务额度或订阅。
 3. 桌面版可选择截图、贴图等附加功能，为助手起名并填写可选介绍，连接就绪后开始聊天。
 
-之后可在**设置 → 连接与模型**调整连接与模型。账号登录和必要的系统权限仍由你完成。通用设置可切换英语或简体中文。
+之后可在**设置 → 连接与模型**中为[主对话和后台任务](../conversation/)分别选择运行时与模型。请按提示完成账号登录和必要的系统授权。通用设置可切换英语或简体中文。
 
-桌面版单击角色打开或隐藏聊天，通过 macOS 菜单栏或 Windows 系统托盘进入设置、退出应用。[了解对话操作](../conversation/)。
+桌面版单击角色打开或隐藏聊天，通过 macOS 菜单栏或 Windows 系统托盘进入设置、退出应用。
 
 Caelis 实验特性遵循 Core 当前配置，初始默认关闭；只有你主动切换时才保存，不会在登录或读取设置时自动开启。
 

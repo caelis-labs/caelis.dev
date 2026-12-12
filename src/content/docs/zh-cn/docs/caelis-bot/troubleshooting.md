@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis-bot/troubleshooting.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "README.md"
-productVersion: "v0.18.1"
+productVersion: "v0.33.0"
 ---
 
-## 角色出现了，但无法开始聊天
+## 无法开始对话或派发任务
 
-打开**设置 → 连接与模型**，完成所选连接的登录和模型选择。Caelis 已内置，Codex 需要你自己的本机安装。安装完成不代表模型已登录，配置好后先发送一个简单问题。
+在**设置 → 连接与模型**中分别检查主对话和后台任务所选的运行时、账号和模型。确认运行时在执行机器上可用且已登录。如果只有远程任务失败，请确认[目标机器上的 Caelis Bot](../conversation/) 在线、已批准连接，并配置了所需的运行时和模型。
 
 ## macOS 阻止首次打开
 
@@ -28,7 +28,7 @@ productVersion: "v0.18.1"
 
 ## 支持哪些平台？
 
-已发布 Apple Silicon macOS 与 Windows x64 安装包。Windows 要求 Windows 10 22H2 或更新版本及 WebView2，原生测试使用 Windows 11。目前没有 Intel Mac、Windows ARM64 或 Linux 桌面包。另提供 Linux amd64/arm64 Headless/Web 完整包，使用浏览器连接常驻服务。它与桌面版中的 SSH 远程工作目标不同。
+已发布 Apple Silicon macOS 与 Windows x64 安装包。Windows 要求 Windows 10 22H2 或更新版本及 WebView2，原生测试使用 Windows 11。目前没有 Intel Mac、Windows ARM64 或 Linux 桌面包。另提供 Linux amd64/arm64 Headless/Web 完整包，使用浏览器连接常驻服务。
 
 ## Linux 服务或 Web 页面打不开
 
@@ -40,4 +40,4 @@ Notebook 和应用数据保存在运行 Bot 的机器上，所选模型或连接
 
 ## 怎样报告问题？
 
-遵循应用的恢复提示，或提交 [Issue](https://github.com/caelis-labs/caelis-bot/issues)，附上平台、版本和复现步骤。分享诊断报告前检查内容，移除私人对话、账号、私有路径与密钥。[角色资产许可](../reference/character-assets/)独立于 Apache-2.0 代码许可。
+遵循应用的恢复提示，或提交 [Issue](https://github.com/caelis-labs/caelis-bot/issues)，附上平台、版本和复现步骤。分享诊断报告前检查内容，移除私人对话、账号、私有路径与密钥。

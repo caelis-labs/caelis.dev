@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis/participants.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "docs/participants.md"
-productVersion: "v0.72.2"
+productVersion: "v0.94.0"
 ---
 
 ## Configure the team
 
-Use `/team` to configure roles such as `breeze`, `orbit`, and `zenith`, or create a custom role. Bind each to an appropriate model or ACP agent.
+Open `/team` and select `breeze`, `orbit` or `zenith`. Press Enter to choose a model or ACP agent. Use the left and right arrows to adjust reasoning effort when available, then press Enter to save.
 
 ## Start with a bounded task
 

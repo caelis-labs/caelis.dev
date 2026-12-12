@@ -1,34 +1,45 @@
 ---
-title: "Conversations, models and tools"
-description: "Talk, share files, capture a screen region and follow tasks."
+title: "Conversations and task delegation"
+description: "Choose runtimes and models for chat and background tasks, then follow work on local and remote machines."
 sidebar: {"order": 2}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis-bot/conversation.md"
 project: "caelis-bot"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
 sourcePath: "docs/product.md"
-productVersion: "v0.18.1"
+productVersion: "v0.33.0"
 ---
 
-## Open the conversation
+## Choose a harness for chat and for work
 
-On desktop, click the character to open or hide chat. Double-click to bring chat and already-open settings forward. Drafts stay in the chat window. The menu bar on macOS and system tray on Windows provide settings, visibility controls and Quit.
+Choose an available runtime and model under **Settings → Connections & Models**. Caelis Bot orchestrates conversations and tasks. Each connected harness runtime manages sessions, calls models and tools, and handles permissions. The model handles reasoning and generates replies.
 
-Send a message or attach a file to provide context. Replies return to the ongoing conversation. When an action needs your decision, review the request before allowing it to continue.
+- **Main conversation** settings determine which runtime and model talk to you and plan the work. Each runtime keeps its own conversation history and shares the same Notebook.
+- **Background tasks** can follow the main conversation settings or use a separate default runtime and model. For a new task, you can also specify a model and reasoning effort from the options available on the target machine.
+
+For example, while a code review is running, you can choose a different runtime for a new test run. The review continues on the original runtime. Tools, approval flows and model options vary by runtime.
+
+## Follow a task
+
+Expand the task pane in chat to see each Worker’s progress. Send more instructions, answer a question, review an approval request or stop a task. Collapsing the pane or hiding the desktop character leaves accepted work running.
+
+When you continue a task, Bot sends your instructions to the original Worker. Start a new task to change machines or runtimes.
+
+## Choose a remote machine
+
+Tasks run locally by default. To use another machine’s tools and files, first run Caelis Bot there with its own runtimes and accounts configured.
+
+1. Request a connection from your local Bot and approve it on the other Bot. Each direction requires separate approval. SSH only provides a network connection.
+2. Name the machine, working directory and goal in your request. Make sure the files are already there. Bot does not automatically sync workspaces or accounts.
+3. Follow progress, answer questions and review approvals on the Bot that initiated the task. If the other machine goes offline, work stays on that machine.
+
+[Read about Workers and remote execution](https://github.com/caelis-labs/caelis-bot/blob/v0.33.0/docs/architecture.md#workers-peers-and-files)
+
+## Desktop and browser access
+
+On desktop, click the character to open or hide chat. A task card beside the character opens the original task. The menu bar on macOS and system tray on Windows provide settings, visibility controls and Quit.
 
 In Linux Headless/Web, use chat, files and settings in your browser. Closing the page does not stop accepted work. Files, model connections and accounts belong to the service machine. Desktop characters, capture shortcuts, Computer Use and terminal observer windows do not apply to this edition.
-
-## Choose conversation and work models
-
-Open **Settings → Connections & Models**. The conversation model is the one you talk to; the default work model is used for newly delegated tasks. You can choose them separately. Existing work keeps its original connection. Model availability, reasoning options and image support depend on your connected service.
-
-Caelis comes with desktop and Linux packages and connects to your model services. Codex uses your own local installation and account. Switching runtime is different from choosing another model; follow the app’s connection guidance.
-
-## Follow longer work
-
-Bot can delegate code, research or document work. Open the task entry beside the character to see progress and completed results. A task card can open its associated external terminal for closer observation; closing that observer does not stop the underlying work. A task’s actual result, rather than its animation, tells you what finished.
-
-On macOS, **Remote Machines** lets you configure an SSH machine with its own runtime login and default work model. Explicitly ask Bot to use that machine. Accounts and files are not automatically copied, and this is not automatic workload scheduling.
 
 ## Capture only what you want to share
 
@@ -42,7 +53,7 @@ Notebook contains Markdown notes you and Bot can read and edit. Tell Bot which p
 
 Ask for a reminder in the conversation. Scheduling needs the app to remain running and is affected by sleep and notification permissions; it is not an always-on cloud alarm.
 
-Configure supported plugins in Settings, and connect Telegram through **Settings → Messaging** to continue the same Bot conversation. Each service has its own account, permissions and available actions. Only share information appropriate for that service.
+Pair a Weixin or Telegram private chat to receive replies and later task results where you last sent a message. Send a message in the app or Web chat to bring replies back there. The full conversation stays available in both.
 
 ## Make room
 

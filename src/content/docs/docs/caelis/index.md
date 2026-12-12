@@ -1,16 +1,18 @@
 ---
 title: "Caelis overview"
-description: "A local collaboration workspace for models and ACP agents."
+description: "An open source agent runtime for the terminal, ACP clients and Go applications."
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/docs/caelis/index.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "744b6f421c9b19ac905c654c0e6afae1126bd297"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.73.1"
+productVersion: "v0.94.0"
 ---
 
-Caelis brings models and ACP-compatible agents into one local Session. Participants keep their own conversations, exchange findings, and continue working as you steer the task.
+Caelis is an open source agent harness. Its terminal interface, one-shot commands and ACP server share the services that manage tools, approvals and durable sessions. You can also embed the [Go Agent SDK](https://github.com/caelis-labs/caelis/tree/v0.94.0/agent-sdk) in your own application and supply your own tools, policies and storage.
+
+When you close a terminal connected to a managed or remote Host, accepted work can keep running. Reconnect to the same Host and data directory to [resume your session](./sessions/). An embedded Host stops with its process.
 
 ## Start in three steps
 
@@ -32,6 +34,6 @@ Local storage and execution are separate from inference: model requests go to yo
 
 ## Extend the workspace
 
-Use MCP servers, skills and plugins to bring in tools. Project MCP configuration requires workspace trust. Built-in memory needs no separate installation; you choose whether to configure optional model-assisted processing.
+Use MCP servers, skills and plugins to bring in tools. Project MCP configuration requires workspace trust.
 
 Caelis can also run a single prompt or serve an ACP client. See [tools and automation](./workflows/) for a first example.

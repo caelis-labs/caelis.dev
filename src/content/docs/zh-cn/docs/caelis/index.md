@@ -1,16 +1,18 @@
 ---
 title: "Caelis 概览"
-description: "模型与 ACP 智能体的本地协作工作空间。"
+description: "面向终端、ACP 客户端和 Go 应用的开源智能体运行内核。"
 sidebar: {"order": 0}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/index.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "744b6f421c9b19ac905c654c0e6afae1126bd297"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "README.md"
-productVersion: "v0.73.1"
+productVersion: "v0.94.0"
 ---
 
-Caelis 将模型与兼容 ACP 的智能体带入同一个本地会话。参与者保留各自的对话、交流发现，也可以在你补充要求后继续工作。
+Caelis 是开源的智能体运行内核（Agent Harness Core）。终端界面、单次命令和 ACP 服务共用同一套工具、审批与会话管理能力。开发者还可以通过 [Go Agent SDK](https://github.com/caelis-labs/caelis/tree/v0.94.0/agent-sdk) 嵌入运行时，接入自己的工具、策略与存储。
+
+使用托管或远程 Host 时，关掉终端后，已接收的任务仍可继续。重新连接到同一台 Host 和同一个数据目录，即可[恢复会话](./sessions/)。嵌入模式的 Host 随所属进程退出。
 
 ## 三步开始
 
@@ -32,6 +34,6 @@ Caelis 将模型与兼容 ACP 的智能体带入同一个本地会话。参与�
 
 ## 扩展工作空间
 
-通过 MCP、技能和插件接入工具，项目级 MCP 配置需要工作空间信任。内置记忆无需单独安装，是否启用可选的模型辅助处理由你决定。
+通过 MCP、技能和插件接入工具，项目级 MCP 配置需要工作空间信任。
 
 Caelis 也可以执行单次请求，或作为 ACP 服务供客户端使用。第一组示例见[工具与自动化](./workflows/)。

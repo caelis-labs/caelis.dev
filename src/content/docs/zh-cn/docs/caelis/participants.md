@@ -5,14 +5,14 @@ sidebar: {"order": 3}
 editUrl: "https://github.com/caelis-labs/caelis.dev/edit/main/src/content/docs/zh-cn/docs/caelis/participants.md"
 project: "caelis"
 sourceRepo: "caelis"
-sourceRef: "fa598b00db7d6635086d3388f4d4c9c335642cfd"
+sourceRef: "e14680c55b19310a050a0710059e67434dcca425"
 sourcePath: "docs/participants.md"
-productVersion: "v0.72.2"
+productVersion: "v0.94.0"
 ---
 
 ## 配置团队
 
-使用 `/team` 配置 `breeze`、`orbit`、`zenith` 等角色，或者创建自定义角色。为每个角色绑定合适的模型或 ACP 智能体。
+打开 `/team`，选中 `breeze`、`orbit` 或 `zenith`，按回车选择模型或 ACP 智能体。若模型支持调整推理强度，可用左右方向键切换，再按回车保存。
 
 ## 从范围明确的任务开始
 

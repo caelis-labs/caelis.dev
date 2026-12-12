@@ -66,8 +66,7 @@ and ACP agents:
 1. Use `/connect` to add the providers or ACP agents you want. For an external
    agent, install its executable separately and make it available on the Host's
    `PATH`; choose **Custom** for another ACP stdio command.
-2. Open `/team` to configure participant profiles such as `breeze`, `orbit`,
-   and `zenith`, or create a custom role in the Team overlay.
+2. Open `/team` to configure `breeze`, `orbit`, and `zenith`.
 3. Ask the main agent to coordinate the work, for example:
 
    ```text
@@ -159,9 +158,10 @@ user. `-store-dir` changes the data root, not the workspace. Model requests go t
 your selected provider or external agent; local storage does not imply offline
 inference.
 
-Managed local startup failures include a stable `CAELIS_STARTUP_*` code. In
-particular, `CAELIS_STARTUP_WORKSPACE_IDENTITY_CONFLICT` is repaired by
-`caelis doctor`; normal startup does not rewrite durable Session data.
+Managed local startup failures include a stable `CAELIS_STARTUP_*` code.
+If stored Sessions share a workspace key across different directories, run
+`caelis doctor` to repair the affected Sessions. Other workspaces can continue
+using the Host.
 
 ## Documentation
 

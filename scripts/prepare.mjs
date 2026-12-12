@@ -8,6 +8,7 @@ process.chdir(root);
 await rm('public/assets/video', { recursive: true, force: true });
 await mkdir('public/assets/video', { recursive: true });
 await mkdir('public/assets/bot', { recursive: true });
+await copyFile('assets/bot/companion.webp', 'public/assets/bot/companion.webp');
 for (const file of ['install.sh', 'install.ps1', 'icon.svg', 'wordmark.svg']) await copyFile(file, `public/${file}`);
 await cp('assets/video', 'public/assets/video', { recursive: true });
 await cp('assets/providers', 'public/assets/providers', { recursive: true });

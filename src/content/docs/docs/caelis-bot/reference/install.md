@@ -1,74 +1,24 @@
 ---
-title: "Verified installation steps"
-description: "Reference from a reviewed CaelisBot source revision."
+title: "Verify your download"
+description: "Match the platform, release and package before installation."
 project: "caelis-bot"
-productVersion: "v0.18.1"
+productVersion: "v0.33.0"
 sourceRepo: "caelis-bot"
-sourceRef: "1acfd0b9ecc50a9270ce321e90365b152221491a"
-sourcePath: "docs/install.md"
-generated: true
-editUrl: false
-sidebar: {"order":20}
+sourceRef: "8275c87986ec41cdedfa814ecef0dc4609d0963c"
+sourcePath: "docs/release.md"
+sidebar: {"order": 20}
 ---
 
-[English](/docs/caelis-bot/reference/install/) · [简体中文](https://github.com/caelis-labs/caelis-bot/blob/1acfd0b9ecc50a9270ce321e90365b152221491a/docs/install.zh-CN.md)
+Get the package and its matching `.sha256` file from the [same release](https://github.com/caelis-labs/caelis-bot/releases/latest). Stop on a mismatch and obtain a fresh official download.
 
-## Download and verify
+## macOS
 
-Open [GitHub Latest](https://github.com/caelis-labs/caelis-bot/releases/latest) and require its tag to match the [signed macOS manifest](https://releases.caelis.dev/caelis-bot/latest.json) before downloading. If they differ or the release lacks the matching DMG and checksum, pause; do not install an older default. Current builds are Apple Silicon (`arm64`); Intel packages are not published yet. For minimum-OS and Computer Use limits, see [platform support](https://github.com/caelis-labs/caelis-bot/blob/1acfd0b9ecc50a9270ce321e90365b152221491a/docs/status.md).
+In the download directory, substitute the checksum filename in `shasum -a 256 -c EXACT-FILENAME.dmg.sha256`. Look for `OK`. Quit any old copy, drag the app to Applications and launch it normally.
 
-Download the `.dmg` and its same-named `.dmg.sha256` into `~/Downloads`. The following block selects the most recently downloaded Caelis DMG, verifies its exact sibling checksum, mounts it read-only and installs it into your user Applications folder. Quit an existing CaelisBot first; the commands stop if it is running or already installed. For an upgrade, move just the old `.app` to Trash first. Your data under `~/Library/Application Support/Caelis Bot/` is preserved.
+## Windows
 
-```sh
-/bin/bash <<'INSTALL'
-set -euo pipefail
-cd "$HOME/Downloads"
-DMG=$(ls -t Caelis-Bot-*-macos-*.dmg 2>/dev/null | head -n 1)
-test -n "$DMG"
-ARCH=$(uname -m)
-if [[ "$(sysctl -in sysctl.proc_translated 2>/dev/null || true)" == 1 ]]; then ARCH=arm64; fi
-[[ "$DMG" == *"-macos-$ARCH.dmg" ]]
-EXPECTED=$(awk 'NR==1 {print $1}' "$DMG.sha256")
-[[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
-[[ "$(shasum -a 256 "$DMG" | awk '{print $1}')" == "$EXPECTED" ]]
-if pgrep -x caelis-bot >/dev/null; then echo 'Quit Caelis Bot before installing.' >&2; exit 1; fi
-APP="$HOME/Applications/Caelis Bot.app"
-if [[ -e "$APP" ]]; then echo 'Move the previous app to Trash first; keep your application data.' >&2; exit 1; fi
-MOUNT=$(mktemp -d /tmp/caelis-install.XXXXXX)
-trap 'hdiutil detach "$MOUNT" -quiet 2>/dev/null || true; rmdir "$MOUNT" 2>/dev/null || true' EXIT
-hdiutil verify "$DMG"
-codesign --verify --strict --test-requirement '=anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "64KZ67PM5J" and identifier "dev.caelis.bot.dmg"' "$DMG"
-spctl --assess --type open --context context:primary-signature "$DMG"
-hdiutil attach -readonly -nobrowse -noautoopen -mountpoint "$MOUNT" "$DMG"
-codesign --verify --deep --strict --test-requirement '=anchor apple generic and certificate leaf[field.1.2.840.113635.100.6.1.13] exists and certificate leaf[subject.OU] = "64KZ67PM5J" and identifier "dev.caelis.bot"' "$MOUNT/Caelis Bot.app"
-spctl --assess --type execute "$MOUNT/Caelis Bot.app"
-mkdir -p "$HOME/Applications"
-ditto "$MOUNT/Caelis Bot.app" "$APP"
-codesign --verify --deep --strict "$APP"
-printf 'Installed: %s\n' "$APP"
-INSTALL
-```
+In PowerShell, replace `PACKAGE` with the downloaded path in `(Get-FileHash -Algorithm SHA256 -LiteralPath 'PACKAGE').Hash`. Compare the result with the first field of the checksum file. Windows packages are unsigned.
 
-## First launch
+## Linux and WSL
 
-Open **Caelis Bot.app** from Applications and confirm macOS's normal first-open prompt if shown. Stable releases use Developer ID signing and Apple notarization, with tickets attached to both the app and DMG. No quarantine-removal command is needed.
-
-```sh
-open "$HOME/Applications/Caelis Bot.app"
-```
-
-If you dragged the app into the system Applications folder, use `/Applications/Caelis Bot.app`. If checksum, signature or Gatekeeper verification fails, download a fresh official copy. Do not disable system security or re-sign the download to conceal a failure.
-
-## Connect and use
-
-CaelisBot appears in the **menu bar and on the desktop**, not as a regular Dock app. Single-click the character to toggle chat; double-click to recall chat and any open settings. Menu-bar settings control visibility, size, runtime and updates. Only Quit ends the app.
-
-Choose a runtime during setup or in **Settings → Connections & models**. Caelis is bundled; connect a model service or reuse your existing authenticated model. Codex uses a compatible local installation and your account; follow the app's installation/login steps if it is missing. Confirm a model and complete the introduction to begin chatting. System permissions are requested when a feature needs them. See [runtime compatibility](https://github.com/caelis-labs/caelis-bot/blob/1acfd0b9ecc50a9270ce321e90365b152221491a/docs/caelis-integration.md).
-
-Notifications are opt-in. Resident reminders pause when the app exits. Updating the `.app` preserves preferences, attachments and conversation binding. Keep the `Application Support/Caelis Bot` folder unless you intentionally want to remove your data.
-
-## Update
-
-Updater-enabled releases check daily. In **Settings → Updates**, turn automatic checks on or off or check immediately. Confirm the native dialog to download and install a signed newer version. The app waits for work and unresolved decisions to reach a safe handoff before restarting; conversations, Notebook and settings remain in the same data directory.
-
-Already published v0.1.0 needs one manual upgrade to an updater-enabled version. The distribution mirror retains each platform’s latest verified baseline; historical packages remain on GitHub. If an old cached update download is unavailable, check for updates again or use the current official release. Local `Caelis Bot Dev.app` builds do not use the public updater or replace the installed release.
+The [managed installer](../../linux/) checks the signed index, file sizes and hashes. Continue to [first launch](../../installation/) after setup.

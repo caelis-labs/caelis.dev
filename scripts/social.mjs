@@ -23,8 +23,8 @@ export function socialContent(url, title, description, lang) {
   const isDocs = url.includes('/docs/');
   const isHome = url === '/' || url === '/zh-cn/';
   return {
-    title: isHome ? (chinese ? '开放的工具，\n协作的智能。' : 'Open tools.\nConnected intelligence.') : title.replace(/\s*[|·]\s*Caelis Labs$/, ''),
-    subtitle: isHome ? (chinese ? '独立的工具，共同的可能。' : 'Independent tools. Shared possibilities.') : isDocs ? `${project?.name || 'Caelis Labs'} / ${chinese ? '文档' : 'Documentation'}` : project ? project[locale].short : description,
+    title: isHome ? 'Caelis Labs' : title.replace(/\s*[|·]\s*Caelis Labs$/, ''),
+    subtitle: isHome ? (chinese ? '开源智能体工具' : 'Open source tools for AI agents') : isDocs ? `${project?.name || 'Caelis Labs'} / ${chinese ? '文档' : 'Documentation'}` : project ? project[locale].short : description,
     label: isDocs ? 'DOCUMENTATION' : project?.status === 'preview' ? 'PREVIEW' : project?.status === 'beta' ? 'EARLY BETA' : 'OPEN SOURCE',
     locale,
     project: project?.id,

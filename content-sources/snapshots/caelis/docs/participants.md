@@ -23,48 +23,37 @@ The key uses the same managed credential store as other providers. Judgment
 profiles appear in `/team` and `/disconnect`; they cannot become the main
 Session model, a participant, or Reviewer.
 
-Open `/team` to configure the profiles available for collaboration:
+Open `/team` to configure `breeze`, `orbit`, `zenith`, Guardian, and Reviewer.
+Select a role and press Enter to choose its model. The three participant profiles
+accept provider models and ACP agents. Their descriptions help the controller
+select a fit for the work.
 
-- `self` uses the current Session controller's model, reasoning effort, Fast selection,
-  and approval mode. With auto-review, the child's own Guardian handles its
-  approvals. Full access is inherited from the shared Host. Manual approval
-  continues through the ACP permission bridge.
-- `breeze`, `orbit`, and `zenith` are named profiles that you bind to a provider
-  model or ACP agent. Their descriptions help the controller select a fit for
-  the work; the name itself does not select a model.
-- Custom roles give another profile a stable handle and capability description.
-- Binding sets save named snapshots of explicit profile bindings.
+The `self` participant inherits the current Session controller's model, reasoning
+effort, Fast selection, and approval mode. With auto-review, the child's own
+Guardian handles its approvals. Full access is inherited from the shared Host.
+Manual approval continues through the ACP permission bridge.
 
-In the model picker, Tab and Shift+Tab cycle through the selected model's
-Model, Effort, and Fast cells. Up/down selects a model and retains the focused
-field when supported. Left/right adjusts effort (or speed while Fast is focused);
-F toggles Fast. Fixed effort and unsupported Fast controls are skipped. Click a
-model once or press Enter to apply; clicking effort or Fast edits the draft.
-Escape discards the draft. Fast off is explicit standard speed. Binding sets
-preserve independent profile Fast choices.
-
-On the main list, Tab switches between a role's model and its auxiliary field.
-A single click opens either selector. Left/right and F also update effort and
-Fast directly on an explicitly bound model. Only the focused cell is highlighted;
-the filled dot in the picker marks the currently applied model.
+In the picker, up/down selects a model and left/right adjusts its effort when
+the model supports a choice. Enter applies the selection and Esc discards the
+draft. Clicking a model applies it and clicking effort edits the draft. Changing
+effort on the current model preserves its configured speed. If another client
+saves Host configuration while the picker is open, Enter reloads the current
+Team after the save reports a conflict.
 
 The same overlay includes fixed system roles; configuring a binding does not
 start a conversation:
 
 | Role | Binding behavior |
 | --- | --- |
-| ToolSearch | A restricted selector inherits the Main Agent's resolved provider model when unbound and can consume model tokens when candidates are ready. Bind a separate provider model or Jev judgment to override it. An explicit provider binding retains its effort and Fast setting. Jev scores the scoped name/description catalog; search failures are reported without keyword fallback. |
-| Guardian | Uses a provider model, or the Main Agent model when unbound. An auxiliary classifier selector, labeled `Classifier`, appears on the same row when a judgment model is connected; it is off until selected. |
+| Guardian | Uses a provider model, or the Session model when unbound. |
 | Reviewer | Uses a provider model or ACP agent for the fixed review scene. |
 
-ToolSearch's private model requests use their own context capacity and do not
-trigger the main Session's compaction watermark. Their provider attempts and
-reported usage enter the Session journal without adding selector messages to
-the main model conversation.
-
-On Guardian's row, use Tab or click the main model or auxiliary classifier to
-configure it. A selected classifier runs first, choosing only among the original
-approval options. Direct approval requires a decisive approve distribution and
+When a judgment model is connected, confirming Guardian's model opens
+`/team › Guardian › Classifier`, listing `Disabled` followed by connected
+classifier models. Enter applies both Guardian's model draft and classifier
+selection atomically; Esc returns to Guardian's model list with the draft
+intact. A selected classifier runs first, choosing only among the
+original approval options. Direct approval requires a decisive approve distribution and
 low probabilities of both missing decision-relevant facts and visible violations.
 Direct refusal requires a decisive deny distribution and a concrete visible
 violation; it has no generated explanation and can settle despite other missing
@@ -78,14 +67,14 @@ action. It receives no historical tool observations and never waits for Tasks.
 Diagnostics distinguish input-budget, option-eligibility, provider, and
 inconclusive-judgment fallbacks without recording request content. Changing or disabling screening preserves the Agent model selection. See [Guardian's evidence contract](agent-sdk-boundary.md#guardian-evidence-and-context).
 
-`/team` takes no arguments and opens the configuration overlay. The TUI accepts
-`/subagent` as an alias; completion shows one `/team (subagent)` entry. Likewise,
+`/team` takes no arguments and opens the configuration picker above the composer.
+The TUI accepts `/subagent` as an alias and shows one `/team (subagent)` entry.
 `/quit` accepts `/exit` and appears as `/quit (exit)`. Built-in commands take
-precedence over same-name Skills and custom roles. A conflicting role stays in
-configuration with a name-conflict warning; rename it to use its slash command.
-The role name `experimental` is reserved for new role creation. Existing roles,
-bindings and sets with that name remain valid; `/experimental` opens the feature
-editor and the role remains addressable through participant APIs.
+precedence over same-name Skills and custom roles. Custom roles and named binding
+snapshots are managed through Control. The role name `experimental` is reserved
+for new role creation. Existing roles, bindings and sets with that name remain
+valid; `/experimental` opens the feature editor and the role remains addressable
+through participant APIs.
 
 The product term **participant** describes the collaboration role; `subagent`
 still names native execution contracts, SDK packages, and existing wire or
@@ -103,9 +92,9 @@ findings before you propose a fix. Do not edit production code yet.
 
 The controller starts conversations with `StartThread` and reads their public
 results with `ReadThread` or `WaitThread`. Each participant can use `ListThreads`
-to discover the Session roster and `SendMessage` to send mail to another handle,
-including the reserved controller address `parent`. Follow-up messages reuse the
-same conversation rather than starting a new isolated task.
+to discover the Session roster and `SendMessage` to send mail to another handle.
+Children reach the root controller at `parent`. The root controller has no parent
+Agent. Follow-up messages continue the existing conversation.
 
 `ReadMessages` lets each Agent observe explicit group messages, including mail
 addressed to other participants. The TUI shows only messages addressed to the
@@ -129,6 +118,17 @@ to be idle. See the [delivery contract](external-acp-agents.md#input-and-collabo
 for the full guarantees and limits.
 
 ## Participant workspace
+
+For Control `participants/start` requests with `background: true`, `handle`
+selects the Agent placement and `label` requests the child's Task handle. The
+label accepts an optional leading `@`, is case-insensitive, and after
+normalization must contain at most 32 characters: a leading letter followed by
+letters, digits or hyphens. `parent` is reserved. Omit the label to allocate a
+handle. Human display labels with spaces are only valid for foreground starts.
+Invalid background labels are rejected before Runtime activation or Task
+creation. Previously retained `unknown` receipts remain unchanged and never
+authorize replay; query the original operation and reconcile its canonical Task
+evidence.
 
 Enter `/orbit <task>` (or another configured role) to start a background
 participant and open its pane automatically. The main controller remains free
