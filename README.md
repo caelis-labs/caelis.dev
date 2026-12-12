@@ -94,7 +94,7 @@ uv run --with fonttools --with brotli python scripts/update-social-font.py /abso
 npm run build
 ```
 
-Commit the changed subset, character list, and provenance file together. Python and the full source font are not needed for normal builds. Font licensing is in `assets/fonts/OFL.txt`. The Caelis Bot logo is the transparent artwork supplied by the project owner, preserved in `assets/bot/` with lightweight WebP derivatives generated at build time. The public Bot project’s character-asset license and attribution are also available alongside the website assets.
+Commit the changed subset, character list, and provenance file together. Python and the full source font are not needed for normal builds. Font licensing is in `assets/fonts/OFL.txt`. The Caelis Bot logo is the transparent artwork supplied by the project owner, preserved in `assets/bot/` with lightweight WebP derivatives generated at build time. The upstream notices are distributed alongside the artwork.
 
 ## Motion and media
 
@@ -104,9 +104,9 @@ Retired Caelis App and Memory content, document snapshots and generated pages ha
 
 Desktop World ships a native runtime and matching skill for macOS, Windows and Linux X11. Selected source ports from trycua/cua retain upstream attribution.
 
-The homepage uses an inline SVG orbit with a one-time canvas texture. The recording pauses outside the visible area or while the tab is hidden. Reduced motion disables automatic animation/playback; users can still explicitly play the recording. The MP4 loads when the recording enters view. A smaller WebP poster is generated for the page while the original PNG URL remains compatible.
+The homepage and Caelis project page share an interactive sky instrument at the original `#demo-video` anchor. The example uses scripted participant replies. Visitors can change the constellation and timbre, tap or glide across seven stars, play with the 1–7 keys and replay the last twelve notes. Synthesis starts only on user input. All notes stay in page memory. No audio files, microphone, model connection or remote calls are needed.
 
-The 31.625-second demo shows the Caelis v0.94.0 macOS arm64 release (`e14680c`) running in an isolated 128 × 38 tmux terminal. A local provider supplied scripted replies and tool calls for the participant handoff. The demo used no live model or personal session. The renderer replays timed ANSI row changes from `tools/recordings/session.json` at 2560 × 1440 and 24 fps. To regenerate the MP4 and PNG poster:
+The original video URLs remain available for existing links. The 31.625-second demo shows the Caelis v0.94.0 macOS arm64 release (`e14680c`) running in an isolated 128 × 38 tmux terminal. A local provider supplied scripted replies and tool calls for the participant handoff. The demo used no live model or personal session. The renderer replays timed ANSI row changes from `tools/recordings/session.json` at 2560 × 1440 and 24 fps. To regenerate the MP4 and PNG poster:
 
 ```sh
 python -m pip install -r tools/demo-requirements.txt

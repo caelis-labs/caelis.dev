@@ -41,7 +41,7 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang]; co
           <a class="text-link" href={projectURL(projects[0], lang)}>{t.learn}<Icon name="arrow" size={18}/></a>
         </div>
       </div>
-      <div class="reveal demo-focus"><Demo lang={lang}/></div>
+      <div class="reveal"><Demo lang={lang}/></div>
       <div class="feature-bottom reveal" id="cli">
         <h3>{lang === 'en' ? 'Install Caelis' : '安装 Caelis'}</h3>
         <Install lang={lang}/>

@@ -13,16 +13,24 @@ test('built site preserves links, language pairs, installation URLs, project ord
   await verifySite();
 });
 
-test('demo controls match the recorded terminal session on both home and product pages', async () => {
-  const recording = JSON.parse(await readFile('tools/recordings/session.json', 'utf8'));
-  assert.ok(recording.poster > 0 && recording.poster < recording.duration);
-  assert.ok(recording.frames.some(([, rows]) => Object.values(rows).some(line => line.includes(recording.version))));
+test('both home and product pages provide a playable example without embedded video', async () => {
   for (const path of ['', 'zh-cn/', 'projects/caelis/', 'zh-cn/projects/caelis/']) {
     const html = await readFile('dist/' + path + 'index.html', 'utf8');
-    const demo = parseHTML(html).document.querySelector('#demo-video');
-    const source = demo.querySelector('video source').getAttribute('data-src');
-    assert.equal(source, demo.querySelector('a').getAttribute('href'));
-    assert.ok(demo.textContent.includes(recording.version));
-    assert.equal(Number(demo.querySelector('input[type="range"]').getAttribute('max')), recording.duration / 1000);
+    const { document } = parseHTML(html);
+    const demo = document.querySelector('#demo-video');
+    assert.equal(document.querySelector('video'), null);
+    assert.equal(demo.querySelectorAll('.steer').length, 2);
+    const stars = [...demo.querySelectorAll('button.star[aria-label]')];
+    assert.deepEqual(stars.map(star => star.getAttribute('aria-keyshortcuts')), ['1','2','3','4','5','6','7']);
+    assert.ok(demo.querySelector('button.listen') && demo.querySelector('button.clear'));
+  }
+});
+
+test('retired character reference is absent from both language trees', async () => {
+  const redirects = await readFile('dist/_redirects', 'utf8');
+  for (const prefix of ['/', '/zh-cn/']) {
+    const page = prefix + 'docs/caelis-bot/reference/character-assets/';
+    assert.ok(redirects.includes(page + ' https://github.com/caelis-labs/caelis-bot/'));
+    await assert.rejects(readFile('dist' + page + 'index.html'), { code: 'ENOENT' });
   }
 });

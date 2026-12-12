@@ -1,50 +1,176 @@
 ---
 import Icon from './Icon.astro';
-import type { Locale } from '../data/site';
-import recording from '../../tools/recordings/session.json';
+import { projects, localePath, type Locale } from '../data/site';
 
 const { lang = 'en' } = Astro.props as { lang?: Locale };
 const en = lang === 'en';
-const play = en ? 'Play demo' : '播放演示';
-const pause = en ? 'Pause demo' : '暂停演示';
-const open = en ? 'Open recording' : '打开录屏';
-const title = en ? 'Caelis TUI with scripted replies' : 'Caelis 终端协作演示，使用预设回复';
-const url = '/assets/video/caelis-demo.mp4?v=' + recording.version;
+const label = en ? 'Team demo' : '协作演示';
+const agents = [
+  {
+    name: 'Vega',
+    replies: en ? ['I mapped the Big Dipper.', 'I mapped the Northern Crown.'] : ['星图已按北斗七星排列。', '星图已换成北冕座。'],
+    actions: en ? ['Try the Northern Crown', 'Back to the Big Dipper'] : ['换成北冕座', '换回北斗七星'],
+  },
+  {
+    name: 'Lyra',
+    replies: en ? ['Each star plays a harp note.', 'Each star rings like a bell.'] : ['每颗星对应一个竖琴音。', '现在每颗星都会响起钟声。'],
+    actions: en ? ['Switch to bells', 'Switch to harp'] : ['改用钟声', '换回竖琴'],
+  },
+];
+const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来', '咪', '嗦', '啦', '高音哆', '高音来'];
 ---
-<div class="demo-frame" id="demo-video">
-  <video data-demo playsinline muted loop preload="none" poster={'/assets/video/caelis-demo-poster.webp?v=' + recording.version} width="2560" height="1440" aria-label={title}>
-    <source data-src={url} type="video/mp4"/>
-    <a href={url}>{open}</a>
-  </video>
-  <div class="demo-controls">
-    <button type="button" data-video-toggle data-play={play} data-pause={pause} aria-label={play}>
-      <span class="play"><Icon name="play"/></span>
-      <span class="pause"><Icon name="pause"/></span>
-    </button>
-    <input type="range" min="0" max={recording.duration / 1000} step="0.1" value="0" aria-label={en ? 'Seek in demo' : '调整播放进度'}/>
-    <span>Caelis {recording.version} · {en ? 'Scripted demo' : '预设回复'}</span>
-    <a href={url} aria-label={open} title={open}><Icon name="external"/></a>
+<section id="demo-video" class="sky" aria-label={label}>
+  <canvas aria-hidden="true"></canvas>
+  <div class="dialogue">
+    <div class="session"><Icon name="terminal"/> Caelis {projects[0].version} <span>{label}</span></div>
+    <h3>{en ? 'Turn seven stars into a playable instrument.' : <>用七颗星，<br/>做一架能弹的琴。</>}</h3>
+    {agents.map(({name, replies, actions}) => (
+      <div class="agent">
+        <p><strong>{name}</strong><span aria-live="polite" data-alt={replies[1]}>{replies[0]}</span></p>
+        <button type="button" class="steer">
+          <Icon name="swap" size={17}/><span data-alt={actions[1]}>{actions[0]}</span>
+        </button>
+      </div>
+    ))}
+    <noscript><a href={localePath(lang, '/docs/caelis/participants/')}>{en ? 'Explore participants' : '了解参与者协作'} ↗</a></noscript>
   </div>
-</div>
+  <div class="instrument">
+    <div class="map" role="group" aria-label={en ? 'Play the stars' : '弹奏星星'}>
+      <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline vector-effect="non-scaling-stroke" />
+        <line vector-effect="non-scaling-stroke"/>
+      </svg>
+      {notes.map((note, i) => (
+        <button class="star" type="button" aria-label={note + ' · ' + (i+1)} aria-keyshortcuts={String(i+1)}>
+          <svg viewBox="-24 -24 48 48" aria-hidden="true">
+            <path d="M0-23Q1-2 19 0Q1 1 0 23Q-1 1-19 0Q-1-2 0-23"/>
+            <circle r="4"/>
+          </svg>
+          <span>{i+1}</span>
+        </button>
+      ))}
+    </div>
+    <div class="transport">
+      <button type="button" class="listen" data-replay={en ? 'Replay' : '回放旋律'} data-stop={en ? 'Stop' : '停止'}>
+        <Icon name="play"/><Icon name="stop"/><span>{en ? 'Play example' : '试听一段'}</span>
+      </button>
+      <div class="phrase">
+        <span class="hint">{en ? 'Tap, glide or press 1–7' : '点按、滑奏或按数字键 1–7'}</span>
+        <span class="sequence" hidden></span>
+        <button type="button" class="clear" aria-label={en ? 'Clear melody' : '清空旋律'} title={en ? 'Clear melody' : '清空旋律'} hidden><Icon name="reset"/></button>
+      </div>
+    </div>
+    <span role="status" class="audio-error" hidden>{en ? 'Audio unavailable. You can still play the lights.' : '声音不可用，仍可点亮星星。'}</span>
+  </div>
+</section>
+
+<script>
+  import { initInstrument } from '../scripts/instrument';
+  const sky = document.querySelector<HTMLElement>('.sky');
+  if (sky) initInstrument(sky);
+</script>
 
 <style>
-  .demo-frame {
-    /* Keep the video and controls below the sticky header on laptops. */
-    max-width: max(800px, calc((100svh - 160px) * 16 / 9));
-    margin-inline: auto;
-    overflow: hidden; background: #0d1017; border-radius: clamp(10px, 1.2vw, 18px); box-shadow: var(--media-shadow);
+  .sky {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    overflow: hidden;
+    color: #fafaff;
+    background: #0b0e23;
+    border-radius: clamp(12px, 1.6vw, 22px);
+    box-shadow: var(--media-shadow);
   }
-  video { display: block; width: 100%; height: auto; cursor: pointer; }
-  .demo-controls { display: flex; align-items: center; padding: 2px 10px; background: #161a24; color: #c7cfdd; font-size: 14px; }
-  button, .demo-controls a { display: grid; place-items: center; width: 44px; height: 44px; background: none; color: inherit; border: 0; border-radius: 50%; transition: color .2s, background .2s; }
-  button:hover, .demo-controls a:hover { color: white; background: #ffffff10; }
-  :global(html:not(.js)) .demo-controls :is(button, input) { display: none; }
-  :global(html:not(.js)) .demo-controls { justify-content: space-between; padding-left: 16px; }
-  .pause, [data-playing] .play { display: none; }
-  [data-playing] .pause { display: block; }
-  input { min-width: 0; flex: 1; margin: 0 20px 0 8px; accent-color: #aeb3ff; cursor: pointer; height: 34px; }
-  @media (max-width: 600px) {
-    .demo-controls { padding: 0; font-size: 12px; }
-    input { margin: 0 10px 0 0; }
+  canvas, .sky::before { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .sky::before {
+    content: ''; z-index: -1;
+    background: linear-gradient(90deg, #080a1cf5, #0a0c21cf 26%, transparent 59%);
+  }
+  .dialogue { padding: clamp(30px, 4vw, 64px) 0 clamp(36px, 4.4vw, 64px) clamp(30px, 4.2vw, 66px); }
+  .session { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font: 15px var(--mono); color: #d6d9ff; }
+  .session span { border-left: 1px solid #ffffff45; padding-left: 13px; margin-left: 3px; font: 500 14px var(--sans); }
+  .sky h3 { word-break: normal; font-size: clamp(26px, 2.65vw, 38px); line-height: 1.3; margin: 30px 0 36px; letter-spacing: -.032em; }
+  .agent + .agent { margin-top: 22px; }
+  .agent p { font-size: clamp(16px, 1.25vw, 18px); line-height: 1.55; color: #e7e7fa; }
+  strong { font: 600 16px var(--mono); margin-right: 14px; color: #b5b7ff; }
+  .agent:last-of-type strong { color: #a1e5fa; }
+  .sky button { display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0; }
+  .sky button:focus-visible { outline-color: #fff; }
+  .sky [hidden] { display: none; }
+  .sky:not([data-ready]) :is(.instrument,button) { visibility: hidden; }
+  :global(html:not(.js)) .sky :is(.instrument,button) { display: none; }
+  .sky .steer {
+    min-height: 44px; margin-top: 10px; gap: 8px; padding: 6px 15px;
+    border-radius: 9px; font-size: 15px; line-height: 1.5; font-weight: 550;
+    color: #f4f4ff; background: #ffffff0d; border: 1px solid #ccceff47;
+    transition: background .2s;
+  }
+  .steer:hover { background: #ffffff22; }
+  .steer :global(svg) { transition: transform .4s; }
+  .steer:hover :global(svg) { transform: rotate(180deg); }
+  .instrument { display: grid; grid-template-rows: minmax(260px, 1fr) auto; gap: 14px; padding: 5% 7% 6% 4%; }
+  .map { position: relative; margin: 0 12px; }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ddedff9e; stroke-width: 1.3px; }
+  .star {
+    position: absolute; width: 48px; height: 48px; translate: -50% -50%; border-radius: 50%;
+    color: white; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .star svg { pointer-events: none; fill: currentColor; filter: drop-shadow(0 0 5px #d4e2ff) drop-shadow(0 0 12px #748aff); transition: scale .25s; }
+  .star::before,.star::after { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid #d2dcff61; }
+  .star::before { background: radial-gradient(#e0eeff80, #768aff1a 70%); animation: breathe 3.5s alternate ease-in-out infinite; }
+  .star::after { opacity: 0; }
+  .star:nth-child(odd)::before { animation-delay: -2.25s; }
+  .star span { position: absolute; top: calc(100% + 1px); font: 15px var(--mono); text-shadow: 0 1px 4px #04061f; }
+  .star:hover svg,.star:focus-visible svg { scale: 1.25; }
+  .star.lit { color: #fff1b0; }
+  .star.lit svg { scale: 1.5; filter: drop-shadow(0 0 8px #ffd58b) drop-shadow(0 0 25px #ffcb81); }
+  .star.lit::after { border-color: #ffedb3; animation: ring .74s ease-out; }
+  @keyframes ring { from { scale: .6; opacity: 1; } to { scale: 3; opacity: 0; } }
+  @keyframes breathe { to { scale: 1.28; opacity: .5; } }
+  .transport,.phrase { display: flex; align-items: center; justify-content: center; }
+  .transport { color: white; font-size: 15px; gap: 20px; min-height: 48px; }
+  .phrase { gap: 6px; text-shadow: 0 1px 3px #000; }
+  .sky .listen { min-height: 46px; padding: 8px 19px; gap: 8px; background: #f5f5ff; color: #161731; border-radius: 24px; font-weight: 650; transition: transform .2s; }
+  .listen:hover { transform: translateY(-2px); }
+  .listen :global(svg) { fill: currentColor; }
+  .listen:not([data-playing]) :global(svg:nth-child(2)), .listen[data-playing] :global(svg:first-child) { display: none; }
+  .sequence { font: 17px var(--mono); letter-spacing: .28em; color: #ffefbc; }
+  .sky .clear { width: 44px; height: 44px; }
+  .audio-error { font-size: 14px; text-align: center; }
+  .map.enter .lines { animation: trace 1.8s ease-out both; }
+  @keyframes trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @media (max-width: 960px) {
+    .sky { grid-template-columns: 44% 56%; }
+    .instrument { padding-inline: 3% 6%; }
+    .transport { gap: 12px; font-size: 14px; }
+    .sequence { letter-spacing: .15em; }
+    .session { font-size: 13px; gap: 7px; }
+    .session span { font-size: 13px; }
+  }
+  @media (max-width: 800px) {
+    .sky { grid-template-columns: minmax(0, 1fr); }
+    .sky::before { background: linear-gradient(#090c1de0, #090c1db3 39%, transparent 65%); }
+    .dialogue { padding: 26px 24px 0; }
+    .session { font-size: 13px; gap: 6px; }
+    .session span { font-size: 13px; padding-left: 8px; }
+    .sky h3 { margin: 18px 0 20px; font-size: clamp(22px, 5vw, 28px); }
+    .agent + .agent { margin-top: 12px; }
+    .agent p { font-size: 15px; }
+    .sky .steer { margin-top: 5px; font-size: 14px; min-height: 42px; }
+    .instrument { grid-template-rows: auto auto; padding: 0 14px 22px; gap: 8px; }
+    .map { height: clamp(244px, 59vw, 340px); }
+    .star { width: 44px; height: 44px; }
+    .star svg { width: 36px; }
+    .star::before,.star::after { inset: 7px; }
+    .sky .listen { padding-inline: 14px; }
+    .sequence { font-size: 15px; letter-spacing: .11em; }
+  }
+  @media (max-width: 450px) {
+    .dialogue { padding-inline: 18px; }
+    .instrument { padding-inline: 7px; }
+    .transport { flex-direction: column; gap: 7px; }
+    .phrase { min-height: 44px; }
+    .hint { font-size: 14px; }
   }
 </style>

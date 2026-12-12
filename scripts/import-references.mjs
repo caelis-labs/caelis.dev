@@ -10,7 +10,6 @@ const projects = JSON.parse(await readFile(path.join(root,'src/data/projects.jso
 const sources = [
   ['caelis','docs/participants.md','participants','Participant reference','参与者参考'],
   ['caelis','docs/external-acp-agents.md','external-acp-agents','External ACP agents','外部 ACP 智能体'],
-  ['caelis-bot','ASSET-LICENSE.md','character-assets','Character asset license','角色资产许可'],
   ['acp-go-sdk','docs/upgrading-to-v1.4.0.md','upgrading-to-v1-4','Upgrade to v1.4.0','升级到 v1.4.0'],
 ];
 

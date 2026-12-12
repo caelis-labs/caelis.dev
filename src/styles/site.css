@@ -102,9 +102,10 @@ p { text-wrap: pretty; }
 .docs-invitation h2 { font-size: clamp(30px,3.5vw,43px); }
 .site-footer { padding-top: 65px; }
 .footer-main { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 55px; }
-.footer-brand > .text-link { margin-top: 20px; color: var(--muted); font-size: 1rem; }
+.footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.footer-brand > .text-link { color: var(--muted); font-size: 1rem; }
 .footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.footer-links > span { margin-bottom: 9px; }
+.footer-links > span { display: flex; align-items: center; min-height: 31px; margin-bottom: 4px; }
 .footer-links a { font-size: 1rem; color: var(--muted); }
 .footer-links a:hover { color: var(--ink); }
 .footer-bottom { border-top: 1px solid var(--line); margin-top: 55px; padding-block: 24px; display: flex; gap: 30px; align-items: center; justify-content: space-between; font-size: .875rem; color: var(--muted); }
@@ -142,12 +143,6 @@ p { text-wrap: pretty; }
 @keyframes arrival { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 .js .reveal { transition: opacity .7s, transform .7s; }
 .js .reveal.pending { opacity: 0; transform: translateY(22px); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .demo-focus .demo-frame { animation: media-focus linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-  }
-}
-@keyframes media-focus { 0% { transform: scale(.965); } 35%,65% { transform: none; } 100% { transform: scale(.98); } }
 @media (max-width: 1199px) {
   .feature-bottom { grid-template-columns: 1fr; gap: 28px; }
   .feature-bottom h3 { font-size: 28px; }
@@ -202,11 +197,10 @@ p { text-wrap: pretty; }
   .docs-invitation { padding-block: 56px; }
   .docs-invitation-inner { display: block; }
   .docs-invitation .button { margin-top: 28px; }
-  .footer-main { grid-template-columns: 1fr 1fr; gap: 40px 28px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
   .footer-brand { grid-column: 1 / -1; }
   .site-footer { padding-top: 48px; }
   .footer-bottom { margin-top: 40px; flex-wrap: wrap; gap: 12px; }
-  .footer-bottom span:nth-child(2) { order: 3; width: 100%; }
   .footer-bottom a { margin-left: auto; }
   .page-hero { padding-block: 48px; }
   .page-hero .lead { font-size: 18px; }

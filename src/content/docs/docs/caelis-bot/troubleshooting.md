@@ -40,4 +40,4 @@ Notebook and application data stay on the machine running Bot. Your chosen model
 
 ## Report a problem
 
-Use the app’s recovery guidance or open an [issue](https://github.com/caelis-labs/caelis-bot/issues) with your platform, release and steps to reproduce. Review any diagnostic report before sharing it; remove personal conversations, account details, private paths and keys. [Character licensing](../reference/character-assets/) is separate from the Apache-2.0 code license.
+Use the app’s recovery guidance or open an [issue](https://github.com/caelis-labs/caelis-bot/issues) with your platform, release and steps to reproduce. Review any diagnostic report before sharing it; remove personal conversations, account details, private paths and keys.

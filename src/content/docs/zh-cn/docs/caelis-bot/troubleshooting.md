@@ -40,4 +40,4 @@ Notebook 和应用数据保存在运行 Bot 的机器上，所选模型或连接
 
 ## 怎样报告问题？
 
-遵循应用的恢复提示，或提交 [Issue](https://github.com/caelis-labs/caelis-bot/issues)，附上平台、版本和复现步骤。分享诊断报告前检查内容，移除私人对话、账号、私有路径与密钥。[角色资产许可](../reference/character-assets/)独立于 Apache-2.0 代码许可。
+遵循应用的恢复提示，或提交 [Issue](https://github.com/caelis-labs/caelis-bot/issues)，附上平台、版本和复现步骤。分享诊断报告前检查内容，移除私人对话、账号、私有路径与密钥。
