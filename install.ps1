@@ -27,6 +27,22 @@ $ReleasesBaseUrl = $ReleasesBaseUrl.TrimEnd('/')
 
 # --- Helpers ---
 
+# Windows PowerShell may inherit incompatible PowerShell 7 modules from the CLI.
+function Assert-ArchiveHash([string]$Path, [string]$ExpectedHash) {
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    $stream = $null
+    try {
+        $stream = [System.IO.File]::OpenRead($Path)
+        $actual = [BitConverter]::ToString($sha256.ComputeHash($stream)).Replace('-', '').ToLowerInvariant()
+    } finally {
+        if ($stream) { $stream.Dispose() }
+        $sha256.Dispose()
+    }
+    if ($actual -ne $ExpectedHash) {
+        throw "Checksum verification failed for $Path. Expected: $ExpectedHash Actual: $actual"
+    }
+}
+
 function Install-Executable([string]$Source, [string]$Destination) {
     $directory = Split-Path -Parent $Destination
     $name = Split-Path -Leaf $Destination
@@ -193,14 +209,7 @@ try {
         exit 1
     }
     $ExpectedHash = ($ExpectedLine -split "\s+")[0].ToLower()
-    $ActualHash = (Get-FileHash -Path $TarballPath -Algorithm SHA256).Hash.ToLower()
-
-    if ($ExpectedHash -ne $ActualHash) {
-        Write-Error "Checksum verification failed for $TarballName!"
-        Write-Error "Expected: $ExpectedHash"
-        Write-Error "Actual:   $ActualHash"
-        exit 1
-    }
+    Assert-ArchiveHash $TarballPath $ExpectedHash
     Write-Host "Checksum verification passed."
 } catch {
     Write-Error "Error verifying file checksum: $_"

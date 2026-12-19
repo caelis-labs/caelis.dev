@@ -1,17 +1,40 @@
 $ErrorActionPreference = 'Stop'
 
-# Load the production replacement function without downloads or PATH changes.
+# Load the production functions without downloads or PATH changes.
 $scriptPath = Join-Path (Split-Path -Parent $PSScriptRoot) 'install.ps1'
 $tokens = $null
 $errors = $null
 $ast = [Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)
 if ($errors.Count) { throw "Installer parse errors: $errors" }
-$function = $ast.Find({
-    param($node)
-    $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq 'Install-Executable'
-}, $true)
-if (-not $function) { throw 'Missing production Install-Executable function' }
-. ([scriptblock]::Create($function.Extent.Text))
+foreach ($name in 'Install-Executable', 'Assert-ArchiveHash') {
+    $function = $ast.Find({
+        param($node)
+        $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $name
+    }, $true)
+    if (-not $function) { throw "Missing production $name function" }
+    . ([scriptblock]::Create($function.Extent.Text))
+}
+
+# Exercise the installer with Get-FileHash unavailable, including a changed archive.
+& {
+    function Get-FileHash { throw 'Get-FileHash unavailable' }
+    $archive = [IO.Path]::Combine([IO.Path]::GetTempPath(), "caelis [test] $([Guid]::NewGuid()).tar.gz")
+    $expected = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+    try {
+        [IO.File]::WriteAllBytes($archive, [byte[]](97, 98, 99))
+        Assert-ArchiveHash $archive $expected
+        [IO.File]::WriteAllBytes($archive, [byte[]](97, 98, 100))
+        try {
+            Assert-ArchiveHash $archive $expected
+            throw 'Accepted a modified archive'
+        } catch {
+            if ($_.Exception.Message -notlike 'Checksum verification failed*') { throw }
+        }
+    } finally {
+        [IO.File]::Delete($archive)
+    }
+}
+if ($env:OS -ne 'Windows_NT') { return }
 
 $root = Join-Path ([IO.Path]::GetTempPath()) ('caelis-installer-test-' + [Guid]::NewGuid().ToString('N'))
 $root = [IO.Path]::GetFullPath($root)
