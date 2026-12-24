@@ -82,6 +82,22 @@ const save = en ? 'Save chime as WAV' : '保存 WAV 提示音';
     --spark: #ffdca6;
     background: linear-gradient(var(--valley), #211329 60%, var(--page));
   }
+  :global([data-holiday='christmas']) .companion {
+    --rose: #a8323e;
+    --glow: #edd5a399;
+    --orbit: #2f6c5440;
+    --flower: #fffaf0;
+    --spark: #b68427;
+    background: linear-gradient(var(--valley), #f8f1e4 61%, var(--page));
+  }
+  :global([data-theme='dark'][data-holiday='christmas']) .companion {
+    --rose: #f0d38c;
+    --glow: #28564470;
+    --orbit: #e5c67f36;
+    --flower: #f7eed6;
+    --spark: #f0d38c;
+    background: linear-gradient(var(--valley), #102022 60%, var(--page));
+  }
   .garden { display: grid; grid-template-columns: 1fr .98fr; gap: clamp(40px,7vw,110px); padding-block: clamp(68px,7vw,112px); align-items: center; }
   .bot-copy { grid-area: 1 / 2; }
   h2 { font-size: clamp(52px,6.4vw,92px); letter-spacing: -.063em; }

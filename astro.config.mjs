@@ -29,7 +29,10 @@ export default defineConfig({
       ...projects.map(project => ({ label: project.name, collapsed: false, items: [{ autogenerate: { directory: `docs/${project.id}` } }] })),
     ],
     expressiveCode: { themes: ['github-dark', 'github-light'], styleOverrides: { borderRadius: '7px', codeFontSize: '.82rem' } },
-    head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#0b0c12' } }],
+    head: [
+      { tag: 'meta', attrs: { name: 'theme-color', content: '#0b0c12' } },
+      { tag: 'script', attrs: { src: '/holiday.js' } },
+    ],
     lastUpdated: false,
     editLink: { baseUrl: 'https://github.com/caelis-labs/caelis.dev/edit/main/' },
   })],

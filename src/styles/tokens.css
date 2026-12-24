@@ -38,3 +38,47 @@
   --valley: #101126;
   --media-shadow: 0 18px 70px -30px #00000095;
 }
+:root[data-holiday='christmas'] {
+  --page: #faf8f3;
+  --surface: #f2efe6;
+  --surface-alt: #f5f2ea;
+  --ink: #17201c;
+  --ink-hover: #283831;
+  --muted: #4b5a53;
+  --muted-strong: #627069;
+  --accent: #1d5c46;
+  --accent-soft: #dcebe3;
+  --line: #e2dfd5;
+  --line-strong: #d0ccc0;
+  --header: #faf8f3eb;
+  --button: #ffffff78;
+  --hero-glow: #e7d4a875;
+  --valley: #e9efe9;
+  --xmas-pine: #1d5c46;
+  --xmas-gold: #a57924;
+  --xmas-berry: #a8323e;
+  --xmas-snow: #ffffff;
+  --xmas-aurora: #2b7a6026;
+}
+:root[data-theme='dark'][data-holiday='christmas'] {
+  --page: #090e10;
+  --surface: #11181b;
+  --surface-alt: #0d1417;
+  --ink: #f3f1ea;
+  --ink-hover: #ded8c8;
+  --muted: #a6b4ae;
+  --muted-strong: #b6c2bc;
+  --accent: #e5c67f;
+  --accent-soft: #1f332c;
+  --line: #202d2a;
+  --line-strong: #31443f;
+  --header: #090e10e8;
+  --button: #ffffff08;
+  --hero-glow: #284b3e52;
+  --valley: #0c171a;
+  --xmas-pine: #5bb392;
+  --xmas-gold: #f0d38c;
+  --xmas-berry: #e36d78;
+  --xmas-snow: #f6f4ec;
+  --xmas-aurora: #3c8f7133;
+}

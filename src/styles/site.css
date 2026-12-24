@@ -202,3 +202,64 @@ p { text-wrap: pretty; }
 
 .project-row-title { flex-wrap: wrap; row-gap: 10px; }
 .project-row-meta .text-link { white-space: nowrap; }
+
+/* Annual Christmas Day theme (Dec 25 local time only) */
+:root:not([data-holiday='christmas']) .xmas-only { display: none; }
+:root[data-holiday='christmas'] .site-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 4%, var(--xmas-pine) 28%, var(--xmas-gold) 50%, var(--xmas-berry) 72%, transparent 96%);
+  opacity: .55;
+}
+:root[data-holiday='christmas'] .brand-dot {
+  fill: var(--xmas-berry);
+}
+:root[data-holiday='christmas'] .heading-period {
+  color: var(--xmas-berry);
+}
+:root[data-holiday='christmas'] .button.primary {
+  background: var(--xmas-pine);
+  color: #faf8f3;
+}
+:root[data-holiday='christmas'] .button.primary:hover {
+  background: #174937;
+}
+:root[data-theme='dark'][data-holiday='christmas'] .button.primary {
+  background: var(--xmas-gold);
+  color: #0b1112;
+}
+:root[data-theme='dark'][data-holiday='christmas'] .button.primary:hover {
+  background: #f5df9f;
+}
+:root[data-holiday='christmas'] .site-footer {
+  position: relative;
+}
+:root[data-holiday='christmas'] .site-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 8%, var(--xmas-gold) 50%, transparent 92%);
+  opacity: .42;
+}
+.footer-xmas-star {
+  display: none;
+  color: var(--xmas-gold);
+  margin-left: 6px;
+  vertical-align: -2px;
+}
+:root[data-holiday='christmas'] .footer-xmas-star {
+  display: inline-block;
+}
+@media (forced-colors: active) {
+  :root[data-holiday='christmas'] .site-header::after,
+  :root[data-holiday='christmas'] .site-footer::before { display: none; }
+}

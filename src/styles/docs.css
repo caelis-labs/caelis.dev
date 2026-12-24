@@ -26,3 +26,25 @@
   .docs-project-link strong { font-size: 21px; }
   .docs-project-link p { font-size: 16px; }
 }
+:root[data-holiday='christmas'] {
+  --sl-color-accent-low: #172b25;
+  --sl-color-accent: #d9b96f;
+  --sl-color-accent-high: #f2dca3;
+  --sl-color-bg: #090e10;
+  --sl-color-bg-nav: #090e10;
+  --sl-color-bg-sidebar: #090e10;
+  --sl-color-hairline-light: #202d2a;
+}
+:root[data-theme='light'][data-holiday='christmas'] {
+  --sl-color-accent-low: #e4efe9;
+  --sl-color-accent: #1d5c46;
+  --sl-color-accent-high: #154434;
+  --sl-color-bg: #faf8f3;
+  --sl-color-bg-nav: #faf8f3;
+  --sl-color-bg-sidebar: #faf8f3;
+  --sl-color-hairline-light: #e2dfd5;
+}
+:root[data-holiday='christmas'] .brand-dot { fill: var(--xmas-berry); }
+:root[data-holiday='christmas'] header.header {
+  border-bottom-color: color-mix(in oklab, var(--xmas-gold) 36%, var(--line));
+}

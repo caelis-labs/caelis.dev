@@ -95,6 +95,22 @@ const notes = en ? ['C', 'D', 'E', 'G', 'A', 'High C', 'High D'] : ['哆', '来'
     --glass: #0d102d88;
     --rim: #d9dfff40;
   }
+  :global([data-holiday='christmas']) .sky {
+    --sky-ink: #172721;
+    --sky-copy: #2c433a;
+    --sky-line: #296b54cc;
+    --star: #1d5c46;
+    --glass: #fffdf799;
+    --rim: #1d5c463d;
+  }
+  :global([data-theme='dark'][data-holiday='christmas']) .sky {
+    --sky-ink: #f7f3e8;
+    --sky-copy: #dce7e1;
+    --sky-line: #f0d38c9e;
+    --star: #fff6d9;
+    --glass: #0d1a1d8c;
+    --rim: #f0d38c40;
+  }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
   .sky::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,var(--page),transparent 66%); mask-image: linear-gradient(black 22%, #000c 62%, transparent 90%); }
   .core-layout {
