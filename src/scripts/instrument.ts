@@ -217,6 +217,7 @@ export function initInstrument(sky: HTMLElement) {
   const redraw = () => paintSky(canvas);
   new ResizeObserver(redraw).observe(canvas);
   window.addEventListener('caelis:themechange', redraw);
+  window.addEventListener('caelis:holidaychange', redraw);
   arrange(position);
   sky.setAttribute('data-ready','');
 }

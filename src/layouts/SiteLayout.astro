@@ -15,6 +15,7 @@ const pageTitle = title === 'Caelis Labs' ? 'Caelis Labs — Open source tools f
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{lang === 'zh-cn' && title === 'Caelis Labs' ? 'Caelis Labs — 开源智能体工具' : pageTitle}</title>
     <meta name="description" content={description}/>
+    <meta name="color-scheme" content="light dark"/>
     <meta name="theme-color" content="#0b0c12" media="(prefers-color-scheme: dark)"/>
     <meta name="theme-color" content="#fafaff" media="(prefers-color-scheme: light)"/>
     <meta property="og:type" content="website"/><meta property="og:site_name" content="Caelis Labs"/>
@@ -33,6 +34,7 @@ const pageTitle = title === 'Caelis Labs' ? 'Caelis Labs — Open source tools f
     <link rel="icon" href="/favicon-32.png" sizes="32x32"/>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
     <script is:inline src="/theme.js"></script>
+    <script is:inline src="/holiday.js"></script>
   </head>
   <body>
     <Header lang={lang}/>

@@ -7,11 +7,39 @@ import Demo from './Demo.astro';
 import ProjectRows from './ProjectRows.astro';
 import { localePath, projectURL, projects, ui, type Locale } from '../data/site';
 const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang];
+const flakes = [
+  [84, 52, 2.6, 'a'], [220, 128, 1.9, 'b'], [368, 64, 3.1, 'c'], [520, 142, 2.2, 'a'],
+  [680, 48, 2.8, 'b'], [840, 118, 2.1, 'c'], [1010, 72, 3.2, 'a'], [1170, 134, 2.4, 'b'],
+  [162, 260, 2.2, 'c'], [465, 290, 2.7, 'a'], [790, 255, 1.9, 'b'], [1110, 275, 2.6, 'c'],
+] as const;
+const xmasLabel = lang === 'en' ? 'Merry Christmas · Dec 25' : '圣诞快乐 · 12月25日';
 ---
 <SiteLayout lang={lang} description={t.intro}>
   <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-xmas-sky xmas-only" aria-hidden="true">
+      <svg class="hero-snow" viewBox="0 0 1280 540" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <path id="xmas-crystal" d="M0-5V5M-4.3-2.5L4.3 2.5M4.3-2.5L-4.3 2.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+        </defs>
+        <g class="snow-layer snow-far">
+          {flakes.slice(0, 6).map(([x, y, r]) => <circle cx={x} cy={y} r={r} fill="currentColor" opacity=".46"/>)}
+        </g>
+        <g class="snow-layer snow-near">
+          {flakes.slice(6).map(([x, y, r], i) => i % 2 === 0
+            ? <use href="#xmas-crystal" transform={`translate(${x} ${y}) scale(${(r * 0.48).toFixed(2)})`} opacity=".62"/>
+            : <circle cx={x} cy={y} r={r} fill="currentColor" opacity=".56"/>)}
+        </g>
+      </svg>
+    </div>
     <div class="hero-stage container">
       <div class="hero-content">
+        <span class="xmas-mark xmas-only" aria-hidden="true">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M8 0L9.5 6.1L16 8L9.5 9.9L8 16L6.5 9.9L0 8L6.5 6.1Z"/>
+          </svg>
+          <span>{xmasLabel}</span>
+          <i class="xmas-berry-dot"></i>
+        </span>
         <h1 id="hero-title">Caelis Labs<span class="heading-period">.</span></h1>
         <p class="hero-description">{t.intro}</p>
         <div class="actions">
@@ -100,5 +128,104 @@ const { lang = 'en' } = Astro.props as { lang?: Locale }; const t = ui[lang];
     .project-index a :global(svg) { display: none; }
     .hero .button { padding-inline: 10px; font-size: 13px; }
     .hero .button :global(svg) { display: none; }
+  }
+
+  /* Christmas Day hero atmosphere (zero layout shift) */
+  .hero { position: relative; }
+  :global([data-holiday='christmas']) .hero {
+    background:
+      radial-gradient(ellipse 56% 74% at 78% 42%, var(--hero-glow), transparent 72%),
+      radial-gradient(ellipse 46% 52% at 16% 18%, var(--xmas-aurora), transparent 70%);
+  }
+  .hero-xmas-sky {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .hero-snow {
+    position: absolute;
+    inset: -12% 0 0;
+    width: 100%;
+    height: 112%;
+    color: var(--xmas-pine);
+    opacity: .42;
+  }
+  :global([data-theme='dark'][data-holiday='christmas']) .hero-snow {
+    color: var(--xmas-snow);
+    opacity: .68;
+  }
+  .xmas-mark {
+    position: absolute;
+    bottom: calc(100% + 16px);
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px 5px 10px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, var(--xmas-gold) 42%, var(--line-strong));
+    background: color-mix(in oklab, var(--surface) 84%, transparent);
+    backdrop-filter: blur(10px);
+    font: 500 12.5px/1.2 var(--mono);
+    letter-spacing: .04em;
+    color: var(--ink);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .xmas-mark svg { color: var(--xmas-gold); flex-shrink: 0; }
+  .xmas-berry-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--xmas-berry);
+    flex-shrink: 0;
+  }
+  :global([data-holiday='christmas']) .hero-stage { position: relative; z-index: 1; }
+  :global([data-holiday='christmas']) .project-index {
+    position: relative;
+    z-index: 1;
+    border-top-color: color-mix(in oklab, var(--xmas-gold) 32%, var(--line-strong));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-holiday='christmas']) .snow-far {
+      animation: xmas-drift-far 26s linear infinite;
+    }
+    :global([data-holiday='christmas']) .snow-near {
+      animation: xmas-drift-near 18s linear infinite;
+    }
+    @keyframes xmas-drift-far {
+      0% { transform: translate3d(0, -18px, 0); opacity: 0; }
+      14% { opacity: 1; }
+      86% { opacity: 1; }
+      100% { transform: translate3d(18px, 110px, 0); opacity: 0; }
+    }
+    @keyframes xmas-drift-near {
+      0% { transform: translate3d(8px, -24px, 0); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate3d(-16px, 138px, 0); opacity: 0; }
+    }
+  }
+  @media (max-width: 760px) {
+    :global([data-holiday='christmas']) .hero {
+      background:
+        radial-gradient(ellipse 88% 48% at 50% 62%, var(--hero-glow), transparent 72%),
+        radial-gradient(ellipse 75% 40% at 50% 10%, var(--xmas-aurora), transparent 70%);
+    }
+    .xmas-mark {
+      bottom: calc(100% + 6px);
+      left: 50%;
+      translate: -50% 0;
+      padding: 3px 10px 3px 8px;
+      font-size: 11px;
+    }
+  }
+  @media (max-width: 760px) and (max-height: 750px) {
+    :global([data-holiday='christmas']) .xmas-mark { display: none; }
+  }
+  @media (forced-colors: active) {
+    .hero-xmas-sky { display: none !important; }
   }
 </style>

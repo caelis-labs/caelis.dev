@@ -1,5 +1,9 @@
 ---
 const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,248,4],[431,38,4]];
+const lights = [
+  [54, 286, 4.2, 'gold'], [118, 314, 3.4, 'berry'], [196, 330, 4.0, 'gold'], [278, 336, 3.6, 'warm'],
+  [364, 335, 4.1, 'gold'], [448, 326, 3.4, 'berry'], [522, 309, 4.0, 'gold'], [582, 286, 3.5, 'warm'],
+] as const;
 ---
 <div class="orbit" aria-hidden="true">
   <svg viewBox="0 0 640 520" fill="none">
@@ -16,7 +20,8 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
     <g class="stars" fill="currentColor">
       {stars.map(([x,y,r]) => <path transform={`translate(${x} ${y}) scale(${r})`} d="M0 -1Q.07 -.07 .8 0Q.07 .07 0 1Q-.07 .07 -.8 0Q-.07 -.07 0 -1"/>)}
     </g>
-    <circle cx="320" cy="260" r="172" fill="url(#sphere)"/>
+    <circle class="planet-base" cx="320" cy="260" r="172" fill="url(#sphere)"/>
+    <circle class="planet-xmas xmas-only" cx="320" cy="260" r="172" fill="url(#sphere-xmas)"/>
     <defs>
       <radialGradient id="sphere" cx=".22" cy=".12" r=".94">
         <stop stop-color="#f4f5ff"/>
@@ -24,6 +29,13 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
         <stop offset=".73" stop-color="#7173f5"/>
         <stop offset=".95" stop-color="#3334a5"/>
         <stop offset="1" stop-color="#545ce1"/>
+      </radialGradient>
+      <radialGradient id="sphere-xmas" cx=".24" cy=".14" r=".94">
+        <stop stop-color="#fbf3d8"/>
+        <stop offset=".38" stop-color="#98c4ae"/>
+        <stop offset=".72" stop-color="#266852"/>
+        <stop offset=".95" stop-color="#113329"/>
+        <stop offset="1" stop-color="#2c7a5f"/>
       </radialGradient>
     </defs>
   </svg>
@@ -35,10 +47,34 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
       <path d="M3 260a317 77 0 0 0 634 0" stroke="#fff" stroke-width="1.6" stroke-dasharray="325 900" stroke-dashoffset="-160"/>
     </g>
     <g class="moon">
-      <circle cx="523" cy="165" r="28" fill="url(#sphere)"/>
+      <circle class="moon-base" cx="523" cy="165" r="28" fill="url(#sphere)"/>
+      <circle class="moon-xmas xmas-only" cx="523" cy="165" r="28" fill="url(#sphere-xmas)"/>
       <circle cx="523" cy="165" r="34" stroke="currentColor" opacity=".3"/>
     </g>
-    <circle cx="118" cy="390" r="11" fill="url(#sphere)"/>
+    <circle class="sat-base" cx="118" cy="390" r="11" fill="url(#sphere)"/>
+    <circle class="sat-xmas xmas-only" cx="118" cy="390" r="11" fill="url(#sphere-xmas)"/>
+    <g class="orbit-xmas xmas-only">
+      <g transform="rotate(-24 320 260)">
+        {lights.map(([x, y, r, tone], i) => (
+          <g class={`ring-bead bead-${tone} bead-${i % 3}`}>
+            <circle cx={x} cy={y} r={r * 2.4} opacity=".22"/>
+            <circle cx={x} cy={y} r={r}/>
+          </g>
+        ))}
+      </g>
+      <g class="north-star" transform="translate(320 56)">
+        <circle r="18" fill="var(--xmas-gold)" opacity=".18"/>
+        <path d="M0-24Q1.4-2.5 18 0Q1.4 2.5 0 24Q-1.4 2.5-18 0Q-1.4-2.5 0-24Z" fill="var(--xmas-gold)"/>
+        <path d="M0-13L3.4-3.4L13 0L3.4 3.4L0 13L-3.4 3.4L-13 0L-3.4-3.4Z" fill="#fff9e2" opacity=".9"/>
+      </g>
+      <g class="holly-arc" transform="translate(154 396) rotate(-18)">
+        <path d="M-24 6C-14 -4 -4 -4 8 2C-2 10 -12 12 -24 6Z" fill="var(--xmas-pine)" opacity=".92"/>
+        <path d="M24 8C14 -4 4 -5 -8 1C2 10 12 13 24 8Z" fill="var(--xmas-pine)" opacity=".84"/>
+        <circle cx="-3" cy="2" r="3.4" fill="var(--xmas-berry)"/>
+        <circle cx="4.5" cy="1.2" r="3.2" fill="var(--xmas-berry)"/>
+        <circle cx="1" cy="7.5" r="3.1" fill="var(--xmas-berry)"/>
+      </g>
+    </g>
   </svg>
 </div>
 
@@ -106,5 +142,17 @@ const stars = [[107,153,8],[496,69,11],[558,358,6],[188,417,9],[365,475,5],[52,2
     .moon { animation: drift 9s ease-in-out infinite alternate; }
     @keyframes orbit-in { from { opacity: 0; transform: scale(.96); } }
     @keyframes drift { to { transform: translate(-18px, -34px); } }
+    :global([data-holiday='christmas']) .bead-0 { animation: bead-glow 3.4s ease-in-out infinite alternate; }
+    :global([data-holiday='christmas']) .bead-1 { animation: bead-glow 3.8s -1.4s ease-in-out infinite alternate; }
+    :global([data-holiday='christmas']) .bead-2 { animation: bead-glow 4.2s -2.6s ease-in-out infinite alternate; }
+    :global([data-holiday='christmas']) .north-star { animation: star-pulse 4s ease-in-out infinite alternate; }
+    @keyframes bead-glow { from { opacity: .48; } to { opacity: 1; } }
+    @keyframes star-pulse { from { opacity: .76; } to { opacity: 1; } }
   }
+  .bead-gold { fill: var(--xmas-gold); }
+  .bead-berry { fill: var(--xmas-berry); }
+  .bead-warm { fill: #fff4d2; }
+  :global([data-holiday='christmas']) .planet-base,
+  :global([data-holiday='christmas']) .moon-base,
+  :global([data-holiday='christmas']) .sat-base { display: none; }
 </style>
